@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b0lp8ckuu0fm0"
-path="res://.godot/imported/Gemini_Generated_Image_dtpjpadtpjpadtpj.png-bfd0b5c144a166a1a7baea9b0c7e22e2.ctex"
+uid="uid://cdleby6fdamsd"
+path="res://.godot/imported/medical_chart.png-a5570484320f58fadc5b0c4e963f8953.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Gemini_Generated_Image_dtpjpadtpjpadtpj.png"
-dest_files=["res://.godot/imported/Gemini_Generated_Image_dtpjpadtpjpadtpj.png-bfd0b5c144a166a1a7baea9b0c7e22e2.ctex"]
+source_file="res://assets/sprites/interactables/medical_chart.png"
+dest_files=["res://.godot/imported/medical_chart.png-a5570484320f58fadc5b0c4e963f8953.ctex"]
 
 [params]
 
