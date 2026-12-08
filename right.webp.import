@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://pi0ybdj2iqos"
-path="res://.godot/imported/running_down.png-e45f6b2be0f69a84df4be38f150863e1.ctex"
+uid="uid://dx7wu4hffh8tr"
+path="res://.godot/imported/right.webp-8d083e413a18c0011b2619cd3e0d5cef.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://running_down.png"
-dest_files=["res://.godot/imported/running_down.png-e45f6b2be0f69a84df4be38f150863e1.ctex"]
+source_file="res://right.webp"
+dest_files=["res://.godot/imported/right.webp-8d083e413a18c0011b2619cd3e0d5cef.ctex"]
 
 [params]
 
