@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://cpc3qs1oipkoi"]
+
+[ext_resource type="Texture2D" uid="uid://b0lp8ckuu0fm0" path="res://Gemini_Generated_Image_dtpjpadtpjpadtpj.png" id="1_1i4ju"]
+
+[node name="GeminiGeneratedImageDtpjpadtpjpadtpj" type="Sprite2D" unique_id=1394166907]
+position = Vector2(564, 379)
+texture = ExtResource("1_1i4ju")
