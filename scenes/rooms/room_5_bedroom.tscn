@@ -1,0 +1,243 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/rooms/room_base.gd" id="1_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/environment/floor_wood.png" id="2_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/environment/wall_bedroom.png" id="3_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/environment/baseboard.png" id="4_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/environment/window.png" id="5_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/environment/soot_blotch.png" id="6_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/interactables/toy_car.png" id="7_r"]
+[ext_resource type="PackedScene" path="res://scenes/interactables/interactable_item.tscn" id="8_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/interactables/plush_bear.png" id="9_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/interactables/birthday_drawing.png" id="10_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/interactables/photo_piece.png" id="11_r"]
+[ext_resource type="PackedScene" path="res://scenes/interactables/photo_piece_pickup.tscn" id="12_r"]
+[ext_resource type="PackedScene" path="res://player.tscn" id="13_r"]
+[ext_resource type="PackedScene" path="res://scenes/ui/dialogue_box.tscn" id="14_r"]
+[ext_resource type="PackedScene" path="res://scenes/ui/photo_hud.tscn" id="15_r"]
+
+[sub_resource type="RectangleShape2D" id="Rect_1"]
+size = Vector2(110, 90)
+
+[sub_resource type="RectangleShape2D" id="Rect_2"]
+size = Vector2(110, 90)
+
+[sub_resource type="RectangleShape2D" id="Rect_3"]
+size = Vector2(110, 90)
+
+[sub_resource type="RectangleShape2D" id="Rect_4"]
+size = Vector2(110, 90)
+
+[sub_resource type="RectangleShape2D" id="Rect_5"]
+size = Vector2(1500, 20)
+
+[sub_resource type="RectangleShape2D" id="Rect_6"]
+size = Vector2(40, 980)
+
+[sub_resource type="RectangleShape2D" id="Rect_7"]
+size = Vector2(40, 980)
+
+[sub_resource type="RectangleShape2D" id="Rect_8"]
+size = Vector2(1580, 40)
+
+[node name="Room5Bedroom" type="Node2D"]
+script = ExtResource("1_r")
+intro_dialogue_id = "room5_intro"
+intro_seen_flag = "room5_intro_seen"
+world_size = Vector2(1500, 900)
+darkness_color = Color(0.6, 0.6, 0.72, 1)
+
+[node name="Floor" type="Sprite2D" parent="."]
+texture_repeat = 2
+position = Vector2(750, 590)
+scale = Vector2(4, 4)
+texture = ExtResource("2_r")
+region_enabled = true
+region_rect = Rect2(0, 0, 375, 155)
+
+[node name="Wall" type="Sprite2D" parent="."]
+texture_repeat = 2
+position = Vector2(750, 140)
+scale = Vector2(4, 4)
+texture = ExtResource("3_r")
+region_enabled = true
+region_rect = Rect2(0, 0, 375, 70)
+
+[node name="Baseboard" type="Sprite2D" parent="."]
+texture_repeat = 2
+position = Vector2(750, 272)
+scale = Vector2(4, 4)
+texture = ExtResource("4_r")
+region_enabled = true
+region_rect = Rect2(0, 0, 375, 4)
+
+[node name="Window0" type="Sprite2D" parent="."]
+position = Vector2(1100, 120)
+scale = Vector2(6, 6)
+texture = ExtResource("5_r")
+
+[node name="Soot0" type="Sprite2D" parent="." groups=["soot"]]
+position = Vector2(914, 188)
+scale = Vector2(5.5, 4.4)
+texture = ExtResource("6_r")
+
+[node name="Soot1" type="Sprite2D" parent="." groups=["soot"]]
+position = Vector2(1119, 89)
+scale = Vector2(3.3, 2.7)
+texture = ExtResource("6_r")
+
+[node name="Soot2" type="Sprite2D" parent="." groups=["soot"]]
+position = Vector2(708, 89)
+scale = Vector2(3.0, 2.4)
+texture = ExtResource("6_r")
+
+[node name="Soot3" type="Sprite2D" parent="." groups=["soot"]]
+position = Vector2(370, 796)
+scale = Vector2(3.5, 2.8)
+texture = ExtResource("6_r")
+
+[node name="Soot4" type="Sprite2D" parent="." groups=["soot"]]
+position = Vector2(1148, 67)
+scale = Vector2(3.4, 2.7)
+texture = ExtResource("6_r")
+
+[node name="Soot5" type="Sprite2D" parent="." groups=["soot"]]
+position = Vector2(1382, 41)
+scale = Vector2(5.6, 4.5)
+texture = ExtResource("6_r")
+
+[node name="Soot6" type="Sprite2D" parent="." groups=["soot"]]
+position = Vector2(467, 232)
+scale = Vector2(3.5, 2.8)
+texture = ExtResource("6_r")
+
+[node name="Soot7" type="Sprite2D" parent="." groups=["soot"]]
+position = Vector2(1377, 821)
+scale = Vector2(3.9, 3.1)
+texture = ExtResource("6_r")
+
+[node name="Soot8" type="Sprite2D" parent="." groups=["soot"]]
+position = Vector2(563, 73)
+scale = Vector2(4.0, 3.2)
+texture = ExtResource("6_r")
+
+[node name="Soot9" type="Sprite2D" parent="." groups=["soot"]]
+position = Vector2(1175, 629)
+scale = Vector2(3.2, 2.6)
+texture = ExtResource("6_r")
+
+[node name="Soot10" type="Sprite2D" parent="." groups=["soot"]]
+position = Vector2(556, 101)
+scale = Vector2(4.4, 3.6)
+texture = ExtResource("6_r")
+
+[node name="Soot11" type="Sprite2D" parent="." groups=["soot"]]
+position = Vector2(1024, 51)
+scale = Vector2(5.8, 4.7)
+texture = ExtResource("6_r")
+
+[node name="World" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="Props" type="Node2D" parent="World"]
+y_sort_enabled = true
+
+[node name="ToyCar" parent="World/Props" instance=ExtResource("8_r")]
+position = Vector2(420, 620)
+item_id = "toycar"
+display_name = "Pick up"
+item_texture = ExtResource("7_r")
+sprite_scale = Vector2(4, 4)
+dialogue_id = "room5_toy_car"
+prompt_offset = Vector2(0, -78)
+
+[node name="Sprite2D" parent="World/Props/ToyCar" index="0"]
+position = Vector2(0, -28)
+
+[node name="CollisionShape2D" parent="World/Props/ToyCar" index="1"]
+position = Vector2(0, -10)
+shape = SubResource("Rect_1")
+
+[node name="PlushBear" parent="World/Props" instance=ExtResource("8_r")]
+position = Vector2(800, 520)
+item_id = "plushbear"
+display_name = "Hug"
+item_texture = ExtResource("9_r")
+sprite_scale = Vector2(4, 4)
+dialogue_id = "room5_plush_bear"
+prompt_offset = Vector2(0, -102)
+
+[node name="Sprite2D" parent="World/Props/PlushBear" index="0"]
+position = Vector2(0, -40)
+
+[node name="CollisionShape2D" parent="World/Props/PlushBear" index="1"]
+position = Vector2(0, -10)
+shape = SubResource("Rect_2")
+
+[node name="BirthdayDrawing" parent="World/Props" instance=ExtResource("8_r")]
+position = Vector2(560, 281)
+item_id = "birthdaydrawing"
+display_name = "Look"
+item_texture = ExtResource("10_r")
+sprite_scale = Vector2(5, 5)
+dialogue_id = "room5_drawing"
+prompt_offset = Vector2(0, -132)
+
+[node name="Sprite2D" parent="World/Props/BirthdayDrawing" index="0"]
+position = Vector2(0, -70)
+
+[node name="CollisionShape2D" parent="World/Props/BirthdayDrawing" index="1"]
+position = Vector2(0, 30)
+shape = SubResource("Rect_3")
+
+[node name="PhotoPiece5" parent="World/Props" instance=ExtResource("12_r")]
+position = Vector2(1000, 300)
+item_id = "photopiece5"
+display_name = "Pick up"
+item_texture = ExtResource("11_r")
+sprite_scale = Vector2(3, 3)
+dialogue_id = "photo_piece_5"
+locked_dialogue_id = "photo_piece_5_locked"
+required_flags = Array[String](["found_toy_car", "found_plush_bear", "found_drawing"])
+grants_photo_piece = 5
+prompt_offset = Vector2(0, -100)
+
+[node name="Sprite2D" parent="World/Props/PhotoPiece5" index="0"]
+position = Vector2(0, -54)
+
+[node name="CollisionShape2D" parent="World/Props/PhotoPiece5" index="1"]
+position = Vector2(0, 30)
+shape = SubResource("Rect_4")
+
+[node name="Player" parent="World" instance=ExtResource("13_r")]
+position = Vector2(250, 800)
+scale = Vector2(0.55, 0.55)
+
+[node name="Collision" type="StaticBody2D" parent="."]
+
+[node name="BackWall" type="CollisionShape2D" parent="Collision"]
+position = Vector2(750, 270)
+shape = SubResource("Rect_5")
+
+[node name="BoundLeft" type="CollisionShape2D" parent="Collision"]
+position = Vector2(-20, 450)
+shape = SubResource("Rect_6")
+
+[node name="BoundRight" type="CollisionShape2D" parent="Collision"]
+position = Vector2(1520, 450)
+shape = SubResource("Rect_7")
+
+[node name="BoundBottom" type="CollisionShape2D" parent="Collision"]
+position = Vector2(750, 920)
+shape = SubResource("Rect_8")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(250, 800)
+position_smoothing_enabled = true
+position_smoothing_speed = 6.0
+
+[node name="UI" type="CanvasLayer" parent="."]
+
+[node name="DialogueBox" parent="UI" instance=ExtResource("14_r")]
+
+[node name="PhotoHud" parent="UI" instance=ExtResource("15_r")]

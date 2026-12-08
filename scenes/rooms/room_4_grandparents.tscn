@@ -1,0 +1,341 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/rooms/room_base.gd" id="1_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/environment/floor_wood.png" id="2_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/environment/wall_grandparents.png" id="3_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/environment/baseboard.png" id="4_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/environment/window.png" id="5_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/environment/soot_blotch.png" id="6_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/interactables/reading_glasses.png" id="7_r"]
+[ext_resource type="PackedScene" path="res://scenes/interactables/interactable_item.tscn" id="8_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/interactables/grandparents_bed.png" id="9_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/interactables/wooden_cane.png" id="10_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/interactables/closet_gap.png" id="11_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/interactables/photo_piece.png" id="12_r"]
+[ext_resource type="PackedScene" path="res://scenes/interactables/photo_piece_pickup.tscn" id="13_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/interactables/old_clock.png" id="14_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/interactables/knitting_basket.png" id="15_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/interactables/room_door.png" id="16_r"]
+[ext_resource type="PackedScene" path="res://scenes/interactables/room_portal.tscn" id="17_r"]
+[ext_resource type="PackedScene" path="res://player.tscn" id="18_r"]
+[ext_resource type="PackedScene" path="res://scenes/ui/dialogue_box.tscn" id="19_r"]
+[ext_resource type="PackedScene" path="res://scenes/ui/photo_hud.tscn" id="20_r"]
+
+[sub_resource type="RectangleShape2D" id="Rect_1"]
+size = Vector2(110, 90)
+
+[sub_resource type="RectangleShape2D" id="Rect_2"]
+size = Vector2(316, 90)
+
+[sub_resource type="RectangleShape2D" id="Rect_3"]
+size = Vector2(110, 90)
+
+[sub_resource type="RectangleShape2D" id="Rect_4"]
+size = Vector2(172, 90)
+
+[sub_resource type="RectangleShape2D" id="Rect_5"]
+size = Vector2(110, 90)
+
+[sub_resource type="RectangleShape2D" id="Rect_6"]
+size = Vector2(110, 90)
+
+[sub_resource type="RectangleShape2D" id="Rect_7"]
+size = Vector2(110, 90)
+
+[sub_resource type="RectangleShape2D" id="Rect_8"]
+size = Vector2(151, 90)
+
+[sub_resource type="RectangleShape2D" id="Rect_9"]
+size = Vector2(1500, 20)
+
+[sub_resource type="RectangleShape2D" id="Rect_10"]
+size = Vector2(40, 1030)
+
+[sub_resource type="RectangleShape2D" id="Rect_11"]
+size = Vector2(40, 1030)
+
+[sub_resource type="RectangleShape2D" id="Rect_12"]
+size = Vector2(1580, 40)
+
+[sub_resource type="RectangleShape2D" id="Rect_13"]
+size = Vector2(330, 40)
+
+[sub_resource type="RectangleShape2D" id="Rect_14"]
+size = Vector2(180, 30)
+
+[sub_resource type="RectangleShape2D" id="Rect_15"]
+size = Vector2(110, 26)
+
+[node name="Room4Grandparents" type="Node2D"]
+script = ExtResource("1_r")
+intro_dialogue_id = "room4_intro"
+intro_seen_flag = "room4_intro_seen"
+world_size = Vector2(1500, 950)
+darkness_color = Color(0.46, 0.46, 0.6, 1)
+
+[node name="Floor" type="Sprite2D" parent="."]
+texture_repeat = 2
+position = Vector2(750, 615)
+scale = Vector2(4, 4)
+texture = ExtResource("2_r")
+region_enabled = true
+region_rect = Rect2(0, 0, 375, 167.5)
+
+[node name="Wall" type="Sprite2D" parent="."]
+texture_repeat = 2
+position = Vector2(750, 140)
+scale = Vector2(4, 4)
+texture = ExtResource("3_r")
+region_enabled = true
+region_rect = Rect2(0, 0, 375, 70)
+
+[node name="Baseboard" type="Sprite2D" parent="."]
+texture_repeat = 2
+position = Vector2(750, 272)
+scale = Vector2(4, 4)
+texture = ExtResource("4_r")
+region_enabled = true
+region_rect = Rect2(0, 0, 375, 4)
+
+[node name="Window0" type="Sprite2D" parent="."]
+position = Vector2(560, 120)
+scale = Vector2(6, 6)
+texture = ExtResource("5_r")
+
+[node name="Soot0" type="Sprite2D" parent="." groups=["soot"]]
+position = Vector2(396, 60)
+scale = Vector2(3.3, 2.6)
+texture = ExtResource("6_r")
+
+[node name="Soot1" type="Sprite2D" parent="." groups=["soot"]]
+position = Vector2(106, 149)
+scale = Vector2(3.7, 2.9)
+texture = ExtResource("6_r")
+
+[node name="Soot2" type="Sprite2D" parent="." groups=["soot"]]
+position = Vector2(799, 95)
+scale = Vector2(3.8, 3.0)
+texture = ExtResource("6_r")
+
+[node name="Soot3" type="Sprite2D" parent="." groups=["soot"]]
+position = Vector2(1343, 685)
+scale = Vector2(5.4, 4.3)
+texture = ExtResource("6_r")
+
+[node name="Soot4" type="Sprite2D" parent="." groups=["soot"]]
+position = Vector2(339, 677)
+scale = Vector2(3.3, 2.6)
+texture = ExtResource("6_r")
+
+[node name="Soot5" type="Sprite2D" parent="." groups=["soot"]]
+position = Vector2(891, 174)
+scale = Vector2(3.7, 3.0)
+texture = ExtResource("6_r")
+
+[node name="Soot6" type="Sprite2D" parent="." groups=["soot"]]
+position = Vector2(455, 786)
+scale = Vector2(3.0, 2.4)
+texture = ExtResource("6_r")
+
+[node name="Soot7" type="Sprite2D" parent="." groups=["soot"]]
+position = Vector2(471, 180)
+scale = Vector2(4.2, 3.4)
+texture = ExtResource("6_r")
+
+[node name="Soot8" type="Sprite2D" parent="." groups=["soot"]]
+position = Vector2(882, 411)
+scale = Vector2(3.8, 3.0)
+texture = ExtResource("6_r")
+
+[node name="Soot9" type="Sprite2D" parent="." groups=["soot"]]
+position = Vector2(1148, 583)
+scale = Vector2(4.6, 3.6)
+texture = ExtResource("6_r")
+
+[node name="World" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="Props" type="Node2D" parent="World"]
+y_sort_enabled = true
+
+[node name="ReadingGlasses" parent="World/Props" instance=ExtResource("8_r")]
+position = Vector2(230, 430)
+item_id = "readingglasses"
+display_name = "Look"
+item_texture = ExtResource("7_r")
+sprite_scale = Vector2(4, 4)
+dialogue_id = "gp_glasses"
+prompt_offset = Vector2(0, -70)
+
+[node name="Sprite2D" parent="World/Props/ReadingGlasses" index="0"]
+position = Vector2(0, -24)
+
+[node name="CollisionShape2D" parent="World/Props/ReadingGlasses" index="1"]
+position = Vector2(0, -10)
+shape = SubResource("Rect_1")
+
+[node name="GrandparentsBed" parent="World/Props" instance=ExtResource("8_r")]
+position = Vector2(470, 600)
+item_id = "grandparentsbed"
+display_name = "Look"
+item_texture = ExtResource("9_r")
+sprite_scale = Vector2(8, 8)
+dialogue_id = "gp_bed"
+completed_dialogue_id = "gp_bed_done"
+completed_check_flag = "hid_under_bed"
+prompt_offset = Vector2(0, -230)
+
+[node name="Sprite2D" parent="World/Props/GrandparentsBed" index="0"]
+position = Vector2(0, -104)
+
+[node name="CollisionShape2D" parent="World/Props/GrandparentsBed" index="1"]
+position = Vector2(0, 30)
+shape = SubResource("Rect_2")
+
+[node name="WoodenCane" parent="World/Props" instance=ExtResource("8_r")]
+position = Vector2(720, 300)
+item_id = "woodencane"
+display_name = "Look"
+item_texture = ExtResource("10_r")
+sprite_scale = Vector2(5, 5)
+dialogue_id = "gp_cane"
+prompt_offset = Vector2(0, -162)
+
+[node name="Sprite2D" parent="World/Props/WoodenCane" index="0"]
+position = Vector2(0, -70)
+
+[node name="CollisionShape2D" parent="World/Props/WoodenCane" index="1"]
+position = Vector2(0, 30)
+shape = SubResource("Rect_3")
+
+[node name="ClosetGap" parent="World/Props" instance=ExtResource("8_r")]
+position = Vector2(920, 300)
+item_id = "closetgap"
+display_name = "Squeeze in"
+item_texture = ExtResource("11_r")
+sprite_scale = Vector2(8, 8)
+dialogue_id = "gp_closet_open"
+locked_dialogue_id = "gp_closet_locked"
+required_flags = Array[String](["hid_under_bed"])
+one_shot = true
+prompt_offset = Vector2(0, -326)
+
+[node name="Sprite2D" parent="World/Props/ClosetGap" index="0"]
+position = Vector2(0, -152)
+
+[node name="CollisionShape2D" parent="World/Props/ClosetGap" index="1"]
+position = Vector2(0, 30)
+shape = SubResource("Rect_4")
+
+[node name="PhotoPiece4" parent="World/Props" instance=ExtResource("13_r")]
+position = Vector2(920, 400)
+item_id = "photopiece4"
+display_name = "Pick up"
+item_texture = ExtResource("12_r")
+sprite_scale = Vector2(3, 3)
+dialogue_id = "photo_piece_4"
+reveal_on_flag = "closet_gap_cleared"
+grants_photo_piece = 4
+prompt_offset = Vector2(0, -70)
+
+[node name="Sprite2D" parent="World/Props/PhotoPiece4" index="0"]
+position = Vector2(0, -24)
+
+[node name="CollisionShape2D" parent="World/Props/PhotoPiece4" index="1"]
+position = Vector2(0, -10)
+shape = SubResource("Rect_5")
+
+[node name="OldClock" parent="World/Props" instance=ExtResource("8_r")]
+position = Vector2(1160, 300)
+item_id = "oldclock"
+display_name = "Look"
+item_texture = ExtResource("14_r")
+sprite_scale = Vector2(6, 6)
+dialogue_id = "gp_clock"
+prompt_offset = Vector2(0, -190)
+
+[node name="Sprite2D" parent="World/Props/OldClock" index="0"]
+position = Vector2(0, -84)
+
+[node name="CollisionShape2D" parent="World/Props/OldClock" index="1"]
+position = Vector2(0, 30)
+shape = SubResource("Rect_6")
+
+[node name="KnittingBasket" parent="World/Props" instance=ExtResource("8_r")]
+position = Vector2(1100, 650)
+item_id = "knittingbasket"
+display_name = "Look"
+item_texture = ExtResource("15_r")
+sprite_scale = Vector2(5, 5)
+dialogue_id = "gp_knitting"
+prompt_offset = Vector2(0, -112)
+
+[node name="Sprite2D" parent="World/Props/KnittingBasket" index="0"]
+position = Vector2(0, -45)
+
+[node name="CollisionShape2D" parent="World/Props/KnittingBasket" index="1"]
+position = Vector2(0, -10)
+shape = SubResource("Rect_7")
+
+[node name="HallDoor" parent="World/Props" instance=ExtResource("17_r")]
+position = Vector2(1380, 281)
+item_id = "halldoor"
+display_name = "Open"
+item_texture = ExtResource("16_r")
+sprite_scale = Vector2(7, 7)
+dialogue_id = "upstairs_to_room5_open"
+locked_dialogue_id = "upstairs_to_room5_locked"
+required_room_unlocked = "room_5_bedroom"
+prompt_offset = Vector2(0, -302)
+
+[node name="Sprite2D" parent="World/Props/HallDoor" index="0"]
+position = Vector2(0, -140)
+
+[node name="CollisionShape2D" parent="World/Props/HallDoor" index="1"]
+position = Vector2(0, 30)
+shape = SubResource("Rect_8")
+
+[node name="Player" parent="World" instance=ExtResource("18_r")]
+position = Vector2(250, 850)
+scale = Vector2(0.55, 0.55)
+
+[node name="Collision" type="StaticBody2D" parent="."]
+
+[node name="BackWall" type="CollisionShape2D" parent="Collision"]
+position = Vector2(750, 270)
+shape = SubResource("Rect_9")
+
+[node name="BoundLeft" type="CollisionShape2D" parent="Collision"]
+position = Vector2(-20, 475)
+shape = SubResource("Rect_10")
+
+[node name="BoundRight" type="CollisionShape2D" parent="Collision"]
+position = Vector2(1520, 475)
+shape = SubResource("Rect_11")
+
+[node name="BoundBottom" type="CollisionShape2D" parent="Collision"]
+position = Vector2(750, 970)
+shape = SubResource("Rect_12")
+
+[node name="GrandparentsBedBase" type="CollisionShape2D" parent="Collision"]
+position = Vector2(470, 580)
+shape = SubResource("Rect_13")
+
+[node name="ClosetGapBase" type="CollisionShape2D" parent="Collision"]
+position = Vector2(920, 285)
+shape = SubResource("Rect_14")
+
+[node name="OldClockBase" type="CollisionShape2D" parent="Collision"]
+position = Vector2(1160, 287)
+shape = SubResource("Rect_15")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(250, 850)
+position_smoothing_enabled = true
+position_smoothing_speed = 6.0
+
+[node name="UI" type="CanvasLayer" parent="."]
+
+[node name="DialogueBox" parent="UI" instance=ExtResource("19_r")]
+
+[node name="PhotoHud" parent="UI" instance=ExtResource("20_r")]

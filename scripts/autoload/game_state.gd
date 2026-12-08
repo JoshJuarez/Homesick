@@ -40,7 +40,8 @@ func _ensure_input_actions() -> void:
 	_register_key_action("dialogue_advance", [KEY_E, KEY_SPACE, KEY_ENTER])
 	_register_key_action("move_left", [KEY_A, KEY_LEFT])
 	_register_key_action("move_right", [KEY_D, KEY_RIGHT])
-	_register_key_action("jump", [KEY_W, KEY_UP, KEY_SPACE])
+	_register_key_action("move_up", [KEY_W, KEY_UP])
+	_register_key_action("move_down", [KEY_S, KEY_DOWN])
 
 
 func _register_key_action(action_name: String, keys: Array[Key]) -> void:

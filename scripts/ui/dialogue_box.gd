@@ -13,11 +13,19 @@ class_name PixelDialogueBox
 @export var auto_register: bool = true
 
 const PORTRAIT_TEXTURES := {
-	"boy": preload("res://assets/sprites/portraits/portrait_boy.png"),
-	"boy_bandaged": preload("res://assets/sprites/portraits/portrait_boy_bandaged.png"),
+	"boy": preload("res://assets/sprites/portraits/portrait_boy_closeup.png"),
+	"boy_bandaged": preload("res://assets/sprites/portraits/portrait_boy_bandaged_closeup.png"),
 	"doctor": preload("res://assets/sprites/portraits/portrait_doctor.png"),
 	"memory": preload("res://assets/sprites/portraits/portrait_memory.png"),
 }
+
+## The boy's face changes as memories return: confused -> sad -> crying.
+const MOOD_PORTRAITS := [
+	preload("res://assets/sprites/portraits/portrait_boy_mood_0.png"),
+	preload("res://assets/sprites/portraits/portrait_boy_mood_1.png"),
+	preload("res://assets/sprites/portraits/portrait_boy_mood_2.png"),
+]
+const MOOD_SHADER := preload("res://shaders/doll_mood.gdshader")
 
 const SPEAKER_COLORS := {
 	"Boy": Color(0.95, 0.80, 0.52),
@@ -132,8 +140,12 @@ func display_line(line: Dictionary) -> void:
 		)
 
 	var portrait_key: String = str(line.get("portrait", ""))
-	if PORTRAIT_TEXTURES.has(portrait_key):
+	if portrait_key == "boy" or portrait_key == "boy_bandaged":
 		portrait_frame.visible = true
+		_apply_boy_mood_portrait()
+	elif PORTRAIT_TEXTURES.has(portrait_key):
+		portrait_frame.visible = true
+		portrait_rect.material = null
 		portrait_rect.texture = PORTRAIT_TEXTURES[portrait_key]
 	else:
 		portrait_frame.visible = false
@@ -330,3 +342,24 @@ func _on_choice_button_pressed(index: int) -> void:
 	if _is_typing:
 		return
 	DialogueManager.select_choice(index)
+
+
+## Picks the boy's expression and applies the same sadness/burn shader as his sprite.
+func _apply_boy_mood_portrait() -> void:
+	var memories: int = GameState.get_photo_piece_count()
+	var ending: bool = GameState.has_flag("ending_reveal")
+	var idx := 0
+	if ending or memories >= 3:
+		idx = 2
+	elif memories >= 1:
+		idx = 1
+	portrait_rect.texture = MOOD_PORTRAITS[idx]
+	var mat := portrait_rect.material as ShaderMaterial
+	if mat == null:
+		mat = ShaderMaterial.new()
+		mat.shader = MOOD_SHADER
+		portrait_rect.material = mat
+	var t := float(memories) / 5.0
+	mat.set_shader_parameter("sadness", 1.0 if ending else t * 0.85)
+	mat.set_shader_parameter("burn", 1.0 if ending else t * 0.75)
+	mat.set_shader_parameter("pixel_size", 5.0)
