@@ -1,0 +1,13 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/interactables/interactable_item.tscn" id="1_base"]
+[ext_resource type="Texture2D" path="res://assets/sprites/interactables/photo_piece.png" id="2_phototex"]
+
+[node name="PhotoPiecePickup" instance=ExtResource("1_base")]
+display_name = "Photo Piece"
+item_texture = ExtResource("2_phototex")
+sprite_scale = Vector2(3, 3)
+hide_after_complete = true
+one_shot = true
+grants_photo_piece = 1
+bob_when_visible = true

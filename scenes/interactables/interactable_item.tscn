@@ -1,0 +1,71 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/interactables/interactable_item.gd" id="1_itemscript"]
+[ext_resource type="Texture2D" path="res://assets/sprites/ui/prompt_e_badge.png" id="2_ebadge"]
+[ext_resource type="Texture2D" path="res://assets/sprites/interactables/photo_piece.png" id="3_defaulttex"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_zone"]
+size = Vector2(76, 84)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_prompt"]
+content_margin_left = 8.0
+content_margin_top = 4.0
+content_margin_right = 8.0
+content_margin_bottom = 4.0
+bg_color = Color(0.09, 0.07, 0.11, 0.9)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.76, 0.58, 0.38, 1)
+
+[node name="InteractableItem" type="Area2D"]
+collision_layer = 4
+collision_mask = 3
+script = ExtResource("1_itemscript")
+item_texture = ExtResource("3_defaulttex")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture_filter = 1
+scale = Vector2(3, 3)
+texture = ExtResource("3_defaulttex")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_zone")
+
+[node name="PromptAnchor" type="Node2D" parent="."]
+z_index = 20
+position = Vector2(0, -52)
+
+[node name="PromptPanel" type="PanelContainer" parent="PromptAnchor"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -64.0
+offset_top = -16.0
+offset_right = 64.0
+offset_bottom = 14.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_prompt")
+
+[node name="HBox" type="HBoxContainer" parent="PromptAnchor/PromptPanel"]
+layout_mode = 2
+theme_override_constants/separation = 6
+alignment = 1
+
+[node name="KeyBadge" type="TextureRect" parent="PromptAnchor/PromptPanel/HBox"]
+texture_filter = 1
+custom_minimum_size = Vector2(20, 20)
+layout_mode = 2
+texture = ExtResource("2_ebadge")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ActionLabel" type="Label" parent="PromptAnchor/PromptPanel/HBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.92, 0.82, 1)
+text = "Inspect"
+vertical_alignment = 1

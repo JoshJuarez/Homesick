@@ -1,0 +1,141 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/dialogue_box.gd" id="1_dbscript"]
+[ext_resource type="Texture2D" path="res://assets/sprites/ui/dialogue_box_9patch.png" id="2_boxtex"]
+[ext_resource type="Texture2D" path="res://assets/sprites/ui/nameplate_9patch.png" id="3_nametex"]
+[ext_resource type="Texture2D" path="res://assets/sprites/ui/portrait_frame.png" id="4_portframe"]
+[ext_resource type="Texture2D" path="res://assets/sprites/portraits/portrait_boy.png" id="5_defaultport"]
+[ext_resource type="Texture2D" path="res://assets/sprites/ui/next_arrow.png" id="6_nextarrow"]
+
+[node name="DialogueBox" type="Control"]
+texture_filter = 1
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_dbscript")
+
+[node name="RootPanel" type="NinePatchRect" parent="."]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -390.0
+offset_top = -220.0
+offset_right = 390.0
+offset_bottom = -22.0
+grow_horizontal = 2
+grow_vertical = 0
+texture = ExtResource("2_boxtex")
+patch_margin_left = 12
+patch_margin_top = 12
+patch_margin_right = 12
+patch_margin_bottom = 12
+
+[node name="Nameplate" type="NinePatchRect" parent="RootPanel"]
+texture_filter = 1
+layout_mode = 0
+offset_left = 22.0
+offset_top = -20.0
+offset_right = 190.0
+offset_bottom = 14.0
+texture = ExtResource("3_nametex")
+patch_margin_left = 6
+patch_margin_top = 6
+patch_margin_right = 6
+patch_margin_bottom = 6
+
+[node name="SpeakerLabel" type="Label" parent="RootPanel/Nameplate"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.95, 0.8, 0.52, 1)
+text = "BOY"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MainRow" type="HBoxContainer" parent="RootPanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 22.0
+offset_top = 22.0
+offset_right = -22.0
+offset_bottom = -20.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 18
+
+[node name="PortraitFrame" type="NinePatchRect" parent="RootPanel/MainRow"]
+texture_filter = 1
+custom_minimum_size = Vector2(120, 120)
+layout_mode = 2
+size_flags_vertical = 4
+texture = ExtResource("4_portframe")
+patch_margin_left = 6
+patch_margin_top = 6
+patch_margin_right = 6
+patch_margin_bottom = 6
+
+[node name="PortraitTexture" type="TextureRect" parent="RootPanel/MainRow/PortraitFrame"]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 10.0
+offset_top = 10.0
+offset_right = -10.0
+offset_bottom = -10.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("5_defaultport")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TextColumn" type="VBoxContainer" parent="RootPanel/MainRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="DialogueText" type="RichTextLabel" parent="RootPanel/MainRow/TextColumn"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/default_color = Color(0.94, 0.91, 0.85, 1)
+bbcode_enabled = true
+text = "..."
+scroll_active = false
+
+[node name="ChoicesBox" type="VBoxContainer" parent="RootPanel/MainRow/TextColumn"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="NextIndicator" type="TextureRect" parent="RootPanel"]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -38.0
+offset_top = -28.0
+offset_right = -14.0
+offset_bottom = -12.0
+grow_horizontal = 0
+grow_vertical = 0
+texture = ExtResource("6_nextarrow")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="BlipPlayer" type="AudioStreamPlayer" parent="."]
