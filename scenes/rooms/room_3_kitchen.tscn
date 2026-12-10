@@ -5,77 +5,78 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/environment/wall_kitchen.png" id="3_r"]
 [ext_resource type="Texture2D" path="res://assets/sprites/environment/baseboard.png" id="4_r"]
 [ext_resource type="Texture2D" path="res://assets/sprites/environment/window.png" id="5_r"]
-[ext_resource type="Texture2D" path="res://assets/sprites/environment/soot_blotch.png" id="6_r"]
-[ext_resource type="Texture2D" path="res://assets/sprites/interactables/broken_fridge.png" id="7_r"]
-[ext_resource type="PackedScene" path="res://scenes/interactables/interactable_item.tscn" id="8_r"]
-[ext_resource type="Texture2D" path="res://assets/sprites/interactables/wrecked_oven.png" id="9_r"]
-[ext_resource type="Texture2D" path="res://assets/sprites/interactables/dry_sink.png" id="10_r"]
-[ext_resource type="Script" path="res://scripts/interactables/drawer_interactable.gd" id="11_r"]
-[ext_resource type="Texture2D" path="res://assets/sprites/interactables/kitchen_drawers.png" id="12_r"]
-[ext_resource type="Texture2D" path="res://assets/sprites/interactables/apron_hook.png" id="13_r"]
-[ext_resource type="Texture2D" path="res://assets/sprites/interactables/photo_piece.png" id="14_r"]
-[ext_resource type="PackedScene" path="res://scenes/interactables/photo_piece_pickup.tscn" id="15_r"]
-[ext_resource type="Texture2D" path="res://assets/sprites/interactables/lunchbox.png" id="16_r"]
-[ext_resource type="Texture2D" path="res://assets/sprites/interactables/recipe_cards.png" id="17_r"]
-[ext_resource type="Texture2D" path="res://assets/sprites/interactables/room_door.png" id="18_r"]
-[ext_resource type="PackedScene" path="res://scenes/interactables/room_portal.tscn" id="19_r"]
-[ext_resource type="PackedScene" path="res://player.tscn" id="20_r"]
-[ext_resource type="PackedScene" path="res://scenes/ui/dialogue_box.tscn" id="21_r"]
-[ext_resource type="PackedScene" path="res://scenes/ui/photo_hud.tscn" id="22_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/decor/picture_frame.png" id="6_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/environment/soot_blotch.png" id="7_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/decor/kitchen_table.png" id="8_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/decor/chair.png" id="9_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/decor/cardboard_box.png" id="10_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/decor/potted_plant.png" id="11_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/interactables/broken_fridge.png" id="12_r"]
+[ext_resource type="PackedScene" path="res://scenes/interactables/interactable_item.tscn" id="13_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/interactables/wrecked_oven.png" id="14_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/interactables/dry_sink.png" id="15_r"]
+[ext_resource type="Script" path="res://scripts/interactables/drawer_interactable.gd" id="16_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/interactables/kitchen_drawers.png" id="17_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/interactables/apron_hook.png" id="18_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/interactables/photo_piece.png" id="19_r"]
+[ext_resource type="PackedScene" path="res://scenes/interactables/photo_piece_pickup.tscn" id="20_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/interactables/lunchbox.png" id="21_r"]
+[ext_resource type="Script" path="res://scripts/interactables/document_interactable.gd" id="22_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/interactables/recipe_cards.png" id="23_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/decor/paper_note.png" id="24_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/interactables/room_door.png" id="25_r"]
+[ext_resource type="PackedScene" path="res://scenes/interactables/room_portal.tscn" id="26_r"]
+[ext_resource type="PackedScene" path="res://player.tscn" id="27_r"]
+[ext_resource type="PackedScene" path="res://scenes/ui/dialogue_box.tscn" id="28_r"]
+[ext_resource type="PackedScene" path="res://scenes/ui/photo_hud.tscn" id="29_r"]
 
 [sub_resource type="RectangleShape2D" id="Rect_1"]
-size = Vector2(163, 90)
-
-[sub_resource type="RectangleShape2D" id="Rect_2"]
-size = Vector2(163, 90)
-
-[sub_resource type="RectangleShape2D" id="Rect_3"]
-size = Vector2(151, 90)
-
-[sub_resource type="RectangleShape2D" id="Rect_4"]
-size = Vector2(96, 90)
-
-[sub_resource type="RectangleShape2D" id="Rect_5"]
-size = Vector2(96, 90)
-
-[sub_resource type="RectangleShape2D" id="Rect_6"]
-size = Vector2(96, 90)
-
-[sub_resource type="RectangleShape2D" id="Rect_7"]
-size = Vector2(110, 90)
-
-[sub_resource type="RectangleShape2D" id="Rect_8"]
-size = Vector2(110, 90)
-
-[sub_resource type="RectangleShape2D" id="Rect_9"]
-size = Vector2(110, 90)
-
-[sub_resource type="RectangleShape2D" id="Rect_10"]
-size = Vector2(110, 90)
-
-[sub_resource type="RectangleShape2D" id="Rect_11"]
-size = Vector2(151, 90)
-
-[sub_resource type="RectangleShape2D" id="Rect_12"]
 size = Vector2(1500, 20)
 
-[sub_resource type="RectangleShape2D" id="Rect_13"]
+[sub_resource type="RectangleShape2D" id="Rect_2"]
 size = Vector2(40, 1030)
 
-[sub_resource type="RectangleShape2D" id="Rect_14"]
+[sub_resource type="RectangleShape2D" id="Rect_3"]
 size = Vector2(40, 1030)
 
-[sub_resource type="RectangleShape2D" id="Rect_15"]
+[sub_resource type="RectangleShape2D" id="Rect_4"]
 size = Vector2(1580, 40)
 
+[sub_resource type="RectangleShape2D" id="Rect_5"]
+size = Vector2(135, 55)
+
+[sub_resource type="RectangleShape2D" id="Rect_6"]
+size = Vector2(38, 28)
+
+[sub_resource type="RectangleShape2D" id="Rect_7"]
+size = Vector2(38, 28)
+
+[sub_resource type="RectangleShape2D" id="Rect_8"]
+size = Vector2(64, 33)
+
+[sub_resource type="RectangleShape2D" id="Rect_9"]
+size = Vector2(44, 30)
+
+[sub_resource type="RectangleShape2D" id="Rect_10"]
+size = Vector2(105, 28)
+
+[sub_resource type="RectangleShape2D" id="Rect_11"]
+size = Vector2(105, 28)
+
+[sub_resource type="RectangleShape2D" id="Rect_12"]
+size = Vector2(97, 28)
+
+[sub_resource type="RectangleShape2D" id="Rect_13"]
+size = Vector2(1500, 360)
+
+[sub_resource type="RectangleShape2D" id="Rect_14"]
+size = Vector2(80, 950)
+
+[sub_resource type="RectangleShape2D" id="Rect_15"]
+size = Vector2(80, 950)
+
 [sub_resource type="RectangleShape2D" id="Rect_16"]
-size = Vector2(170, 30)
-
-[sub_resource type="RectangleShape2D" id="Rect_17"]
-size = Vector2(170, 30)
-
-[sub_resource type="RectangleShape2D" id="Rect_18"]
-size = Vector2(160, 30)
+size = Vector2(1500, 80)
 
 [node name="Room3Kitchen" type="Node2D"]
 script = ExtResource("1_r")
@@ -83,6 +84,8 @@ intro_dialogue_id = "room3_intro"
 intro_seen_flag = "room3_intro_seen"
 world_size = Vector2(1500, 950)
 darkness_color = Color(0.56, 0.54, 0.62, 1)
+music_pitch = 0.96
+perch_dialogues = {"kitchen_drawer_complete": NodePath("World/Props/DrawerTop"), "kitchen_apron": NodePath("World/Props/DrawerTop"), "photo_piece_3": NodePath("World/Props/DrawerTop"), "kitchen_drawer_already_done": NodePath("World/Props/DrawerTop")}
 
 [node name="Floor" type="Sprite2D" parent="."]
 texture_repeat = 2
@@ -113,55 +116,60 @@ position = Vector2(700, 110)
 scale = Vector2(6, 6)
 texture = ExtResource("5_r")
 
+[node name="Flat0" type="Sprite2D" parent="."]
+position = Vector2(1250, 140)
+scale = Vector2(4, 4)
+texture = ExtResource("6_r")
+
 [node name="Soot0" type="Sprite2D" parent="." groups=["soot"]]
 position = Vector2(398, 530)
 scale = Vector2(4.9, 3.9)
-texture = ExtResource("6_r")
+texture = ExtResource("7_r")
 
 [node name="Soot1" type="Sprite2D" parent="." groups=["soot"]]
 position = Vector2(167, 797)
 scale = Vector2(4.7, 3.7)
-texture = ExtResource("6_r")
+texture = ExtResource("7_r")
 
 [node name="Soot2" type="Sprite2D" parent="." groups=["soot"]]
 position = Vector2(336, 628)
 scale = Vector2(4.2, 3.4)
-texture = ExtResource("6_r")
+texture = ExtResource("7_r")
 
 [node name="Soot3" type="Sprite2D" parent="." groups=["soot"]]
 position = Vector2(1233, 406)
 scale = Vector2(5.2, 4.2)
-texture = ExtResource("6_r")
+texture = ExtResource("7_r")
 
 [node name="Soot4" type="Sprite2D" parent="." groups=["soot"]]
 position = Vector2(979, 52)
 scale = Vector2(3.9, 3.1)
-texture = ExtResource("6_r")
+texture = ExtResource("7_r")
 
 [node name="Soot5" type="Sprite2D" parent="." groups=["soot"]]
 position = Vector2(121, 589)
 scale = Vector2(5.1, 4.1)
-texture = ExtResource("6_r")
+texture = ExtResource("7_r")
 
 [node name="Soot6" type="Sprite2D" parent="." groups=["soot"]]
 position = Vector2(1314, 776)
 scale = Vector2(5.9, 4.7)
-texture = ExtResource("6_r")
+texture = ExtResource("7_r")
 
 [node name="Soot7" type="Sprite2D" parent="." groups=["soot"]]
 position = Vector2(259, 340)
 scale = Vector2(3.7, 2.9)
-texture = ExtResource("6_r")
+texture = ExtResource("7_r")
 
 [node name="Soot8" type="Sprite2D" parent="." groups=["soot"]]
 position = Vector2(1373, 677)
 scale = Vector2(4.3, 3.4)
-texture = ExtResource("6_r")
+texture = ExtResource("7_r")
 
 [node name="Soot9" type="Sprite2D" parent="." groups=["soot"]]
 position = Vector2(1196, 624)
 scale = Vector2(4.8, 3.8)
-texture = ExtResource("6_r")
+texture = ExtResource("7_r")
 
 [node name="World" type="Node2D" parent="."]
 y_sort_enabled = true
@@ -169,194 +177,200 @@ y_sort_enabled = true
 [node name="Props" type="Node2D" parent="World"]
 y_sort_enabled = true
 
-[node name="BrokenFridge" parent="World/Props" instance=ExtResource("8_r")]
-position = Vector2(160, 300)
+[node name="Decor0" type="Sprite2D" parent="World/Props"]
+position = Vector2(820, 640)
+scale = Vector2(5, 5)
+texture = ExtResource("8_r")
+offset = Vector2(0, -10)
+
+[node name="Decor1" type="Sprite2D" parent="World/Props"]
+position = Vector2(720, 660)
+scale = Vector2(4, 4)
+texture = ExtResource("9_r")
+offset = Vector2(0, -10)
+
+[node name="Decor2" type="Sprite2D" parent="World/Props"]
+position = Vector2(920, 660)
+scale = Vector2(4, 4)
+texture = ExtResource("9_r")
+offset = Vector2(0, -10)
+
+[node name="Decor3" type="Sprite2D" parent="World/Props"]
+position = Vector2(1250, 850)
+scale = Vector2(4, 4)
+texture = ExtResource("10_r")
+offset = Vector2(0, -7.5)
+
+[node name="Decor4" type="Sprite2D" parent="World/Props"]
+position = Vector2(1460, 320)
+scale = Vector2(4, 4)
+texture = ExtResource("11_r")
+offset = Vector2(0, -11)
+
+[node name="BrokenFridge" parent="World/Props" instance=ExtResource("13_r")]
+position = Vector2(150, 300)
 item_id = "brokenfridge"
 display_name = "Look"
-item_texture = ExtResource("7_r")
-sprite_scale = Vector2(7, 7)
+item_texture = ExtResource("12_r")
+sprite_scale = Vector2(4.5, 4.5)
 dialogue_id = "kitchen_fridge"
-prompt_offset = Vector2(0, -302)
+prompt_offset = Vector2(0, -202)
+sprite_offset = Vector2(0, -90)
+zone_size = Vector2(110, 90)
+zone_offset = Vector2(0, 30)
 
-[node name="Sprite2D" parent="World/Props/BrokenFridge" index="0"]
-position = Vector2(0, -140)
-
-[node name="CollisionShape2D" parent="World/Props/BrokenFridge" index="1"]
-position = Vector2(0, 30)
-shape = SubResource("Rect_1")
-
-[node name="WreckedOven" parent="World/Props" instance=ExtResource("8_r")]
+[node name="WreckedOven" parent="World/Props" instance=ExtResource("13_r")]
 position = Vector2(360, 300)
 item_id = "wreckedoven"
 display_name = "Look"
-item_texture = ExtResource("9_r")
-sprite_scale = Vector2(7, 7)
+item_texture = ExtResource("14_r")
+sprite_scale = Vector2(4.5, 4.5)
 dialogue_id = "kitchen_oven"
-prompt_offset = Vector2(0, -218)
+prompt_offset = Vector2(0, -148)
+sprite_offset = Vector2(0, -63)
+zone_size = Vector2(110, 90)
+zone_offset = Vector2(0, 30)
 
-[node name="Sprite2D" parent="World/Props/WreckedOven" index="0"]
-position = Vector2(0, -98)
-
-[node name="CollisionShape2D" parent="World/Props/WreckedOven" index="1"]
-position = Vector2(0, 30)
-shape = SubResource("Rect_2")
-
-[node name="DrySink" parent="World/Props" instance=ExtResource("8_r")]
+[node name="DrySink" parent="World/Props" instance=ExtResource("13_r")]
 position = Vector2(560, 300)
 item_id = "drysink"
 display_name = "Turn tap"
-item_texture = ExtResource("10_r")
-sprite_scale = Vector2(7, 7)
+item_texture = ExtResource("15_r")
+sprite_scale = Vector2(4.5, 4.5)
 dialogue_id = "kitchen_sink"
-prompt_offset = Vector2(0, -190)
+prompt_offset = Vector2(0, -130)
+sprite_offset = Vector2(0, -54)
+zone_size = Vector2(110, 90)
+zone_offset = Vector2(0, 30)
 
-[node name="Sprite2D" parent="World/Props/DrySink" index="0"]
-position = Vector2(0, -84)
-
-[node name="CollisionShape2D" parent="World/Props/DrySink" index="1"]
-position = Vector2(0, 30)
-shape = SubResource("Rect_3")
-
-[node name="DrawerBottom" parent="World/Props" instance=ExtResource("8_r")]
+[node name="DrawerBottom" parent="World/Props" instance=ExtResource("13_r")]
 position = Vector2(760, 300)
-script = ExtResource("11_r")
+script = ExtResource("16_r")
 item_id = "drawerbottom"
 display_name = "Bottom drawer"
-item_texture = ExtResource("12_r")
+item_texture = ExtResource("17_r")
 sprite_scale = Vector2(4, 4)
 drawer_slot = "bottom"
 prompt_offset = Vector2(0, -134)
+sprite_offset = Vector2(0, -56)
+zone_size = Vector2(96, 90)
+zone_offset = Vector2(0, 30)
 
-[node name="Sprite2D" parent="World/Props/DrawerBottom" index="0"]
-position = Vector2(0, -56)
-
-[node name="CollisionShape2D" parent="World/Props/DrawerBottom" index="1"]
-position = Vector2(0, 30)
-shape = SubResource("Rect_4")
-
-[node name="DrawerMiddle" parent="World/Props" instance=ExtResource("8_r")]
+[node name="DrawerMiddle" parent="World/Props" instance=ExtResource("13_r")]
 position = Vector2(860, 300)
-script = ExtResource("11_r")
+script = ExtResource("16_r")
 item_id = "drawermiddle"
 display_name = "Middle drawer"
-item_texture = ExtResource("12_r")
+item_texture = ExtResource("17_r")
 sprite_scale = Vector2(4, 4)
 drawer_slot = "middle"
 prompt_offset = Vector2(0, -174)
+sprite_offset = Vector2(0, -96)
+zone_size = Vector2(96, 90)
+zone_offset = Vector2(0, 30)
 
-[node name="Sprite2D" parent="World/Props/DrawerMiddle" index="0"]
-position = Vector2(0, -96)
-
-[node name="CollisionShape2D" parent="World/Props/DrawerMiddle" index="1"]
-position = Vector2(0, 30)
-shape = SubResource("Rect_5")
-
-[node name="DrawerTop" parent="World/Props" instance=ExtResource("8_r")]
+[node name="DrawerTop" parent="World/Props" instance=ExtResource("13_r")]
 position = Vector2(960, 300)
-script = ExtResource("11_r")
+script = ExtResource("16_r")
 item_id = "drawertop"
 display_name = "Top drawer"
-item_texture = ExtResource("12_r")
+item_texture = ExtResource("17_r")
 sprite_scale = Vector2(4, 4)
 drawer_slot = "top"
 prompt_offset = Vector2(0, -214)
+sprite_offset = Vector2(0, -136)
+zone_size = Vector2(96, 90)
+zone_offset = Vector2(0, 30)
 
-[node name="Sprite2D" parent="World/Props/DrawerTop" index="0"]
-position = Vector2(0, -136)
-
-[node name="CollisionShape2D" parent="World/Props/DrawerTop" index="1"]
-position = Vector2(0, 30)
-shape = SubResource("Rect_6")
-
-[node name="ApronHook" parent="World/Props" instance=ExtResource("8_r")]
-position = Vector2(1110, 281)
+[node name="ApronHook" parent="World/Props" instance=ExtResource("13_r")]
+position = Vector2(1060, 281)
 item_id = "apronhook"
 display_name = "Reach"
-item_texture = ExtResource("13_r")
-sprite_scale = Vector2(6, 6)
+item_texture = ExtResource("18_r")
+sprite_scale = Vector2(5, 5)
 dialogue_id = "kitchen_apron"
 locked_dialogue_id = "kitchen_apron_locked"
 required_flags = Array[String](["drawers_stairs_built"])
 sets_flag_on_interact = "found_mom_apron"
-prompt_offset = Vector2(0, -328)
+prompt_offset = Vector2(0, -302)
+sprite_offset = Vector2(0, -215)
+zone_size = Vector2(110, 90)
+zone_offset = Vector2(0, 40)
 
-[node name="Sprite2D" parent="World/Props/ApronHook" index="0"]
-position = Vector2(0, -228)
-
-[node name="CollisionShape2D" parent="World/Props/ApronHook" index="1"]
-position = Vector2(0, 30)
-shape = SubResource("Rect_7")
-
-[node name="PhotoPiece3" parent="World/Props" instance=ExtResource("15_r")]
-position = Vector2(1250, 300)
+[node name="PhotoPiece3" parent="World/Props" instance=ExtResource("20_r")]
+position = Vector2(1170, 300)
 item_id = "photopiece3"
 display_name = "Pick up"
-item_texture = ExtResource("14_r")
+item_texture = ExtResource("19_r")
 sprite_scale = Vector2(3, 3)
 dialogue_id = "photo_piece_3"
 locked_dialogue_id = "photo_piece_3_locked"
 required_flags = Array[String](["drawers_stairs_built", "found_mom_lunchbox", "found_mom_recipes", "found_mom_apron"])
 grants_photo_piece = 3
 prompt_offset = Vector2(0, -140)
+sprite_offset = Vector2(0, -94)
+zone_size = Vector2(100, 90)
+zone_offset = Vector2(0, 40)
 
-[node name="Sprite2D" parent="World/Props/PhotoPiece3" index="0"]
-position = Vector2(0, -94)
-
-[node name="CollisionShape2D" parent="World/Props/PhotoPiece3" index="1"]
-position = Vector2(0, 30)
-shape = SubResource("Rect_8")
-
-[node name="Lunchbox" parent="World/Props" instance=ExtResource("8_r")]
+[node name="Lunchbox" parent="World/Props" instance=ExtResource("13_r")]
 position = Vector2(420, 640)
 item_id = "lunchbox"
 display_name = "Open"
-item_texture = ExtResource("16_r")
+item_texture = ExtResource("21_r")
 sprite_scale = Vector2(4, 4)
 dialogue_id = "kitchen_lunchbox"
 prompt_offset = Vector2(0, -86)
+sprite_offset = Vector2(0, -32)
+zone_size = Vector2(110, 90)
+zone_offset = Vector2(0, -10)
 
-[node name="Sprite2D" parent="World/Props/Lunchbox" index="0"]
-position = Vector2(0, -32)
-
-[node name="CollisionShape2D" parent="World/Props/Lunchbox" index="1"]
-position = Vector2(0, -10)
-shape = SubResource("Rect_9")
-
-[node name="RecipeCards" parent="World/Props" instance=ExtResource("8_r")]
-position = Vector2(820, 680)
+[node name="RecipeCards" parent="World/Props" instance=ExtResource("13_r")]
+position = Vector2(820, 642)
+script = ExtResource("22_r")
 item_id = "recipecards"
 display_name = "Read"
-item_texture = ExtResource("17_r")
-sprite_scale = Vector2(4, 4)
-dialogue_id = "kitchen_recipes"
-prompt_offset = Vector2(0, -86)
+item_texture = ExtResource("23_r")
+sprite_scale = Vector2(3, 3)
+sets_flag_on_interact = "found_mom_recipes"
+note_title = "Vanilla Sponge  -  For His 7th Birthday"
+note_body = "2 cups flour   1 cup sugar   3 eggs\n1 spoon vanilla   a little love\n\nBake 30 min. Frost blue (his favorite!)\nLight 7 candles. Ask Grandpa for his lighter."
+note_thought = "Her handwriting. My hands are shaking."
+prompt_offset = Vector2(0, -110)
+sprite_offset = Vector2(0, -64)
+zone_size = Vector2(110, 90)
+zone_offset = Vector2(0, -10)
 
-[node name="Sprite2D" parent="World/Props/RecipeCards" index="0"]
-position = Vector2(0, -32)
+[node name="GroceryList" parent="World/Props" instance=ExtResource("13_r")]
+position = Vector2(1290, 281)
+script = ExtResource("22_r")
+item_id = "grocerylist"
+display_name = "Read"
+item_texture = ExtResource("24_r")
+sprite_scale = Vector2(3, 3)
+keepsake = true
+note_title = "Party list (pinned by the door)"
+note_body = "- balloons (BLUE!)\n- 7 candles\n- ice cream\n- matches\n- call about the gas smell by the stove!!"
+note_thought = "The stove... she knew something was wrong."
+prompt_offset = Vector2(0, -168)
+sprite_offset = Vector2(0, -128)
+zone_size = Vector2(100, 90)
+zone_offset = Vector2(0, 40)
 
-[node name="CollisionShape2D" parent="World/Props/RecipeCards" index="1"]
-position = Vector2(0, -10)
-shape = SubResource("Rect_10")
-
-[node name="StairsDoor" parent="World/Props" instance=ExtResource("19_r")]
+[node name="StairsDoor" parent="World/Props" instance=ExtResource("26_r")]
 position = Vector2(1420, 281)
 item_id = "stairsdoor"
 display_name = "Go up"
-item_texture = ExtResource("18_r")
-sprite_scale = Vector2(7, 7)
+item_texture = ExtResource("25_r")
+sprite_scale = Vector2(5, 5)
 dialogue_id = "kitchen_to_upstairs_open"
 locked_dialogue_id = "kitchen_to_upstairs_locked"
 required_room_unlocked = "room_4_grandparents"
-prompt_offset = Vector2(0, -302)
+prompt_offset = Vector2(0, -222)
+sprite_offset = Vector2(0, -100)
+zone_size = Vector2(110, 90)
+zone_offset = Vector2(0, 30)
 
-[node name="Sprite2D" parent="World/Props/StairsDoor" index="0"]
-position = Vector2(0, -140)
-
-[node name="CollisionShape2D" parent="World/Props/StairsDoor" index="1"]
-position = Vector2(0, 30)
-shape = SubResource("Rect_11")
-
-[node name="Player" parent="World" instance=ExtResource("20_r")]
+[node name="Player" parent="World" instance=ExtResource("27_r")]
 position = Vector2(250, 850)
 scale = Vector2(0.55, 0.55)
 
@@ -364,31 +378,71 @@ scale = Vector2(0.55, 0.55)
 
 [node name="BackWall" type="CollisionShape2D" parent="Collision"]
 position = Vector2(750, 270)
-shape = SubResource("Rect_12")
+shape = SubResource("Rect_1")
 
 [node name="BoundLeft" type="CollisionShape2D" parent="Collision"]
 position = Vector2(-20, 475)
-shape = SubResource("Rect_13")
+shape = SubResource("Rect_2")
 
 [node name="BoundRight" type="CollisionShape2D" parent="Collision"]
 position = Vector2(1520, 475)
-shape = SubResource("Rect_14")
+shape = SubResource("Rect_3")
 
 [node name="BoundBottom" type="CollisionShape2D" parent="Collision"]
 position = Vector2(750, 970)
-shape = SubResource("Rect_15")
+shape = SubResource("Rect_4")
+
+[node name="Decor0Base" type="CollisionShape2D" parent="Collision"]
+position = Vector2(820, 612.5)
+shape = SubResource("Rect_5")
+
+[node name="Decor1Base" type="CollisionShape2D" parent="Collision"]
+position = Vector2(720, 646)
+shape = SubResource("Rect_6")
+
+[node name="Decor2Base" type="CollisionShape2D" parent="Collision"]
+position = Vector2(920, 646)
+shape = SubResource("Rect_7")
+
+[node name="Decor3Base" type="CollisionShape2D" parent="Collision"]
+position = Vector2(1250, 833.5)
+shape = SubResource("Rect_8")
+
+[node name="Decor4Base" type="CollisionShape2D" parent="Collision"]
+position = Vector2(1460, 304.6)
+shape = SubResource("Rect_9")
 
 [node name="BrokenFridgeBase" type="CollisionShape2D" parent="Collision"]
-position = Vector2(160, 285)
-shape = SubResource("Rect_16")
+position = Vector2(150, 286)
+shape = SubResource("Rect_10")
 
 [node name="WreckedOvenBase" type="CollisionShape2D" parent="Collision"]
-position = Vector2(360, 285)
-shape = SubResource("Rect_17")
+position = Vector2(360, 286)
+shape = SubResource("Rect_11")
 
 [node name="DrySinkBase" type="CollisionShape2D" parent="Collision"]
-position = Vector2(560, 285)
-shape = SubResource("Rect_18")
+position = Vector2(560, 286)
+shape = SubResource("Rect_12")
+
+[node name="PushBounds" type="StaticBody2D" parent="."]
+collision_layer = 16
+collision_mask = 0
+
+[node name="Top" type="CollisionShape2D" parent="PushBounds"]
+position = Vector2(750, 180)
+shape = SubResource("Rect_13")
+
+[node name="Left" type="CollisionShape2D" parent="PushBounds"]
+position = Vector2(40, 475)
+shape = SubResource("Rect_14")
+
+[node name="Right" type="CollisionShape2D" parent="PushBounds"]
+position = Vector2(1460, 475)
+shape = SubResource("Rect_15")
+
+[node name="Bottom" type="CollisionShape2D" parent="PushBounds"]
+position = Vector2(750, 910)
+shape = SubResource("Rect_16")
 
 [node name="Camera2D" type="Camera2D" parent="."]
 position = Vector2(250, 850)
@@ -397,6 +451,6 @@ position_smoothing_speed = 6.0
 
 [node name="UI" type="CanvasLayer" parent="."]
 
-[node name="DialogueBox" parent="UI" instance=ExtResource("21_r")]
+[node name="DialogueBox" parent="UI" instance=ExtResource("28_r")]
 
-[node name="PhotoHud" parent="UI" instance=ExtResource("22_r")]
+[node name="PhotoHud" parent="UI" instance=ExtResource("29_r")]

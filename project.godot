@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Homesick"
-run/main_scene="res://scenes/rooms/room_0_hospital.tscn"
+run/main_scene="res://scenes/ui/title_screen.tscn"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
 
@@ -19,6 +19,8 @@ config/icon="res://icon.svg"
 
 GameState="*uid://dkqxel1ptegpj"
 DialogueManager="*uid://v3drqanc0hmv"
+AudioManager="*res://scripts/autoload/audio_manager.gd"
+NoteViewer="*res://scripts/autoload/note_viewer.gd"
 
 [display]
 

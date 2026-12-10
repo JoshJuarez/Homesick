@@ -15,6 +15,12 @@ const OUTLINE_SHADER := preload("res://shaders/pixel_outline.gdshader")
 @export var display_name: String = "Inspect"
 @export var item_texture: Texture2D
 @export var sprite_scale: Vector2 = Vector2(3, 3)
+## Where the sprite sits relative to this node. Keep the node at the object's
+## base (where it touches the floor) and move only the sprite up with this.
+@export var sprite_offset: Vector2 = Vector2.ZERO
+## Size/offset of the "press E" zone. (0,0) keeps the default zone.
+@export var zone_size: Vector2 = Vector2.ZERO
+@export var zone_offset: Vector2 = Vector2.ZERO
 
 @export_group("Dialogue")
 @export var dialogue_id: String = ""
@@ -47,6 +53,9 @@ var _bob_time: float = 0.0
 var _sprite_base_pos: Vector2 = Vector2.ZERO
 var _prompt_base_pos: Vector2 = Vector2.ZERO
 var _outline_mat: ShaderMaterial
+## True only while the dialogue this item started is on screen, so a completed
+## item stays visible for its own dialogue but never pops back for anyone else's.
+var _showing_own_dialogue: bool = false
 
 
 func _ready() -> void:
@@ -68,7 +77,14 @@ func _setup_sprite_and_shader() -> void:
 		sprite.texture = item_texture
 	sprite.scale = sprite_scale
 	sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	if sprite_offset != Vector2.ZERO:
+		sprite.position = sprite_offset
 	_sprite_base_pos = sprite.position
+	if zone_size != Vector2.ZERO:
+		var zone := RectangleShape2D.new()
+		zone.size = zone_size
+		collision_shape.shape = zone
+		collision_shape.position = zone_offset
 
 	_outline_mat = ShaderMaterial.new()
 	_outline_mat.shader = OUTLINE_SHADER
@@ -98,7 +114,7 @@ func _process(delta: float) -> void:
 	if bob_when_visible:
 		sprite.position.y = _sprite_base_pos.y + roundf(sin(_bob_time) * 3.0)
 
-	var show_highlight := _player_in_range and not DialogueManager.is_active and _is_nearest_interactable() and _can_interact()
+	var show_highlight: bool = _player_in_range and not DialogueManager.is_active and not NoteViewer.is_open and _is_nearest_interactable() and _can_interact()
 	prompt_container.visible = show_highlight
 	if _outline_mat:
 		_outline_mat.set_shader_parameter("outline_enabled", show_highlight)
@@ -109,7 +125,7 @@ func _process(delta: float) -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if not visible or not _player_in_range:
 		return
-	if DialogueManager.is_active:
+	if DialogueManager.is_active or NoteViewer.is_open:
 		return
 	if not _can_interact():
 		return
@@ -157,7 +173,7 @@ func interact() -> void:
 
 	var chosen_dialogue := _pick_dialogue_id()
 	if not chosen_dialogue.is_empty():
-		DialogueManager.start_dialogue(chosen_dialogue)
+		_showing_own_dialogue = DialogueManager.start_dialogue(chosen_dialogue)
 
 	if not sets_flag_on_interact.is_empty():
 		GameState.set_flag(sets_flag_on_interact, true)
@@ -186,11 +202,12 @@ func _mark_completed_if_applicable() -> void:
 	if grants_photo_piece > 0 or not sets_flag_on_interact.is_empty() or one_shot:
 		_is_completed = true
 		completed.emit(self)
-		if hide_after_complete and not DialogueManager.is_active:
+		if hide_after_complete and not _showing_own_dialogue:
 			_apply_hidden_state()
 
 
 func _on_dialogue_ended(_finished_id: String) -> void:
+	_showing_own_dialogue = false
 	_refresh_visibility_from_state()
 
 
@@ -207,23 +224,24 @@ func _refresh_visibility_from_state() -> void:
 	elif not completed_check_flag.is_empty() and GameState.has_flag(completed_check_flag):
 		_is_completed = true
 
-	var should_hide := (not revealed) or (hide_after_complete and _is_completed and not DialogueManager.is_active)
+	var should_hide := (not revealed) or (hide_after_complete and _is_completed and not _showing_own_dialogue)
 	visible = not should_hide
-	monitoring = not should_hide
+	set_deferred("monitoring", not should_hide)
 	if collision_shape:
-		collision_shape.disabled = should_hide
+		collision_shape.set_deferred("disabled", should_hide)
 
 
 func _apply_hidden_state() -> void:
 	visible = false
-	monitoring = false
+	set_deferred("monitoring", false)
 	if collision_shape:
-		collision_shape.disabled = true
+		collision_shape.set_deferred("disabled", true)
 
 
 func _on_state_reset() -> void:
 	_is_completed = false
 	_has_triggered = false
+	_showing_own_dialogue = false
 	_refresh_visibility_from_state()
 
 

@@ -3,13 +3,17 @@ class_name RoomBase
 ## Shared behaviour for every Homesick room:
 ## - plays the room intro once
 ## - camera follows the player; zoom shrinks the house as memories return
+## - camera eases in while a dialogue or note is open
+## - the player visibly climbs onto / crawls under things during certain lines
 ## - darkness ("shadows") over the room that lifts at the ending
-## - fade transitions between rooms (dialogue action "enter_room")
-## - the ending sequence (start_ending_dialogue / ending_reveal_house / trigger_ending)
+## - in-game tutorial prompts, room music, fade transitions, the ending
+## - objects in front of the player fade so he's never hidden
 ##
 ## Expected children: World/Player (inside a Y-sorted World node) and Camera2D.
 
 const ROOM_SCENES := {
+	"title": "res://scenes/ui/title_screen.tscn",
+	"end": "res://scenes/ui/end_screen.tscn",
 	"prologue": "res://scenes/rooms/room_0_hospital.tscn",
 	"room_1_yard": "res://scenes/rooms/room_1_yard.tscn",
 	"room_2_living": "res://scenes/rooms/room_2_living.tscn",
@@ -27,20 +31,43 @@ const ROOM_SCENES := {
 ## Camera zoom for 0..5 collected memories. Higher zoom = everything looks bigger.
 @export var zoom_by_memories: Array[float] = [1.35, 1.0, 0.92, 0.85, 0.78, 0.7]
 @export var zoom_tween_seconds: float = 2.5
+## Extra zoom while a dialogue box or note is open.
+@export var interact_zoom_factor: float = 1.25
 ## Tint over the room. Darker = the "shadows" that turn out to be burn marks.
 @export var darkness_color: Color = Color(1, 1, 1)
 ## How see-through an object becomes while the player is behind it.
 @export var occluded_alpha: float = 0.4
 @export var occlusion_fade_speed: float = 5.0
 
+@export_group("Climbing")
+## dialogue_id -> NodePath of the thing he climbs ON while that line plays.
+@export var perch_dialogues: Dictionary = {}
+## dialogue_id -> NodePath of the thing he crawls UNDER while that line plays.
+@export var under_dialogues: Dictionary = {}
+
+@export_group("Audio")
+@export var music_track: String = "lullaby"
+@export var music_pitch: float = 1.0
+
+@export_group("Tutorial")
+## Teach moving + interacting (used in the first room).
+@export var tutorial_basics: bool = false
+
 var player: CharacterBody2D
 var camera: Camera2D
+var hud: RoomHud
 var _darkness: CanvasModulate
 var _fade_layer: CanvasLayer
 var _fade_rect: ColorRect
-var _end_label: Label
-var _waiting_for_restart: bool = false
 var _occluders: Array[Sprite2D] = []
+var _focused: bool = false
+var _zoom_tween: Tween
+var _perch_return: Vector2
+var _climbing: bool = false
+var _hint_panel: PanelContainer
+var _hint_label: Label
+var _player_start: Vector2
+var _push_distance: float = 0.0
 
 
 func _ready() -> void:
@@ -50,22 +77,38 @@ func _ready() -> void:
 	camera.limit_top = 0
 	camera.limit_right = int(world_size.x)
 	camera.limit_bottom = int(world_size.y)
+	_player_start = player.global_position
 
 	_darkness = CanvasModulate.new()
 	_darkness.color = _darkness_for(GameState.get_photo_piece_count())
 	add_child(_darkness)
 	_build_fade_layer()
+	_build_hint_ui()
 
 	_register_room_dialogue()
 	DialogueManager.dialogue_action.connect(_on_dialogue_action)
+	DialogueManager.dialogue_started.connect(_on_dialogue_started)
+	DialogueManager.dialogue_ended.connect(_on_dialogue_ended)
+	NoteViewer.opened.connect(func(_t): _on_focus_started())
+	NoteViewer.closed.connect(func(): _set_focus(false))
 	GameState.memory_scale_changed.connect(_on_memory_scale_changed)
 
 	camera.zoom = Vector2.ONE * _zoom_for(GameState.get_photo_piece_count())
 	camera.global_position = player.global_position
 	camera.reset_smoothing()
 
+	for block in find_children("*", "PushBlock", true, false):
+		(block as PushBlock).pushed.connect(func(d): _push_distance += d)
+
 	_room_ready()
 	_collect_occluders($World)
+
+	hud = RoomHud.new()
+	add_child(hud)
+	hud.setup(self)
+
+	if not music_track.is_empty():
+		AudioManager.play_music(music_track, music_pitch)
 
 	var fade_in := create_tween()
 	fade_in.tween_property(_fade_rect, "color:a", 0.0, 0.6)
@@ -77,6 +120,257 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	camera.global_position = player.global_position
 	_update_occlusion(delta)
+	_update_hints()
+
+
+# --- Hooks for individual rooms -------------------------------------------
+
+## Register any room-only dialogue with DialogueManager.register_custom_dialogue().
+func _register_room_dialogue() -> void:
+	pass
+
+
+## Restore room state (e.g. an already-open gate) after the scene loads.
+func _room_ready() -> void:
+	pass
+
+
+## Handle dialogue actions that only matter in this room.
+func _on_room_action(_action_name: String, _payload: Variant) -> void:
+	pass
+
+
+## Called after any dialogue finishes (e.g. to chain a puzzle prompt).
+func _on_room_dialogue_ended(_dialogue_id: String) -> void:
+	pass
+
+
+# --- Camera / mood ----------------------------------------------------------
+
+func _start_intro() -> void:
+	DialogueManager.start_dialogue(intro_dialogue_id)
+
+
+func _min_fit_zoom() -> float:
+	var view := get_viewport_rect().size
+	return maxf(view.x / world_size.x, view.y / world_size.y)
+
+
+func _zoom_for(memories: int) -> float:
+	var z := fixed_zoom
+	if use_memory_zoom and not zoom_by_memories.is_empty():
+		z = zoom_by_memories[clampi(memories, 0, zoom_by_memories.size() - 1)]
+	return maxf(z, _min_fit_zoom())
+
+
+func _darkness_for(memories: int) -> Color:
+	# Shadows thin out a little with every memory, and lift fully at the ending.
+	return darkness_color.lerp(Color.WHITE, float(memories) / 5.0 * 0.35)
+
+
+func _on_memory_scale_changed(memory_level: int, _scale_factor: float) -> void:
+	var tween := create_tween()
+	tween.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	tween.tween_property(_darkness, "color", _darkness_for(memory_level), zoom_tween_seconds)
+	if not _focused:
+		_tween_zoom(_zoom_for(memory_level), zoom_tween_seconds)
+
+
+func _tween_zoom(target: float, seconds: float) -> void:
+	if GameState.has_flag("ending_reveal"):
+		return
+	if _zoom_tween and _zoom_tween.is_valid():
+		_zoom_tween.kill()
+	_zoom_tween = create_tween()
+	_zoom_tween.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	_zoom_tween.tween_property(camera, "zoom", Vector2.ONE * target, seconds)
+
+
+func _on_focus_started() -> void:
+	if not GameState.has_flag("tut_interacted") and GameState.has_flag("tut_moved"):
+		GameState.set_flag("tut_interacted", true)
+	_set_focus(true)
+
+
+## Ease the camera in while reading/talking, back out afterwards.
+func _set_focus(on: bool) -> void:
+	if on == _focused:
+		return
+	_focused = on
+	var base := _zoom_for(GameState.get_photo_piece_count())
+	_tween_zoom(base * interact_zoom_factor if on else base, 0.45)
+
+
+# --- Climbing / crawling ----------------------------------------------------
+
+func _on_dialogue_started(dialogue_id: String) -> void:
+	_on_focus_started()
+	if _climbing:
+		return
+	var target: Node2D = null
+	var under := false
+	if perch_dialogues.has(dialogue_id):
+		target = get_node_or_null(perch_dialogues[dialogue_id])
+	elif under_dialogues.has(dialogue_id):
+		target = get_node_or_null(under_dialogues[dialogue_id])
+		under = true
+	if target == null:
+		return
+	_climbing = true
+	_perch_return = player.global_position
+	if under:
+		player.crawl_under(Vector2(target.global_position.x, target.global_position.y - 14.0))
+	else:
+		player.perch_on(Vector2(target.global_position.x, target.global_position.y + 3.0), _surface_height(target))
+
+
+func _surface_height(target: Node2D) -> float:
+	var spr := target.get_node_or_null("Sprite2D") as Sprite2D
+	if spr == null or spr.texture == null:
+		return 40.0
+	var h := spr.texture.get_height() * absf(spr.global_scale.y)
+	var top := (target.global_position.y - spr.global_position.y) + h * 0.5
+	return top * 0.72
+
+
+func _on_dialogue_ended(dialogue_id: String) -> void:
+	await get_tree().process_frame
+	if DialogueManager.is_active:
+		# A follow-up line started right away; stay up if it also climbs.
+		var next := DialogueManager.current_dialogue_id
+		if perch_dialogues.has(next) or under_dialogues.has(next):
+			_on_room_dialogue_ended(dialogue_id)
+			return
+	if _climbing:
+		_climbing = false
+		player.climb_down(_perch_return)
+	if not DialogueManager.is_active and not NoteViewer.is_open:
+		_set_focus(false)
+	_on_room_dialogue_ended(dialogue_id)
+
+
+# --- Dialogue actions -------------------------------------------------------
+
+func _on_dialogue_action(action_name: String, payload: Variant) -> void:
+	match action_name:
+		"enter_room":
+			_go_to_room(str(payload))
+		"start_ending_dialogue":
+			_start_ending()
+		"ending_reveal_house":
+			_ending_reveal()
+		"trigger_ending":
+			_end_game()
+		_:
+			_on_room_action(action_name, payload)
+
+
+func _go_to_room(room_id: String) -> void:
+	await DialogueManager.dialogue_ended
+	var path: String = ROOM_SCENES.get(room_id, "")
+	if not path.is_empty() and ResourceLoader.exists(path):
+		AudioManager.play_sfx("door")
+		await _fade_to(1.0, 0.5)
+		get_tree().change_scene_to_file(path)
+	else:
+		DialogueManager.start_inline_dialogue.call_deferred("demo_to_be_continued", [
+			{"speaker": "", "portrait": "", "text": "[center][color=#f4cc7c]To be continued...[/color][/center]"},
+		])
+
+
+func _start_ending() -> void:
+	await DialogueManager.dialogue_ended
+	DialogueManager.start_dialogue.call_deferred("ending_sequence")
+
+
+func _ending_reveal() -> void:
+	# The shadows were never shadows: the room lights up, the soot reads as burn
+	# marks, the house shrinks to its real size, and he stands at his real size.
+	GameState.set_flag("ending_reveal", true)
+	AudioManager.play_music(music_track, 1.0, 3.0)
+	if _zoom_tween and _zoom_tween.is_valid():
+		_zoom_tween.kill()
+	var tween := create_tween().set_parallel(true)
+	tween.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	tween.tween_property(_darkness, "color", Color.WHITE, 3.0)
+	tween.tween_property(camera, "zoom", Vector2.ONE * _min_fit_zoom(), 3.0)
+	tween.tween_property(player, "scale", player.scale * 1.7, 3.0)
+	for soot in get_tree().get_nodes_in_group("soot"):
+		tween.tween_property(soot, "modulate", Color(0.45, 0.28, 0.2, 1.0), 3.0)
+		tween.tween_property(soot, "scale", soot.scale * 1.5, 3.0)
+
+
+func _end_game() -> void:
+	await DialogueManager.dialogue_ended
+	await _fade_to(1.0, 2.0)
+	get_tree().change_scene_to_file(ROOM_SCENES["end"])
+
+
+# --- Tutorial / hint prompts ------------------------------------------------
+
+func _update_hints() -> void:
+	var text := ""
+	if not DialogueManager.is_active and not NoteViewer.is_open and not _climbing:
+		if tutorial_basics and not GameState.has_flag("tut_moved"):
+			if player.global_position.distance_to(_player_start) > 60.0:
+				GameState.set_flag("tut_moved", true)
+			else:
+				text = "Move:  W A S D  or  Arrow Keys"
+		elif tutorial_basics and not GameState.has_flag("tut_interacted"):
+			text = "Press  E  next to anything with a prompt to look at it"
+		elif not GameState.has_flag("tut_pushed") and _near_unplaced_push_block():
+			if _push_distance > 40.0:
+				GameState.set_flag("tut_pushed", true)
+			else:
+				text = "Heavy things can be pushed: just walk into them"
+		else:
+			var carrying := _carried_item_name()
+			if not carrying.is_empty():
+				text = "Carrying the %s. Put it back where it belongs." % carrying
+	_hint_label.text = text
+	var want_visible := not text.is_empty()
+	if want_visible != _hint_panel.visible:
+		_hint_panel.visible = want_visible
+
+
+func _near_unplaced_push_block() -> bool:
+	for block in find_children("*", "PushBlock", true, false):
+		if not (block as PushBlock).is_placed() and (block as Node2D).global_position.distance_to(player.global_position) < 190.0:
+			return true
+	return false
+
+
+func _carried_item_name() -> String:
+	for key in GameState.flags.keys():
+		if str(key).begins_with("carry_") and GameState.has_flag(str(key)):
+			return str(key).trim_prefix("carry_").replace("_", " ")
+	return ""
+
+
+func _build_hint_ui() -> void:
+	var layer := CanvasLayer.new()
+	layer.layer = 40
+	add_child(layer)
+	_hint_panel = PanelContainer.new()
+	_hint_panel.set_anchors_preset(Control.PRESET_CENTER_TOP)
+	_hint_panel.grow_horizontal = Control.GROW_DIRECTION_BOTH
+	_hint_panel.offset_top = 24
+	var style := StyleBoxFlat.new()
+	style.bg_color = Color(0.09, 0.07, 0.11, 0.88)
+	style.border_color = Color(0.96, 0.8, 0.49)
+	style.set_border_width_all(2)
+	style.set_content_margin_all(12)
+	_hint_panel.add_theme_stylebox_override("panel", style)
+	layer.add_child(_hint_panel)
+	_hint_label = Label.new()
+	var font := SystemFont.new()
+	font.font_names = PackedStringArray(["Courier New", "Consolas", "Monaco", "Monospace"])
+	font.antialiasing = TextServer.FONT_ANTIALIASING_NONE
+	_hint_label.add_theme_font_override("font", font)
+	_hint_label.add_theme_font_size_override("font_size", 18)
+	_hint_label.add_theme_color_override("font_color", Color(0.96, 0.9, 0.78))
+	_hint_panel.add_child(_hint_label)
+	_hint_panel.visible = false
 
 
 # --- See-through objects ----------------------------------------------------
@@ -121,115 +415,6 @@ func _update_occlusion(delta: float) -> void:
 		sprite.self_modulate.a = move_toward(sprite.self_modulate.a, target, delta * occlusion_fade_speed)
 
 
-# --- Hooks for individual rooms -------------------------------------------
-
-## Register any room-only dialogue with DialogueManager.register_custom_dialogue().
-func _register_room_dialogue() -> void:
-	pass
-
-
-## Restore room state (e.g. an already-open gate) after the scene loads.
-func _room_ready() -> void:
-	pass
-
-
-## Handle dialogue actions that only matter in this room.
-func _on_room_action(_action_name: String, _payload: Variant) -> void:
-	pass
-
-
-# --- Camera / mood ----------------------------------------------------------
-
-func _start_intro() -> void:
-	DialogueManager.start_dialogue(intro_dialogue_id)
-
-
-func _min_fit_zoom() -> float:
-	var view := get_viewport_rect().size
-	return maxf(view.x / world_size.x, view.y / world_size.y)
-
-
-func _zoom_for(memories: int) -> float:
-	var z := fixed_zoom
-	if use_memory_zoom and not zoom_by_memories.is_empty():
-		z = zoom_by_memories[clampi(memories, 0, zoom_by_memories.size() - 1)]
-	return maxf(z, _min_fit_zoom())
-
-
-func _darkness_for(memories: int) -> Color:
-	# Shadows thin out a little with every memory, and lift fully at the ending.
-	return darkness_color.lerp(Color.WHITE, float(memories) / 5.0 * 0.35)
-
-
-func _on_memory_scale_changed(memory_level: int, _scale_factor: float) -> void:
-	var tween := create_tween().set_parallel(true)
-	tween.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
-	tween.tween_property(camera, "zoom", Vector2.ONE * _zoom_for(memory_level), zoom_tween_seconds)
-	tween.tween_property(_darkness, "color", _darkness_for(memory_level), zoom_tween_seconds)
-
-
-# --- Dialogue actions -------------------------------------------------------
-
-func _on_dialogue_action(action_name: String, payload: Variant) -> void:
-	match action_name:
-		"enter_room":
-			_go_to_room(str(payload))
-		"start_ending_dialogue":
-			_start_ending()
-		"ending_reveal_house":
-			_ending_reveal()
-		"trigger_ending":
-			_end_game()
-		_:
-			_on_room_action(action_name, payload)
-
-
-func _go_to_room(room_id: String) -> void:
-	await DialogueManager.dialogue_ended
-	var path: String = ROOM_SCENES.get(room_id, "")
-	if not path.is_empty() and ResourceLoader.exists(path):
-		await _fade_to(1.0, 0.5)
-		get_tree().change_scene_to_file(path)
-	else:
-		DialogueManager.start_inline_dialogue.call_deferred("demo_to_be_continued", [
-			{"speaker": "", "portrait": "", "text": "[center][color=#f4cc7c]To be continued...[/color][/center]"},
-		])
-
-
-func _start_ending() -> void:
-	await DialogueManager.dialogue_ended
-	DialogueManager.start_dialogue.call_deferred("ending_sequence")
-
-
-func _ending_reveal() -> void:
-	# The shadows were never shadows: the room lights up, the soot reads as burn
-	# marks, the house shrinks to its real size, and he stands at his real size.
-	GameState.set_flag("ending_reveal", true)
-	var tween := create_tween().set_parallel(true)
-	tween.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
-	tween.tween_property(_darkness, "color", Color.WHITE, 3.0)
-	tween.tween_property(camera, "zoom", Vector2.ONE * _min_fit_zoom(), 3.0)
-	tween.tween_property(player, "scale", player.scale * 1.7, 3.0)
-	for soot in get_tree().get_nodes_in_group("soot"):
-		tween.tween_property(soot, "modulate", Color(0.45, 0.28, 0.2, 1.0), 3.0)
-		tween.tween_property(soot, "scale", soot.scale * 1.5, 3.0)
-
-
-func _end_game() -> void:
-	await DialogueManager.dialogue_ended
-	await _fade_to(1.0, 2.0)
-	_end_label.text = "THE END\n\n[ Press E to play again ]"
-	_end_label.visible = true
-	_waiting_for_restart = true
-
-
-func _unhandled_input(event: InputEvent) -> void:
-	if _waiting_for_restart and event.is_action_pressed("interact"):
-		_waiting_for_restart = false
-		GameState.reset_all()
-		get_tree().change_scene_to_file(ROOM_SCENES["prologue"])
-
-
 # --- Fade overlay -----------------------------------------------------------
 
 func _build_fade_layer() -> void:
@@ -241,14 +426,6 @@ func _build_fade_layer() -> void:
 	_fade_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_fade_rect.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_fade_layer.add_child(_fade_rect)
-	_end_label = Label.new()
-	_end_label.set_anchors_preset(Control.PRESET_FULL_RECT)
-	_end_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_end_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	_end_label.add_theme_color_override("font_color", Color(0.96, 0.8, 0.49))
-	_end_label.add_theme_font_size_override("font_size", 32)
-	_end_label.visible = false
-	_fade_layer.add_child(_end_label)
 
 
 func _fade_to(alpha: float, seconds: float) -> void:

@@ -1,30 +1,29 @@
-[gd_scene format=3 uid="uid://bimi4ehmvnvi6"]
+[gd_scene format=3]
 
-[ext_resource type="Script" uid="uid://cyplw54owirbs" path="res://scripts/rooms/yard_room.gd" id="1_room"]
-[ext_resource type="PackedScene" uid="uid://44yuhd2r7l6q" path="res://player.tscn" id="2_player"]
+[ext_resource type="Script" path="res://scripts/rooms/yard_room.gd" id="1_room"]
+[ext_resource type="PackedScene" path="res://player.tscn" id="2_player"]
 [ext_resource type="PackedScene" path="res://scenes/interactables/interactable_item.tscn" id="3_item"]
 [ext_resource type="PackedScene" path="res://scenes/interactables/photo_piece_pickup.tscn" id="4_photo"]
 [ext_resource type="PackedScene" path="res://scenes/interactables/room_portal.tscn" id="5_portal"]
-[ext_resource type="Script" uid="uid://cg4gu7863u5s3" path="res://scripts/interactables/push_block.gd" id="6_pushblock"]
+[ext_resource type="Script" path="res://scripts/interactables/push_block.gd" id="6_pushblock"]
 [ext_resource type="PackedScene" path="res://scenes/ui/dialogue_box.tscn" id="7_dialogue"]
 [ext_resource type="PackedScene" path="res://scenes/ui/photo_hud.tscn" id="8_hud"]
-[ext_resource type="Texture2D" uid="uid://c6ncyny01jp63" path="res://assets/sprites/environment/grass.png" id="10_grass"]
-[ext_resource type="Texture2D" uid="uid://b403lr6gw8wae" path="res://assets/sprites/environment/dirt_path.png" id="11_path"]
-[ext_resource type="Texture2D" uid="uid://cwflge7ygt6na" path="res://assets/sprites/environment/house_front.png" id="12_house"]
-[ext_resource type="Texture2D" uid="uid://bykrw0hb4fybq" path="res://assets/sprites/environment/shed.png" id="13_shed"]
-[ext_resource type="Texture2D" uid="uid://dhnsq5tfuur6t" path="res://assets/sprites/environment/fence_side.png" id="14_fenceside"]
-[ext_resource type="Texture2D" uid="uid://cyl1p67p11b2r" path="res://assets/sprites/environment/empty.png" id="15_empty"]
-[ext_resource type="Texture2D" uid="uid://35jmpwlsa3uv" path="res://assets/sprites/interactables/tall_fence.png" id="20_fence"]
-[ext_resource type="Texture2D" uid="uid://1srt3ya6h4vl" path="res://assets/sprites/interactables/wooden_bucket.png" id="21_bucket"]
-[ext_resource type="Texture2D" uid="uid://ibhkhrf2yasc" path="res://assets/sprites/interactables/gate_latch.png" id="22_latch"]
-[ext_resource type="Texture2D" uid="uid://cgcpk6rye6uue" path="res://assets/sprites/interactables/shed_door.png" id="23_sheddoor"]
-[ext_resource type="Texture2D" uid="uid://dgua1bpkatyc3" path="res://assets/sprites/interactables/house_key.png" id="24_key"]
-
-[sub_resource type="RectangleShape2D" id="Body_bucket"]
-size = Vector2(60, 30)
-
-[sub_resource type="RectangleShape2D" id="Zone_bucket_target"]
-size = Vector2(160, 110)
+[ext_resource type="Script" path="res://scripts/interactables/document_interactable.gd" id="9_doc"]
+[ext_resource type="Texture2D" path="res://assets/sprites/environment/grass.png" id="10_grass"]
+[ext_resource type="Texture2D" path="res://assets/sprites/environment/dirt_path.png" id="11_path"]
+[ext_resource type="Texture2D" path="res://assets/sprites/environment/house_front.png" id="12_house"]
+[ext_resource type="Texture2D" path="res://assets/sprites/environment/shed.png" id="13_shed"]
+[ext_resource type="Texture2D" path="res://assets/sprites/environment/fence_side.png" id="14_fenceside"]
+[ext_resource type="Texture2D" path="res://assets/sprites/environment/empty.png" id="15_empty"]
+[ext_resource type="Texture2D" path="res://assets/sprites/interactables/tall_fence.png" id="20_fence"]
+[ext_resource type="Texture2D" path="res://assets/sprites/interactables/wooden_bucket.png" id="21_bucket"]
+[ext_resource type="Texture2D" path="res://assets/sprites/interactables/gate_latch.png" id="22_latch"]
+[ext_resource type="Texture2D" path="res://assets/sprites/interactables/shed_door.png" id="23_sheddoor"]
+[ext_resource type="Texture2D" path="res://assets/sprites/interactables/house_key.png" id="24_key"]
+[ext_resource type="Texture2D" path="res://assets/sprites/interactables/room_door.png" id="25_door"]
+[ext_resource type="Texture2D" path="res://assets/sprites/decor/mailbox.png" id="30_mailbox"]
+[ext_resource type="Texture2D" path="res://assets/sprites/decor/flowers.png" id="31_flowers"]
+[ext_resource type="Texture2D" path="res://assets/sprites/decor/paper_note.png" id="32_note"]
 
 [sub_resource type="RectangleShape2D" id="Wall_side"]
 size = Vector2(32, 640)
@@ -39,10 +38,13 @@ size = Vector2(140, 30)
 size = Vector2(380, 30)
 
 [sub_resource type="RectangleShape2D" id="Wall_house"]
-size = Vector2(512, 34)
+size = Vector2(448, 34)
 
 [sub_resource type="RectangleShape2D" id="Wall_shed"]
-size = Vector2(288, 36)
+size = Vector2(240, 36)
+
+[sub_resource type="RectangleShape2D" id="Wall_mailbox"]
+size = Vector2(40, 18)
 
 [sub_resource type="RectangleShape2D" id="Bound_h"]
 size = Vector2(1680, 40)
@@ -50,13 +52,34 @@ size = Vector2(1680, 40)
 [sub_resource type="RectangleShape2D" id="Bound_v"]
 size = Vector2(40, 1280)
 
-[node name="Room1Yard" type="Node2D" unique_id=803608242]
+[sub_resource type="RectangleShape2D" id="Body_bucket"]
+size = Vector2(60, 30)
+
+[sub_resource type="RectangleShape2D" id="Zone_bucket_target"]
+size = Vector2(160, 110)
+
+[sub_resource type="RectangleShape2D" id="PB_side"]
+size = Vector2(80, 1200)
+
+[sub_resource type="RectangleShape2D" id="PB_h"]
+size = Vector2(1600, 80)
+
+[sub_resource type="RectangleShape2D" id="PB_house"]
+size = Vector2(640, 480)
+
+[sub_resource type="RectangleShape2D" id="PB_fence"]
+size = Vector2(740, 715)
+
+[node name="Room1Yard" type="Node2D"]
 script = ExtResource("1_room")
 intro_dialogue_id = "room1_intro"
 intro_seen_flag = "room1_intro_seen"
+world_size = Vector2(1600, 1200)
 darkness_color = Color(0.82, 0.82, 0.9, 1)
+perch_dialogues = {"yard_latch_reach": NodePath("World/Props/Bucket")}
+music_track = "lullaby"
 
-[node name="Ground" type="Sprite2D" parent="." unique_id=1649399345]
+[node name="Ground" type="Sprite2D" parent="."]
 texture_repeat = 2
 position = Vector2(800, 600)
 scale = Vector2(4, 4)
@@ -64,7 +87,7 @@ texture = ExtResource("10_grass")
 region_enabled = true
 region_rect = Rect2(0, 0, 400, 300)
 
-[node name="Path" type="Sprite2D" parent="." unique_id=1320228284]
+[node name="Path" type="Sprite2D" parent="."]
 texture_repeat = 2
 position = Vector2(420, 800)
 scale = Vector2(4, 4)
@@ -72,25 +95,25 @@ texture = ExtResource("11_path")
 region_enabled = true
 region_rect = Rect2(0, 0, 24, 200)
 
-[node name="World" type="Node2D" parent="." unique_id=917531559]
+[node name="World" type="Node2D" parent="."]
 y_sort_enabled = true
 
-[node name="HouseFront" type="Sprite2D" parent="World" unique_id=1423766472]
+[node name="HouseFront" type="Sprite2D" parent="World"]
 position = Vector2(420, 404)
-scale = Vector2(8, 8)
+scale = Vector2(7, 7)
 texture = ExtResource("12_house")
 offset = Vector2(0, -28)
 
-[node name="Shed" type="Sprite2D" parent="World" unique_id=620700716]
+[node name="Shed" type="Sprite2D" parent="World"]
 position = Vector2(1300, 320)
-scale = Vector2(6, 6)
+scale = Vector2(5, 5)
 texture = ExtResource("13_shed")
 offset = Vector2(0, -20)
 
-[node name="Fence" type="Node2D" parent="World" unique_id=114649974]
+[node name="Fence" type="Node2D" parent="World"]
 y_sort_enabled = true
 
-[node name="SideFence" type="Sprite2D" parent="World/Fence" unique_id=2127664075]
+[node name="SideFence" type="Sprite2D" parent="World/Fence"]
 texture_repeat = 2
 position = Vector2(900, 0)
 scale = Vector2(4, 4)
@@ -99,63 +122,100 @@ offset = Vector2(0, 80)
 region_enabled = true
 region_rect = Rect2(0, 0, 8, 160)
 
-[node name="FenceLeft" type="Sprite2D" parent="World/Fence" unique_id=1135106274]
+[node name="FenceLeft" type="Sprite2D" parent="World/Fence"]
 texture_repeat = 2
 position = Vector2(991, 640)
-scale = Vector2(7, 7)
+scale = Vector2(5, 5)
 texture = ExtResource("20_fence")
 offset = Vector2(0, -22)
 region_enabled = true
-region_rect = Rect2(0, 0, 26, 44)
+region_rect = Rect2(0, 0, 36, 44)
 
-[node name="GateSprite" type="Sprite2D" parent="World/Fence" unique_id=820668583]
+[node name="GateSprite" type="Sprite2D" parent="World/Fence"]
 modulate = Color(0.78, 0.7, 0.62, 1)
 texture_repeat = 2
 position = Vector2(1150, 640)
-scale = Vector2(7, 7)
+scale = Vector2(5, 5)
 texture = ExtResource("20_fence")
 offset = Vector2(0, -22)
 region_enabled = true
-region_rect = Rect2(0, 0, 20, 44)
+region_rect = Rect2(0, 0, 28, 44)
 
-[node name="FenceRight" type="Sprite2D" parent="World/Fence" unique_id=784085890]
+[node name="FenceRight" type="Sprite2D" parent="World/Fence"]
 texture_repeat = 2
 position = Vector2(1409, 640)
-scale = Vector2(7, 7)
+scale = Vector2(5, 5)
 texture = ExtResource("20_fence")
 offset = Vector2(0, -22)
 region_enabled = true
-region_rect = Rect2(0, 0, 54, 44)
+region_rect = Rect2(0, 0, 76, 44)
 
-[node name="Props" type="Node2D" parent="World" unique_id=1715408049]
+[node name="Props" type="Node2D" parent="World"]
 y_sort_enabled = true
 
-[node name="FenceInspect" parent="World/Props" unique_id=856726272 instance=ExtResource("3_item")]
+[node name="Flowers0" type="Sprite2D" parent="World/Props"]
+position = Vector2(250, 432)
+scale = Vector2(4, 4)
+texture = ExtResource("31_flowers")
+offset = Vector2(0, -5)
+
+[node name="Flowers1" type="Sprite2D" parent="World/Props"]
+position = Vector2(600, 432)
+scale = Vector2(4, 4)
+texture = ExtResource("31_flowers")
+offset = Vector2(0, -5)
+
+[node name="Mailbox" type="Sprite2D" parent="World/Props"]
+position = Vector2(520, 720)
+scale = Vector2(4, 4)
+texture = ExtResource("30_mailbox")
+offset = Vector2(0, -12)
+
+[node name="Invitation" parent="World/Props" instance=ExtResource("3_item")]
+position = Vector2(520, 722)
+script = ExtResource("9_doc")
+item_id = "invitation"
+display_name = "Read"
+item_texture = ExtResource("32_note")
+sprite_scale = Vector2(3, 3)
+sprite_offset = Vector2(0, -70)
+zone_size = Vector2(110, 90)
+zone_offset = Vector2(0, 20)
+prompt_offset = Vector2(0, -120)
+note_title = "You're invited!"
+note_body = "Come celebrate our boy's 7th birthday!\n\nSaturday, 6:00 PM sharp\nCake by Momma  -  Games by Papa\nGrandma & Grandpa are coming too!"
+note_thought = "My birthday... it's still in the mailbox."
+keepsake = true
+
+[node name="FenceInspect" parent="World/Props" instance=ExtResource("3_item")]
 position = Vector2(1480, 668)
 item_id = "yard_fence"
 display_name = "Look"
 item_texture = ExtResource("15_empty")
 dialogue_id = "yard_fence"
+zone_size = Vector2(200, 60)
 prompt_offset = Vector2(0, -60)
 
-[node name="Bucket" type="CharacterBody2D" parent="World/Props" unique_id=915385106 node_paths=PackedStringArray("target_area")]
+[node name="Bucket" type="CharacterBody2D" parent="World/Props" node_paths=PackedStringArray("target_area")]
 position = Vector2(500, 840)
 collision_layer = 8
+collision_mask = 17
 motion_mode = 1
 script = ExtResource("6_pushblock")
 target_area = NodePath("../../../BucketTarget")
-snap_position = Vector2(1105, 690)
+snap_position = Vector2(1095, 690)
+passable_after_flag = "gate_unlocked"
 
-[node name="Sprite2D" type="Sprite2D" parent="World/Props/Bucket" unique_id=1704397913]
+[node name="Sprite2D" type="Sprite2D" parent="World/Props/Bucket"]
 position = Vector2(0, -40)
 scale = Vector2(4, 4)
 texture = ExtResource("21_bucket")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Props/Bucket" unique_id=537194010]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Props/Bucket"]
 position = Vector2(0, -15)
 shape = SubResource("Body_bucket")
 
-[node name="Interact" parent="World/Props/Bucket" unique_id=41441821 instance=ExtResource("3_item")]
+[node name="Interact" parent="World/Props/Bucket" instance=ExtResource("3_item")]
 item_id = "yard_bucket"
 display_name = "Look"
 item_texture = ExtResource("15_empty")
@@ -163,27 +223,35 @@ dialogue_id = "yard_bucket_hint"
 completed_dialogue_id = "yard_bucket_done"
 completed_check_flag = "bucket_pushed"
 hide_after_complete = true
+zone_size = Vector2(120, 100)
+zone_offset = Vector2(0, -20)
 prompt_offset = Vector2(0, -100)
 
-[node name="GateLatch" parent="World/Props" unique_id=1539726850 instance=ExtResource("3_item")]
-position = Vector2(1105, 641)
+[node name="GateLatch" parent="World/Props" instance=ExtResource("3_item")]
+position = Vector2(1095, 642)
 item_id = "yard_latch"
 display_name = "Reach"
 item_texture = ExtResource("22_latch")
-sprite_scale = Vector2(4, 4)
+sprite_scale = Vector2(3, 3)
+sprite_offset = Vector2(0, -150)
+zone_size = Vector2(220, 90)
+zone_offset = Vector2(10, 45)
 dialogue_id = "yard_latch_reach"
 completed_dialogue_id = "yard_latch_done"
 locked_dialogue_id = "yard_latch_locked"
 required_flags = Array[String](["bucket_pushed"])
 completed_check_flag = "gate_unlocked"
 hide_after_complete = true
-prompt_offset = Vector2(0, -150)
+prompt_offset = Vector2(0, -196)
 
-[node name="ShedDoor" parent="World/Props" unique_id=1680555747 instance=ExtResource("3_item")]
+[node name="ShedDoor" parent="World/Props" instance=ExtResource("3_item")]
 position = Vector2(1300, 320)
 item_id = "yard_shed_door"
 display_name = "Open"
 item_texture = ExtResource("23_sheddoor")
+sprite_offset = Vector2(0, -60)
+zone_size = Vector2(160, 80)
+zone_offset = Vector2(0, 30)
 dialogue_id = "yard_shed_open"
 completed_dialogue_id = "yard_shed_done"
 locked_dialogue_id = "yard_shed_locked"
@@ -191,11 +259,12 @@ required_flags = Array[String](["gate_unlocked"])
 completed_check_flag = "shed_opened"
 prompt_offset = Vector2(0, -140)
 
-[node name="HouseKey" parent="World/Props" unique_id=1655828141 instance=ExtResource("3_item")]
+[node name="HouseKey" parent="World/Props" instance=ExtResource("3_item")]
 position = Vector2(1200, 464)
 item_id = "yard_house_key"
 display_name = "Take"
 item_texture = ExtResource("24_key")
+sprite_offset = Vector2(0, -24)
 dialogue_id = "yard_house_key"
 sets_flag_on_interact = "has_house_key"
 reveal_on_flag = "shed_opened"
@@ -204,90 +273,123 @@ one_shot = true
 prompt_offset = Vector2(0, -70)
 bob_when_visible = true
 
-[node name="PhotoPiece1" parent="World/Props" unique_id=1534895283 instance=ExtResource("4_photo")]
+[node name="PhotoPiece1" parent="World/Props" instance=ExtResource("4_photo")]
 position = Vector2(1400, 464)
 display_name = "Pick up"
+sprite_offset = Vector2(0, -24)
 dialogue_id = "photo_piece_1"
 reveal_on_flag = "shed_opened"
+grants_photo_piece = 1
 prompt_offset = Vector2(0, -70)
 
-[node name="FrontDoor" parent="World/Props" unique_id=1090601560 instance=ExtResource("5_portal")]
+[node name="FrontDoor" parent="World/Props" instance=ExtResource("5_portal")]
 position = Vector2(420, 404)
-required_room_unlocked = ""
 item_id = "yard_front_door"
 display_name = "Open"
-sprite_scale = Vector2(8, 8)
+item_texture = ExtResource("25_door")
+sprite_scale = Vector2(6, 6)
+sprite_offset = Vector2(0, -120)
+zone_size = Vector2(200, 80)
+zone_offset = Vector2(0, 21)
 dialogue_id = "yard_front_door_open"
 locked_dialogue_id = "yard_front_door_locked"
 required_flags = Array[String](["has_house_key"])
-prompt_offset = Vector2(0, -340)
+prompt_offset = Vector2(0, -262)
 
-[node name="Player" parent="World" unique_id=1610426653 instance=ExtResource("2_player")]
+[node name="Player" parent="World" instance=ExtResource("2_player")]
 position = Vector2(650, 950)
 scale = Vector2(0.55, 0.55)
 
-[node name="BucketTarget" type="Area2D" parent="." unique_id=1690696014]
-position = Vector2(1105, 690)
+[node name="BucketTarget" type="Area2D" parent="."]
+position = Vector2(1095, 700)
 collision_layer = 0
 collision_mask = 8
 monitorable = false
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="BucketTarget" unique_id=912384738]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BucketTarget"]
 shape = SubResource("Zone_bucket_target")
 
-[node name="Collision" type="StaticBody2D" parent="." unique_id=1126319815]
+[node name="Collision" type="StaticBody2D" parent="."]
 
-[node name="SideFence" type="CollisionShape2D" parent="Collision" unique_id=208626860]
+[node name="SideFence" type="CollisionShape2D" parent="Collision"]
 position = Vector2(900, 320)
 shape = SubResource("Wall_side")
 
-[node name="FenceLeft" type="CollisionShape2D" parent="Collision" unique_id=2078047854]
+[node name="FenceLeft" type="CollisionShape2D" parent="Collision"]
 position = Vector2(990, 625)
 shape = SubResource("Wall_fence_left")
 
-[node name="GateBlocker" type="CollisionShape2D" parent="Collision" unique_id=968996618]
+[node name="GateBlocker" type="CollisionShape2D" parent="Collision"]
 position = Vector2(1150, 625)
 shape = SubResource("Wall_gate")
 
-[node name="FenceRight" type="CollisionShape2D" parent="Collision" unique_id=578476443]
+[node name="FenceRight" type="CollisionShape2D" parent="Collision"]
 position = Vector2(1410, 625)
 shape = SubResource("Wall_fence_right")
 
-[node name="HouseBase" type="CollisionShape2D" parent="Collision" unique_id=255439648]
+[node name="HouseBase" type="CollisionShape2D" parent="Collision"]
 position = Vector2(420, 387)
 shape = SubResource("Wall_house")
 
-[node name="ShedBase" type="CollisionShape2D" parent="Collision" unique_id=1749239853]
+[node name="ShedBase" type="CollisionShape2D" parent="Collision"]
 position = Vector2(1300, 302)
 shape = SubResource("Wall_shed")
 
-[node name="BoundTop" type="CollisionShape2D" parent="Collision" unique_id=809090066]
+[node name="Mailbox" type="CollisionShape2D" parent="Collision"]
+position = Vector2(520, 711)
+shape = SubResource("Wall_mailbox")
+
+[node name="BoundTop" type="CollisionShape2D" parent="Collision"]
 position = Vector2(800, -20)
 shape = SubResource("Bound_h")
 
-[node name="BoundBottom" type="CollisionShape2D" parent="Collision" unique_id=352663741]
+[node name="BoundBottom" type="CollisionShape2D" parent="Collision"]
 position = Vector2(800, 1220)
 shape = SubResource("Bound_h")
 
-[node name="BoundLeft" type="CollisionShape2D" parent="Collision" unique_id=2136695805]
+[node name="BoundLeft" type="CollisionShape2D" parent="Collision"]
 position = Vector2(-20, 600)
 shape = SubResource("Bound_v")
 
-[node name="BoundRight" type="CollisionShape2D" parent="Collision" unique_id=354691659]
+[node name="BoundRight" type="CollisionShape2D" parent="Collision"]
 position = Vector2(1620, 600)
 shape = SubResource("Bound_v")
 
-[node name="Camera2D" type="Camera2D" parent="." unique_id=923876505]
+[node name="PushBounds" type="StaticBody2D" parent="."]
+collision_layer = 16
+collision_mask = 0
+
+[node name="Left" type="CollisionShape2D" parent="PushBounds"]
+position = Vector2(40, 600)
+shape = SubResource("PB_side")
+
+[node name="Right" type="CollisionShape2D" parent="PushBounds"]
+position = Vector2(1560, 600)
+shape = SubResource("PB_side")
+
+[node name="Bottom" type="CollisionShape2D" parent="PushBounds"]
+position = Vector2(800, 1160)
+shape = SubResource("PB_h")
+
+[node name="Top" type="CollisionShape2D" parent="PushBounds"]
+position = Vector2(800, 40)
+shape = SubResource("PB_h")
+
+[node name="HouseArea" type="CollisionShape2D" parent="PushBounds"]
+position = Vector2(420, 240)
+shape = SubResource("PB_house")
+
+[node name="FenceArea" type="CollisionShape2D" parent="PushBounds"]
+position = Vector2(1230, 357)
+shape = SubResource("PB_fence")
+
+[node name="Camera2D" type="Camera2D" parent="."]
 position = Vector2(650, 950)
-limit_left = 0
-limit_top = 0
-limit_right = 1600
-limit_bottom = 1200
 position_smoothing_enabled = true
 position_smoothing_speed = 6.0
 
-[node name="UI" type="CanvasLayer" parent="." unique_id=1231304516]
+[node name="UI" type="CanvasLayer" parent="."]
 
-[node name="DialogueBox" parent="UI" unique_id=432377539 instance=ExtResource("7_dialogue")]
+[node name="DialogueBox" parent="UI" instance=ExtResource("7_dialogue")]
 
-[node name="PhotoHud" parent="UI" unique_id=972078866 instance=ExtResource("8_hud")]
+[node name="PhotoHud" parent="UI" instance=ExtResource("8_hud")]
