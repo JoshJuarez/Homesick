@@ -273,6 +273,9 @@ func _go_to_room(room_id: String) -> void:
 	await DialogueManager.dialogue_ended
 	var path: String = ROOM_SCENES.get(room_id, "")
 	if not path.is_empty() and ResourceLoader.exists(path):
+		# Freeze him for the fade, so pressing E again can't reopen the door
+		# (that used to carry a half-open dialogue into the next room).
+		_lock_player_for_cutscene()
 		AudioManager.play_sfx("door")
 		_fade_out_to(path, 0.5)
 	else:

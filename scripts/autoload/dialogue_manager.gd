@@ -13,6 +13,8 @@ var is_active: bool = false
 var current_dialogue_id: String = ""
 
 var _dialogue_box: Control = null
+## The box the running dialogue is showing in (rooms each have their own box).
+var _active_box: Control = null
 var _lines: Array = []
 var _line_index: int = 0
 var _custom_dialogues: Dictionary = {}
@@ -23,6 +25,10 @@ func register_dialogue_box(box: Control) -> void:
 
 
 func unregister_dialogue_box(box: Control) -> void:
+	# The room (and its box) is going away mid-dialogue: drop that dialogue
+	# so the next room doesn't think one is still on screen.
+	if is_active and box == _active_box:
+		abort()
 	if _dialogue_box == box:
 		_dialogue_box = null
 
@@ -52,6 +58,7 @@ func start_dialogue(dialogue_id: String) -> bool:
 		return false
 
 	is_active = true
+	_active_box = _dialogue_box
 	current_dialogue_id = dialogue_id
 	_lines = lines.duplicate(true)
 	_line_index = 0
@@ -139,6 +146,7 @@ func _apply_line_effects(entry: Dictionary) -> void:
 ## Stop any dialogue without running its end hooks (used when quitting to the title).
 func abort() -> void:
 	is_active = false
+	_active_box = null
 	current_dialogue_id = ""
 	_lines.clear()
 	_line_index = 0
