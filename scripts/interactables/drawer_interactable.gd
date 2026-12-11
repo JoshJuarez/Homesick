@@ -5,6 +5,9 @@ class_name DrawerInteractable
 
 @export_enum("bottom", "middle", "top") var drawer_slot: String = "bottom"
 @export var pull_offset_x: float = 28.0
+@export var pull_offset_y: float = 0.0
+## Shown while the drawer is pulled out (e.g. with the inside visible).
+@export var open_texture: Texture2D
 
 var _closed_pos: Vector2
 var _is_pulled: bool = false
@@ -45,7 +48,9 @@ func _sync_drawer_visual() -> void:
 	if should_be_open == _is_pulled:
 		return
 	_is_pulled = should_be_open
-	var target: Vector2 = _closed_pos + (Vector2(pull_offset_x, 0.0) if should_be_open else Vector2.ZERO)
+	if open_texture != null:
+		sprite.texture = open_texture if should_be_open else item_texture
+	var target: Vector2 = _closed_pos + (Vector2(pull_offset_x, pull_offset_y) if should_be_open else Vector2.ZERO)
 	var tween := create_tween()
 	tween.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 	tween.tween_property(self, "position", target, 0.25)
@@ -54,4 +59,6 @@ func _sync_drawer_visual() -> void:
 func _on_state_reset() -> void:
 	_is_pulled = false
 	position = _closed_pos
+	if open_texture != null:
+		sprite.texture = item_texture
 	super._on_state_reset()

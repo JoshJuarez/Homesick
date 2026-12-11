@@ -9,10 +9,18 @@ signal locked_attempted(item: InteractableItem)
 signal completed(item: InteractableItem)
 
 const OUTLINE_SHADER := preload("res://shaders/pixel_outline.gdshader")
+const GLOW_COLORS := {
+	"note": Color(1.0, 0.84, 0.32),
+	"memory": Color(0.45, 0.9, 1.0),
+	"objective": Color(0.5, 1.0, 0.55),
+}
+const HIGHLIGHT_COLOR := Color(1.0, 1.0, 0.95)
 
 @export_group("Identity")
 @export var item_id: String = ""
 @export var display_name: String = "Inspect"
+## Prompt text once this item is completed (e.g. "Climb" after the bucket is placed).
+@export var completed_display_name: String = ""
 @export var item_texture: Texture2D
 @export var sprite_scale: Vector2 = Vector2(3, 3)
 ## Where the sprite sits relative to this node. Keep the node at the object's
@@ -36,9 +44,19 @@ const OUTLINE_SHADER := preload("res://shaders/pixel_outline.gdshader")
 @export var one_shot: bool = false
 @export var grants_photo_piece: int = 0
 
+## Only reachable while the player is standing ON this node (bucket, recliner, drawers).
+@export var requires_perch_on: NodePath
+@export var perch_locked_text: String = "It's too high. I need to climb up on something first."
+## Set when the player tries this but can't use it yet (out of reach or locked).
+## Lets the objective's green glow wait until the player has found the problem.
+@export var locked_sets_flag: String = ""
+
 @export_group("Visuals")
 @export var prompt_offset: Vector2 = Vector2(0, -52)
 @export var bob_when_visible: bool = false
+## Glow before it's used: "note" (yellow), "memory" (cyan), "objective" (green), "none".
+## Empty = automatic (notes/photo pieces by type, green while the objective needs it).
+@export var glow_kind: String = ""
 
 @onready var sprite: Sprite2D = $Sprite2D
 @onready var collision_shape: CollisionShape2D = $CollisionShape2D
@@ -97,12 +115,7 @@ func _setup_prompt_ui() -> void:
 	_prompt_base_pos = prompt_offset
 	prompt_container.visible = false
 
-	var pixel_font := SystemFont.new()
-	pixel_font.font_names = PackedStringArray(["Courier New", "Consolas", "Monaco", "Monospace"])
-	pixel_font.antialiasing = TextServer.FONT_ANTIALIASING_NONE
-	pixel_font.subpixel_positioning = TextServer.SUBPIXEL_POSITIONING_DISABLED
-	prompt_label.add_theme_font_override("font", pixel_font)
-	prompt_label.add_theme_font_size_override("font_size", 13)
+	UiKit.style_text(prompt_label, 13)
 	prompt_label.text = display_name
 
 
@@ -114,18 +127,49 @@ func _process(delta: float) -> void:
 	if bob_when_visible:
 		sprite.position.y = _sprite_base_pos.y + roundf(sin(_bob_time) * 3.0)
 
-	var show_highlight: bool = _player_in_range and not DialogueManager.is_active and not NoteViewer.is_open and _is_nearest_interactable() and _can_interact()
+	var show_highlight: bool = _player_in_range and not UiKit.reading() and _is_nearest_interactable() and _can_interact()
 	prompt_container.visible = show_highlight
 	if _outline_mat:
-		_outline_mat.set_shader_parameter("outline_enabled", show_highlight)
+		var glow := current_glow_color()
+		# Glow is 2 texture pixels thick (padding on the sprites leaves room for it).
+		if show_highlight:
+			_outline_mat.set_shader_parameter("outline_enabled", true)
+			_outline_mat.set_shader_parameter("outline_width", 2)
+			_outline_mat.set_shader_parameter("outline_color", HIGHLIGHT_COLOR)
+		elif glow.a > 0.0:
+			_outline_mat.set_shader_parameter("outline_enabled", true)
+			_outline_mat.set_shader_parameter("outline_width", 2)
+			_outline_mat.set_shader_parameter("outline_color", Color(glow, 0.7 + 0.3 * sin(_bob_time * 1.3)))
+		else:
+			_outline_mat.set_shader_parameter("outline_enabled", false)
 	if show_highlight:
+		prompt_label.text = completed_display_name if (_is_completed and not completed_display_name.is_empty()) else display_name
 		prompt_container.position.y = _prompt_base_pos.y + roundf(sin(_bob_time * 1.4) * 2.0)
+
+
+## Which glow this item shows right now (alpha 0 = none). Also used by the minimap.
+func current_glow_color() -> Color:
+	if not visible or _is_completed or glow_kind == "none":
+		return Color(0, 0, 0, 0)
+	var kind := glow_kind
+	if kind.is_empty():
+		if grants_photo_piece > 0:
+			kind = "memory"
+		elif has_method("is_note"):
+			kind = "note"
+		else:
+			var room := get_tree().current_scene
+			if room and "hud" in room and room.hud and room.hud.has_method("is_objective_target") and room.hud.is_objective_target(self):
+				kind = "objective"
+	return GLOW_COLORS.get(kind, Color(0, 0, 0, 0))
 
 
 func _unhandled_input(event: InputEvent) -> void:
 	if not visible or not _player_in_range:
 		return
-	if DialogueManager.is_active or NoteViewer.is_open:
+	if UiKit.reading():
+		return
+	if _player_ref and is_instance_valid(_player_ref) and _player_ref.get("cutscene_locked"):
 		return
 	if not _can_interact():
 		return
@@ -136,6 +180,11 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _can_interact() -> bool:
+	# You can't use the thing you're standing on.
+	if _player_ref and is_instance_valid(_player_ref) and _player_ref.has_method("get_perch_target"):
+		var standing_on: Node = _player_ref.get_perch_target()
+		if standing_on != null and (standing_on == self or standing_on == get_parent()):
+			return false
 	if not reveal_on_flag.is_empty() and not GameState.has_flag(reveal_on_flag):
 		return false
 	if one_shot and _has_triggered:
@@ -155,17 +204,40 @@ func _is_nearest_interactable() -> bool:
 		var item := other as InteractableItem
 		if not item.visible or not item._player_in_range or not item._can_interact():
 			continue
+		# Things you can use right now win, then unfinished over finished, then closest.
+		var my_rank := _prompt_rank()
+		var other_rank := item._prompt_rank()
+		if other_rank < my_rank:
+			return false
+		if other_rank > my_rank:
+			continue
 		var other_dist := item.global_position.distance_squared_to(_player_ref.global_position)
 		if other_dist < my_dist - 0.1:
 			return false
 	return true
 
 
+## 0 = usable and unfinished, 1 = already done, 2 = out of reach (must climb first).
+func _prompt_rank() -> int:
+	if not _player_is_on_required_perch():
+		return 2
+	return 1 if _is_completed else 0
+
+
+func _player_is_on_required_perch() -> bool:
+	if requires_perch_on.is_empty():
+		return true
+	var target := get_node_or_null(requires_perch_on)
+	return target != null and _player_ref != null and is_instance_valid(_player_ref) \
+		and _player_ref.has_method("get_perch_target") and _player_ref.get_perch_target() == target
+
+
 func interact() -> void:
+	if not _player_is_on_required_perch():
+		_refuse("", perch_locked_text)
+		return
 	if not _requirements_met():
-		locked_attempted.emit(self)
-		if not locked_dialogue_id.is_empty():
-			DialogueManager.start_dialogue(locked_dialogue_id)
+		_refuse(locked_dialogue_id)
 		return
 
 	_has_triggered = true
@@ -182,6 +254,19 @@ func interact() -> void:
 		GameState.collect_photo_piece(grants_photo_piece)
 
 	_mark_completed_if_applicable()
+
+
+## The one "you can't use this yet" path: tell listeners, remember that the
+## player found the obstacle (locked_sets_flag), and say why, either a dialogue
+## id or a single line from the boy.
+func _refuse(dialogue_id: String, boy_line: String = "") -> void:
+	locked_attempted.emit(self)
+	if not locked_sets_flag.is_empty():
+		GameState.set_flag(locked_sets_flag, true)
+	if not boy_line.is_empty():
+		DialogueManager.say("too_high", boy_line)
+	elif not dialogue_id.is_empty():
+		DialogueManager.start_dialogue(dialogue_id)
 
 
 func _requirements_met() -> bool:
@@ -203,7 +288,7 @@ func _mark_completed_if_applicable() -> void:
 		_is_completed = true
 		completed.emit(self)
 		if hide_after_complete and not _showing_own_dialogue:
-			_apply_hidden_state()
+			_set_hidden(true)
 
 
 func _on_dialogue_ended(_finished_id: String) -> void:
@@ -224,18 +309,15 @@ func _refresh_visibility_from_state() -> void:
 	elif not completed_check_flag.is_empty() and GameState.has_flag(completed_check_flag):
 		_is_completed = true
 
-	var should_hide := (not revealed) or (hide_after_complete and _is_completed and not _showing_own_dialogue)
-	visible = not should_hide
-	set_deferred("monitoring", not should_hide)
-	if collision_shape:
-		collision_shape.set_deferred("disabled", should_hide)
+	_set_hidden((not revealed) or (hide_after_complete and _is_completed and not _showing_own_dialogue))
 
 
-func _apply_hidden_state() -> void:
-	visible = false
-	set_deferred("monitoring", false)
+## Hide (or show) the item and switch its "press E" zone off (or on) to match.
+func _set_hidden(hidden: bool) -> void:
+	visible = not hidden
+	set_deferred("monitoring", not hidden)
 	if collision_shape:
-		collision_shape.set_deferred("disabled", true)
+		collision_shape.set_deferred("disabled", hidden)
 
 
 func _on_state_reset() -> void:
@@ -256,5 +338,3 @@ func _on_body_exited(body: Node2D) -> void:
 		_player_in_range = false
 		_player_ref = null
 		prompt_container.visible = false
-		if _outline_mat:
-			_outline_mat.set_shader_parameter("outline_enabled", false)

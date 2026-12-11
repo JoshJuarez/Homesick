@@ -3,9 +3,14 @@ class_name RoomHud
 ## Objective panel (top-left, under the photo pieces) and a mini map of the
 ## current room (top-right). Press M to show/hide the mini map.
 
-const GOLD := Color(0.96, 0.8, 0.49)
-const CREAM := Color(0.96, 0.92, 0.82)
+const GOLD := UiKit.GOLD
+const CREAM := UiKit.CREAM
 const MAP_WIDTH := 230.0
+## Normal opacity of the corner panels, and how faint they get when the
+## player walks underneath them (so you can see what's behind).
+const MAP_ALPHA := 0.6
+const OBJECTIVE_ALPHA := 0.85
+const UNDER_ALPHA := 0.15
 
 var room: RoomBase
 var _objective_panel: PanelContainer
@@ -14,15 +19,18 @@ var _objective_label: Label
 var _map_panel: PanelContainer
 var _map: Control
 var _target_node: Node2D
+## Names of every prop the current objective still needs (they glow green).
+var _objective_targets: Dictionary = {}
 var _time: float = 0.0
+## Which objective step we're on and when it started (for the delayed glow hint).
+var _step_index: int = -1
+var _step_started: float = 0.0
+var _hint_waiting: bool = false
 
 
 func setup(owner_room: RoomBase) -> void:
 	room = owner_room
 	layer = 35
-	var font := SystemFont.new()
-	font.font_names = PackedStringArray(["Courier New", "Consolas", "Monaco", "Monospace"])
-	font.antialiasing = TextServer.FONT_ANTIALIASING_NONE
 
 	# --- Objective panel
 	_objective_panel = PanelContainer.new()
@@ -35,12 +43,12 @@ func setup(owner_room: RoomBase) -> void:
 	_objective_panel.add_child(box)
 	var head := Label.new()
 	head.text = "OBJECTIVE"
-	_style_label(head, font, 13, GOLD)
+	UiKit.style_text(head, 13, GOLD)
 	box.add_child(head)
 	_objective_label = Label.new()
 	_objective_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_objective_label.custom_minimum_size = Vector2(250, 0)
-	_style_label(_objective_label, font, 16, CREAM)
+	UiKit.style_text(_objective_label, 16, CREAM)
 	box.add_child(_objective_label)
 
 	# --- Mini map
@@ -55,7 +63,7 @@ func setup(owner_room: RoomBase) -> void:
 	mbox.add_theme_constant_override("separation", 6)
 	_map_panel.add_child(mbox)
 	_room_label = Label.new()
-	_style_label(_room_label, font, 14, GOLD)
+	UiKit.style_text(_room_label, 14, GOLD)
 	_room_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	mbox.add_child(_room_label)
 	_map = Control.new()
@@ -64,19 +72,36 @@ func setup(owner_room: RoomBase) -> void:
 	_map.draw.connect(_draw_map)
 	mbox.add_child(_map)
 	var key := Label.new()
-	key.text = "[M] map"
-	_style_label(key, font, 11, Color(0.7, 0.66, 0.6))
+	key.text = "[J] journal   [M] map"
+	UiKit.style_text(key, 11, Color(0.7, 0.66, 0.6))
 	key.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	mbox.add_child(key)
+	_map_panel.modulate.a = MAP_ALPHA
+	_objective_panel.modulate.a = OBJECTIVE_ALPHA
 	_refresh()
 	GameState.flag_changed.connect(func(_f, _v): _refresh())
 
 
 func _process(delta: float) -> void:
 	_time += delta
-	var busy := DialogueManager.is_active or NoteViewer.is_open
+	var busy := UiKit.reading()
 	_objective_panel.visible = not busy and not _objective_label.text.is_empty()
+	_fade_if_covering(_map_panel, MAP_ALPHA, delta)
+	_fade_if_covering(_objective_panel, OBJECTIVE_ALPHA, delta)
+	if _hint_waiting and _time - _step_started >= Objectives.HINT_FALLBACK_SECONDS:
+		_refresh()
 	_map.queue_redraw()
+
+
+## Fade a corner panel almost away while the player is in that corner of the
+## screen: under it, or below it where the prompts / doors / wall items he's
+## heading for would be hidden behind it.
+func _fade_if_covering(panel: Control, normal_alpha: float, delta: float) -> void:
+	var screen := room.player.get_global_transform_with_canvas().origin
+	var r := panel.get_global_rect()
+	var covering := screen.x > r.position.x - 120.0 and screen.x < r.end.x + 120.0 and screen.y < r.end.y + 420.0
+	var target := UNDER_ALPHA if covering else normal_alpha
+	panel.modulate.a = move_toward(panel.modulate.a, target, delta * 4.0)
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -90,7 +115,9 @@ func current_objective() -> Dictionary:
 	var data: Dictionary = Objectives.ROOMS.get(room.name, {})
 	if data.is_empty():
 		return {}
-	for step in data["steps"]:
+	var steps: Array = data["steps"]
+	for i in steps.size():
+		var step: Dictionary = steps[i]
 		var until: Array = step["until"]
 		var done := 0
 		for f in until:
@@ -98,24 +125,53 @@ func current_objective() -> Dictionary:
 				done += 1
 		if until.is_empty() or done < until.size():
 			var text: String = str(step["text"]).replace("{n}", str(done)).replace("{total}", str(until.size()))
-			return {"name": data["name"], "text": text, "target": _pick_target(step["targets"])}
+			if i != _step_index:
+				_step_index = i
+				_step_started = _time
+			# Hold back the green glow until the player has found the problem themselves.
+			_hint_waiting = step.has("hint_after") and not GameState.has_flag(step["hint_after"]) \
+				and _time - _step_started < Objectives.HINT_FALLBACK_SECONDS
+			if _hint_waiting:
+				return {"name": data["name"], "text": text, "target": "", "targets": []}
+			return {"name": data["name"], "text": text, "target": _pick_target(step["targets"]), "targets": _open_targets(step["targets"])}
 	return {"name": data["name"], "text": "", "target": ""}
 
 
-func _pick_target(targets: Array) -> String:
+## Every target of a step that still applies: not already done ("unless"),
+## and switched on ("if", optional).
+func _open_targets(targets: Array) -> Array:
+	var out: Array = []
 	for t in targets:
 		if t.has("unless") and GameState.has_flag(t["unless"]):
 			continue
 		if t.has("if") and not GameState.has_flag(t["if"]):
 			continue
-		return t["node"]
-	return ""
+		out.append(t["node"])
+	return out
+
+
+## True if this prop is something the current objective still needs.
+func is_objective_target(node: Node) -> bool:
+	if _objective_targets.has(node.name):
+		return true
+	# e.g. the bucket / armchair: the objective names the push block, the glow is on its Interact child
+	var parent := node.get_parent()
+	return parent != null and String(node.name) == "Interact" and _objective_targets.has(parent.name)
+
+
+## The main target for the big map dot: the first one that still applies.
+func _pick_target(targets: Array) -> String:
+	var open := _open_targets(targets)
+	return open[0] if not open.is_empty() else ""
 
 
 func _refresh() -> void:
 	var info := current_objective()
 	_room_label.text = info.get("name", "")
 	_objective_label.text = info.get("text", "")
+	_objective_targets.clear()
+	for n in info.get("targets", []):
+		_objective_targets[n] = true
 	var target_name: String = info.get("target", "")
 	_target_node = null
 	if not target_name.is_empty():
@@ -151,28 +207,27 @@ func _draw_map() -> void:
 		var p := _to_map((portal as Node2D).global_position)
 		_map.draw_rect(Rect2(p - Vector2(6, 3), Vector2(12, 6)), Color(0.6, 0.45, 0.3))
 	# Objective marker (pulsing)
-	if _target_node and is_instance_valid(_target_node) and _target_node.is_visible_in_tree():
-		var t := _to_map(_target_node.global_position)
-		var pulse := 5.0 + sin(_time * 5.0) * 2.0
-		_map.draw_circle(t, pulse + 3.0, Color(GOLD, 0.35))
-		_map.draw_circle(t, 4.0, GOLD)
+	# Everything that is glowing in the room shows up in the same colour on the map:
+	# yellow = unread note, cyan = memory (photo piece), green = needed for the objective.
+	for item in get_tree().get_nodes_in_group("interactables"):
+		if not is_instance_valid(item) or not item.is_visible_in_tree() or not room.is_ancestor_of(item):
+			continue
+		var c: Color = item.current_glow_color() if item.has_method("current_glow_color") else Color(0, 0, 0, 0)
+		if c.a <= 0.0:
+			continue
+		if item.has_method("hidden_on_map") and item.hidden_on_map():
+			continue
+		var p := _to_map(item.global_position)
+		var big := item == _target_node
+		var pulse := (5.0 if big else 3.0) + sin(_time * 5.0) * (2.0 if big else 1.0)
+		_map.draw_circle(p, pulse + 2.0, Color(c, 0.35))
+		_map.draw_circle(p, 3.5 if big else 2.5, c)
 	# Player
 	var pp := _to_map(room.player.global_position)
 	_map.draw_circle(pp, 4.5, Color(0.1, 0.08, 0.08))
-	_map.draw_circle(pp, 3.5, Color(0.55, 0.85, 1.0))
+	_map.draw_circle(pp, 3.5, Color(1, 1, 1))
 	_map.draw_rect(Rect2(Vector2.ZERO, size), Color(0.55, 0.42, 0.3), false, 2.0)
 
 
 func _panel_style() -> StyleBoxFlat:
-	var s := StyleBoxFlat.new()
-	s.bg_color = Color(0.09, 0.07, 0.11, 0.85)
-	s.border_color = Color(0.55, 0.42, 0.3)
-	s.set_border_width_all(2)
-	s.set_content_margin_all(10)
-	return s
-
-
-func _style_label(l: Label, font: Font, size_px: int, color: Color) -> void:
-	l.add_theme_font_override("font", font)
-	l.add_theme_font_size_override("font_size", size_px)
-	l.add_theme_color_override("font_color", color)
+	return UiKit.flat_box(Color(0.09, 0.07, 0.11, 0.75), UiKit.WOOD_BORDER, 2, 10)

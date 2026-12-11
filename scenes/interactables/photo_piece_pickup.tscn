@@ -1,7 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="PackedScene" path="res://scenes/interactables/interactable_item.tscn" id="1_base"]
-[ext_resource type="Texture2D" path="res://assets/sprites/interactables/photo_piece.png" id="2_phototex"]
+[ext_resource type="Texture2D" path="res://assets/sprites/lz/photo_piece.png" id="2_phototex"]
 
 [node name="PhotoPiecePickup" instance=ExtResource("1_base")]
 display_name = "Photo Piece"

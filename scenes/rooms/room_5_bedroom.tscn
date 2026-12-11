@@ -1,31 +1,34 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://scripts/rooms/room_base.gd" id="1_r"]
-[ext_resource type="Texture2D" path="res://assets/sprites/environment/floor_wood.png" id="2_r"]
-[ext_resource type="Texture2D" path="res://assets/sprites/environment/wall_bedroom.png" id="3_r"]
-[ext_resource type="Texture2D" path="res://assets/sprites/environment/baseboard.png" id="4_r"]
-[ext_resource type="Texture2D" path="res://assets/sprites/environment/window.png" id="5_r"]
-[ext_resource type="Texture2D" path="res://assets/sprites/decor/rug_blue.png" id="6_r"]
-[ext_resource type="Texture2D" path="res://assets/sprites/decor/picture_frame.png" id="7_r"]
-[ext_resource type="Texture2D" path="res://assets/sprites/environment/soot_blotch.png" id="8_r"]
-[ext_resource type="Texture2D" path="res://assets/sprites/decor/side_table.png" id="9_r"]
-[ext_resource type="Texture2D" path="res://assets/sprites/decor/floor_lamp.png" id="10_r"]
-[ext_resource type="Texture2D" path="res://assets/sprites/decor/cardboard_box.png" id="11_r"]
-[ext_resource type="Texture2D" path="res://assets/sprites/decor/bookshelf.png" id="12_r"]
-[ext_resource type="Script" path="res://scripts/interactables/place_spot.gd" id="13_r"]
-[ext_resource type="Texture2D" path="res://assets/sprites/decor/kid_bed.png" id="14_r"]
-[ext_resource type="Texture2D" path="res://assets/sprites/interactables/plush_bear.png" id="15_r"]
-[ext_resource type="PackedScene" path="res://scenes/interactables/interactable_item.tscn" id="16_r"]
-[ext_resource type="Texture2D" path="res://assets/sprites/decor/toy_shelf.png" id="17_r"]
-[ext_resource type="Texture2D" path="res://assets/sprites/interactables/toy_car.png" id="18_r"]
-[ext_resource type="Script" path="res://scripts/interactables/document_interactable.gd" id="19_r"]
-[ext_resource type="Texture2D" path="res://assets/sprites/interactables/birthday_drawing.png" id="20_r"]
-[ext_resource type="Texture2D" path="res://assets/sprites/notes/birthday_drawing_full.png" id="21_r"]
-[ext_resource type="Texture2D" path="res://assets/sprites/interactables/photo_piece.png" id="22_r"]
-[ext_resource type="PackedScene" path="res://scenes/interactables/photo_piece_pickup.tscn" id="23_r"]
-[ext_resource type="PackedScene" path="res://player.tscn" id="24_r"]
-[ext_resource type="PackedScene" path="res://scenes/ui/dialogue_box.tscn" id="25_r"]
-[ext_resource type="PackedScene" path="res://scenes/ui/photo_hud.tscn" id="26_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/lz/floor_bedroom.png" id="2_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/lz/wall_bedroom.png" id="3_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/lz/window_curtain.png" id="4_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/lz/rug_pink.png" id="5_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/lz/painting_a.png" id="6_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/lz/cobweb_0.png" id="7_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/lz/ash_1.png" id="8_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/lz/ash_0.png" id="9_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/lz/cobweb_3.png" id="10_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/lz/cobweb_1.png" id="11_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/lz/ash_4.png" id="12_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/lz/kid_dresser.png" id="13_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/lz/floor_lamp.png" id="14_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/lz/boxes.png" id="15_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/lz/bookshelf.png" id="16_r"]
+[ext_resource type="Script" path="res://scripts/interactables/place_spot.gd" id="17_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/lz/bed_striped.png" id="18_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/lz/teddy.png" id="19_r"]
+[ext_resource type="PackedScene" path="res://scenes/interactables/interactable_item.tscn" id="20_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/lz/toy_car.png" id="21_r"]
+[ext_resource type="Script" path="res://scripts/interactables/document_interactable.gd" id="22_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/interactables/birthday_drawing.png" id="23_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/notes/birthday_drawing_full.png" id="24_r"]
+[ext_resource type="Texture2D" path="res://assets/sprites/lz/photo_piece.png" id="25_r"]
+[ext_resource type="PackedScene" path="res://scenes/interactables/photo_piece_pickup.tscn" id="26_r"]
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="27_r"]
+[ext_resource type="PackedScene" path="res://scenes/ui/dialogue_box.tscn" id="28_r"]
+[ext_resource type="PackedScene" path="res://scenes/ui/photo_hud.tscn" id="29_r"]
 
 [sub_resource type="RectangleShape2D" id="Rect_1"]
 size = Vector2(1500, 20)
@@ -40,22 +43,22 @@ size = Vector2(40, 980)
 size = Vector2(1580, 40)
 
 [sub_resource type="RectangleShape2D" id="Rect_5"]
-size = Vector2(90, 28)
+size = Vector2(148, 28)
 
 [sub_resource type="RectangleShape2D" id="Rect_6"]
-size = Vector2(38, 53)
+size = Vector2(60, 59)
 
 [sub_resource type="RectangleShape2D" id="Rect_7"]
-size = Vector2(64, 33)
+size = Vector2(157, 82)
 
 [sub_resource type="RectangleShape2D" id="Rect_8"]
-size = Vector2(93, 28)
+size = Vector2(162, 28)
 
 [sub_resource type="RectangleShape2D" id="Rect_9"]
-size = Vector2(135, 66)
+size = Vector2(130, 112)
 
 [sub_resource type="RectangleShape2D" id="Rect_10"]
-size = Vector2(108, 28)
+size = Vector2(162, 28)
 
 [sub_resource type="RectangleShape2D" id="Rect_11"]
 size = Vector2(1500, 360)
@@ -80,101 +83,101 @@ music_pitch = 0.9
 [node name="Floor" type="Sprite2D" parent="."]
 texture_repeat = 2
 position = Vector2(750, 590)
-scale = Vector2(4, 4)
+scale = Vector2(5, 5)
 texture = ExtResource("2_r")
 region_enabled = true
-region_rect = Rect2(0, 0, 375, 155)
+region_rect = Rect2(0, 0, 300, 124)
 
 [node name="Wall" type="Sprite2D" parent="."]
 texture_repeat = 2
 position = Vector2(750, 140)
-scale = Vector2(4, 4)
+scale = Vector2(5, 5)
 texture = ExtResource("3_r")
 region_enabled = true
-region_rect = Rect2(0, 0, 375, 70)
-
-[node name="Baseboard" type="Sprite2D" parent="."]
-texture_repeat = 2
-position = Vector2(750, 272)
-scale = Vector2(4, 4)
-texture = ExtResource("4_r")
-region_enabled = true
-region_rect = Rect2(0, 0, 375, 4)
+region_rect = Rect2(0, 0, 300, 56)
 
 [node name="Window0" type="Sprite2D" parent="."]
-position = Vector2(1150, 120)
-scale = Vector2(6, 6)
-texture = ExtResource("5_r")
+position = Vector2(1180, 120)
+scale = Vector2(5, 5)
+texture = ExtResource("4_r")
 
 [node name="Flat0" type="Sprite2D" parent="."]
 position = Vector2(760, 600)
-scale = Vector2(6, 6)
-texture = ExtResource("6_r")
+scale = Vector2(5, 5)
+texture = ExtResource("5_r")
 
 [node name="Flat1" type="Sprite2D" parent="."]
 position = Vector2(900, 150)
-scale = Vector2(4, 4)
-texture = ExtResource("7_r")
+scale = Vector2(5, 5)
+texture = ExtResource("6_r")
 
 [node name="Soot0" type="Sprite2D" parent="." groups=["soot"]]
-position = Vector2(914, 188)
-scale = Vector2(5.5, 4.4)
-texture = ExtResource("8_r")
+position = Vector2(919, 59)
+scale = Vector2(5, 5)
+texture = ExtResource("7_r")
 
 [node name="Soot1" type="Sprite2D" parent="." groups=["soot"]]
-position = Vector2(1119, 89)
-scale = Vector2(3.3, 2.7)
+modulate = Color(0.3, 0.27, 0.27, 0.85)
+position = Vector2(1206, 725)
+scale = Vector2(5, 5)
 texture = ExtResource("8_r")
 
 [node name="Soot2" type="Sprite2D" parent="." groups=["soot"]]
-position = Vector2(708, 89)
-scale = Vector2(3.0, 2.4)
-texture = ExtResource("8_r")
+modulate = Color(0.3, 0.27, 0.27, 0.85)
+position = Vector2(949, 789)
+scale = Vector2(5, 5)
+texture = ExtResource("9_r")
 
 [node name="Soot3" type="Sprite2D" parent="." groups=["soot"]]
-position = Vector2(370, 796)
-scale = Vector2(3.5, 2.8)
-texture = ExtResource("8_r")
+position = Vector2(573, 64)
+scale = Vector2(5, 5)
+texture = ExtResource("10_r")
 
 [node name="Soot4" type="Sprite2D" parent="." groups=["soot"]]
-position = Vector2(1148, 67)
-scale = Vector2(3.4, 2.7)
-texture = ExtResource("8_r")
+modulate = Color(0.3, 0.27, 0.27, 0.85)
+position = Vector2(808, 622)
+scale = Vector2(5, 5)
+texture = ExtResource("9_r")
 
 [node name="Soot5" type="Sprite2D" parent="." groups=["soot"]]
-position = Vector2(1382, 41)
-scale = Vector2(5.6, 4.5)
+modulate = Color(0.3, 0.27, 0.27, 0.85)
+position = Vector2(1059, 538)
+scale = Vector2(5, 5)
 texture = ExtResource("8_r")
 
 [node name="Soot6" type="Sprite2D" parent="." groups=["soot"]]
-position = Vector2(467, 232)
-scale = Vector2(3.5, 2.8)
-texture = ExtResource("8_r")
+position = Vector2(1324, 60)
+scale = Vector2(5, 5)
+texture = ExtResource("11_r")
 
 [node name="Soot7" type="Sprite2D" parent="." groups=["soot"]]
-position = Vector2(1377, 821)
-scale = Vector2(3.9, 3.1)
-texture = ExtResource("8_r")
+modulate = Color(0.3, 0.27, 0.27, 0.85)
+position = Vector2(1100, 366)
+scale = Vector2(5, 5)
+texture = ExtResource("12_r")
 
 [node name="Soot8" type="Sprite2D" parent="." groups=["soot"]]
-position = Vector2(563, 73)
-scale = Vector2(4.0, 3.2)
-texture = ExtResource("8_r")
+modulate = Color(0.3, 0.27, 0.27, 0.85)
+position = Vector2(907, 394)
+scale = Vector2(5, 5)
+texture = ExtResource("9_r")
 
 [node name="Soot9" type="Sprite2D" parent="." groups=["soot"]]
-position = Vector2(1175, 629)
-scale = Vector2(3.2, 2.6)
-texture = ExtResource("8_r")
+position = Vector2(1401, 30)
+scale = Vector2(5, 5)
+texture = ExtResource("11_r")
 
 [node name="Soot10" type="Sprite2D" parent="." groups=["soot"]]
-position = Vector2(556, 101)
-scale = Vector2(4.4, 3.6)
+modulate = Color(0.3, 0.27, 0.27, 0.85)
+position = Vector2(1366, 414)
+scale = Vector2(5, 5)
 texture = ExtResource("8_r")
 
 [node name="Soot11" type="Sprite2D" parent="." groups=["soot"]]
-position = Vector2(1024, 51)
-scale = Vector2(5.8, 4.7)
-texture = ExtResource("8_r")
+modulate = Color(0.3, 0.27, 0.27, 0.85)
+position = Vector2(467, 820)
+scale = Vector2(5, 5)
+texture = ExtResource("12_r")
 
 [node name="World" type="Node2D" parent="."]
 y_sort_enabled = true
@@ -185,88 +188,73 @@ y_sort_enabled = true
 [node name="Decor0" type="Sprite2D" parent="World/Props"]
 position = Vector2(1100, 300)
 scale = Vector2(5, 5)
-texture = ExtResource("9_r")
-offset = Vector2(0, -8)
+texture = ExtResource("13_r")
+offset = Vector2(0, -12)
 
 [node name="Decor1" type="Sprite2D" parent="World/Props"]
-position = Vector2(1300, 300)
-scale = Vector2(4, 4)
-texture = ExtResource("10_r")
-offset = Vector2(0, -19)
+position = Vector2(1320, 300)
+scale = Vector2(5, 5)
+texture = ExtResource("14_r")
+offset = Vector2(0, -17)
 
 [node name="Decor2" type="Sprite2D" parent="World/Props"]
 position = Vector2(1350, 780)
-scale = Vector2(4, 4)
-texture = ExtResource("11_r")
-offset = Vector2(0, -7.5)
+scale = Vector2(5, 5)
+texture = ExtResource("15_r")
+offset = Vector2(0, -15)
 
 [node name="Decor3" type="Sprite2D" parent="World/Props"]
 position = Vector2(90, 300)
-scale = Vector2(4, 4)
-texture = ExtResource("12_r")
-offset = Vector2(0, -19)
+scale = Vector2(5, 5)
+texture = ExtResource("16_r")
+offset = Vector2(0, -17.5)
 
-[node name="KidBed" parent="World/Props" instance=ExtResource("16_r")]
-position = Vector2(330, 470)
-script = ExtResource("13_r")
+[node name="KidBed" parent="World/Props" instance=ExtResource("20_r")]
+position = Vector2(330, 490)
+script = ExtResource("17_r")
 item_id = "kidbed"
 display_name = "Tuck in"
-item_texture = ExtResource("14_r")
+item_texture = ExtResource("18_r")
 sprite_scale = Vector2(5, 5)
 carry_flag = "carry_plush_bear"
 placed_flag = "placed_plush_bear"
-placed_offset = Vector2(0, -80)
-placed_scale = Vector2(3, 3)
+placed_offset = Vector2(0, -145)
+placed_scale = Vector2(4, 4)
 empty_text = "My bed. Something always slept here with me."
 placed_text = "There. Right where he belongs."
-placed_texture = ExtResource("15_r")
-prompt_offset = Vector2(0, -142)
-sprite_offset = Vector2(0, -60)
-zone_size = Vector2(135, 90)
+placed_texture = ExtResource("19_r")
+prompt_offset = Vector2(0, -227)
+sprite_offset = Vector2(0, -102.5)
+zone_size = Vector2(130.5, 90)
 zone_offset = Vector2(0, 30)
 
-[node name="ToyShelf" parent="World/Props" instance=ExtResource("16_r")]
+[node name="ToyShelf" parent="World/Props" instance=ExtResource("20_r")]
 position = Vector2(700, 300)
-script = ExtResource("13_r")
+script = ExtResource("17_r")
 item_id = "toyshelf"
 display_name = "Put back"
-item_texture = ExtResource("17_r")
+item_texture = ExtResource("16_r")
 sprite_scale = Vector2(5, 5)
 carry_flag = "carry_toy_car"
 placed_flag = "placed_toy_car"
-placed_offset = Vector2(18, -70)
+placed_offset = Vector2(0, -160)
 placed_scale = Vector2(3, 3)
-empty_text = "An empty spot on my toy shelf."
+empty_text = "An empty spot on my shelf, between the books."
 placed_text = "Back on the shelf, where I always parked it."
-placed_texture = ExtResource("18_r")
-prompt_offset = Vector2(0, -122)
-sprite_offset = Vector2(0, -50)
-zone_size = Vector2(110, 90)
+placed_texture = ExtResource("21_r")
+prompt_offset = Vector2(0, -197)
+sprite_offset = Vector2(0, -87.5)
+zone_size = Vector2(162, 90)
 zone_offset = Vector2(0, 30)
 
-[node name="ToyCar" parent="World/Props" instance=ExtResource("16_r")]
+[node name="ToyCar" parent="World/Props" instance=ExtResource("20_r")]
 position = Vector2(560, 680)
 item_id = "toycar"
 display_name = "Pick up"
-item_texture = ExtResource("18_r")
+item_texture = ExtResource("21_r")
 sprite_scale = Vector2(3, 3)
 dialogue_id = "room5_toy_car"
 sets_flag_on_interact = "carry_toy_car"
-hide_after_complete = true
-one_shot = true
-prompt_offset = Vector2(0, -64)
-sprite_offset = Vector2(0, -21)
-zone_size = Vector2(110, 90)
-zone_offset = Vector2(0, -10)
-
-[node name="PlushBear" parent="World/Props" instance=ExtResource("16_r")]
-position = Vector2(1000, 640)
-item_id = "plushbear"
-display_name = "Pick up"
-item_texture = ExtResource("15_r")
-sprite_scale = Vector2(3, 3)
-dialogue_id = "room5_plush_bear"
-sets_flag_on_interact = "carry_plush_bear"
 hide_after_complete = true
 one_shot = true
 prompt_offset = Vector2(0, -82)
@@ -274,39 +262,54 @@ sprite_offset = Vector2(0, -30)
 zone_size = Vector2(110, 90)
 zone_offset = Vector2(0, -10)
 
-[node name="BirthdayDrawing" parent="World/Props" instance=ExtResource("16_r")]
+[node name="PlushBear" parent="World/Props" instance=ExtResource("20_r")]
+position = Vector2(1000, 640)
+item_id = "plushbear"
+display_name = "Pick up"
+item_texture = ExtResource("19_r")
+sprite_scale = Vector2(5, 5)
+dialogue_id = "room5_plush_bear"
+sets_flag_on_interact = "carry_plush_bear"
+hide_after_complete = true
+one_shot = true
+prompt_offset = Vector2(0, -112)
+sprite_offset = Vector2(0, -45)
+zone_size = Vector2(110, 90)
+zone_offset = Vector2(0, -10)
+
+[node name="BirthdayDrawing" parent="World/Props" instance=ExtResource("20_r")]
 position = Vector2(460, 281)
-script = ExtResource("19_r")
+script = ExtResource("22_r")
 item_id = "birthdaydrawing"
 display_name = "Look"
-item_texture = ExtResource("20_r")
+item_texture = ExtResource("23_r")
 sprite_scale = Vector2(4, 4)
 sets_flag_on_interact = "found_drawing"
 note_title = "Taped low on the wall"
 note_body = ""
 note_thought = "Five of us, and a cake with a crooked 7. I drew this."
-note_image = ExtResource("21_r")
+note_image = ExtResource("24_r")
 prompt_offset = Vector2(0, -146)
 sprite_offset = Vector2(0, -92)
 zone_size = Vector2(110, 90)
 zone_offset = Vector2(0, 30)
 
-[node name="PhotoPiece5" parent="World/Props" instance=ExtResource("23_r")]
+[node name="PhotoPiece5" parent="World/Props" instance=ExtResource("26_r")]
 position = Vector2(1100, 302)
 item_id = "photopiece5"
 display_name = "Pick up"
-item_texture = ExtResource("22_r")
+item_texture = ExtResource("25_r")
 sprite_scale = Vector2(3, 3)
 dialogue_id = "photo_piece_5"
 locked_dialogue_id = "photo_piece_5_locked"
 required_flags = Array[String](["placed_toy_car", "placed_plush_bear", "found_drawing"])
 grants_photo_piece = 5
-prompt_offset = Vector2(0, -130)
-sprite_offset = Vector2(0, -84)
+prompt_offset = Vector2(0, -171)
+sprite_offset = Vector2(0, -122)
 zone_size = Vector2(110, 90)
 zone_offset = Vector2(0, 30)
 
-[node name="Player" parent="World" instance=ExtResource("24_r")]
+[node name="Player" parent="World" instance=ExtResource("27_r")]
 position = Vector2(250, 800)
 scale = Vector2(0.55, 0.55)
 
@@ -333,11 +336,11 @@ position = Vector2(1100, 286)
 shape = SubResource("Rect_5")
 
 [node name="Decor1Base" type="CollisionShape2D" parent="Collision"]
-position = Vector2(1300, 273.4)
+position = Vector2(1320, 270.25)
 shape = SubResource("Rect_6")
 
 [node name="Decor2Base" type="CollisionShape2D" parent="Collision"]
-position = Vector2(1350, 763.5)
+position = Vector2(1350, 738.75)
 shape = SubResource("Rect_7")
 
 [node name="Decor3Base" type="CollisionShape2D" parent="Collision"]
@@ -345,7 +348,7 @@ position = Vector2(90, 286)
 shape = SubResource("Rect_8")
 
 [node name="KidBedBase" type="CollisionShape2D" parent="Collision"]
-position = Vector2(330, 437)
+position = Vector2(330, 433.625)
 shape = SubResource("Rect_9")
 
 [node name="ToyShelfBase" type="CollisionShape2D" parent="Collision"]
@@ -379,6 +382,6 @@ position_smoothing_speed = 6.0
 
 [node name="UI" type="CanvasLayer" parent="."]
 
-[node name="DialogueBox" parent="UI" instance=ExtResource("25_r")]
+[node name="DialogueBox" parent="UI" instance=ExtResource("28_r")]
 
-[node name="PhotoHud" parent="UI" instance=ExtResource("26_r")]
+[node name="PhotoHud" parent="UI" instance=ExtResource("29_r")]

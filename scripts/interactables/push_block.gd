@@ -6,7 +6,7 @@ class_name PushBlock
 ## walls but not with the player that is pushing it. Rooms add invisible
 ## "PushBounds" (layer 5) that only push blocks hit, keeping them away from walls
 ## so they can always be pushed back out. If it stays jammed against something
-## for a moment, it slides back to where it started.
+## for a moment, it slides back to where it started (except against the back wall).
 
 @export var target_area: Area2D
 @export var snap_position: Vector2
@@ -50,7 +50,11 @@ func push(motion: Vector2) -> void:
 	var moved := position.distance_to(before)
 	if moved > 0.01:
 		pushed.emit(moved)
-	if hit != null and moved < motion.length() * 0.25:
+	# Shoved flat against the back wall is a fine place to be: let it sit there
+	# (it can still slide along the wall) instead of snapping back to the start.
+	if hit != null and hit.get_normal().y > 0.7:
+		_jammed_time = 0.0
+	elif hit != null and moved < motion.length() * 0.25:
 		_jammed_time += get_physics_process_delta_time()
 		if _jammed_time >= jam_reset_seconds:
 			reset_to_start()

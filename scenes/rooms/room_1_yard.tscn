@@ -1,7 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://scripts/rooms/yard_room.gd" id="1_room"]
-[ext_resource type="PackedScene" path="res://player.tscn" id="2_player"]
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="2_player"]
 [ext_resource type="PackedScene" path="res://scenes/interactables/interactable_item.tscn" id="3_item"]
 [ext_resource type="PackedScene" path="res://scenes/interactables/photo_piece_pickup.tscn" id="4_photo"]
 [ext_resource type="PackedScene" path="res://scenes/interactables/room_portal.tscn" id="5_portal"]
@@ -9,22 +9,45 @@
 [ext_resource type="PackedScene" path="res://scenes/ui/dialogue_box.tscn" id="7_dialogue"]
 [ext_resource type="PackedScene" path="res://scenes/ui/photo_hud.tscn" id="8_hud"]
 [ext_resource type="Script" path="res://scripts/interactables/document_interactable.gd" id="9_doc"]
-[ext_resource type="Texture2D" path="res://assets/sprites/environment/grass.png" id="10_grass"]
-[ext_resource type="Texture2D" path="res://assets/sprites/environment/dirt_path.png" id="11_path"]
-[ext_resource type="Texture2D" path="res://assets/sprites/environment/house_front.png" id="12_house"]
-[ext_resource type="Texture2D" path="res://assets/sprites/environment/shed.png" id="13_shed"]
-[ext_resource type="Texture2D" path="res://assets/sprites/environment/fence_side.png" id="14_fenceside"]
+[ext_resource type="Texture2D" path="res://assets/sprites/lz/yard_grass.png" id="10_grass"]
+[ext_resource type="Texture2D" path="res://assets/sprites/lz/yard_dirt.png" id="11_path"]
+[ext_resource type="Texture2D" path="res://assets/sprites/lz/house.png" id="12_house"]
+[ext_resource type="Texture2D" path="res://assets/sprites/lz/shed.png" id="13_shed"]
+[ext_resource type="Texture2D" path="res://assets/sprites/lz/hedge_top.png" id="14_fenceside"]
 [ext_resource type="Texture2D" path="res://assets/sprites/environment/empty.png" id="15_empty"]
-[ext_resource type="Texture2D" path="res://assets/sprites/interactables/tall_fence.png" id="20_fence"]
-[ext_resource type="Texture2D" path="res://assets/sprites/interactables/wooden_bucket.png" id="21_bucket"]
-[ext_resource type="Texture2D" path="res://assets/sprites/interactables/gate_latch.png" id="22_latch"]
-[ext_resource type="Texture2D" path="res://assets/sprites/interactables/shed_door.png" id="23_sheddoor"]
-[ext_resource type="Texture2D" path="res://assets/sprites/interactables/house_key.png" id="24_key"]
-[ext_resource type="Texture2D" path="res://assets/sprites/interactables/room_door.png" id="25_door"]
-[ext_resource type="Texture2D" path="res://assets/sprites/decor/mailbox.png" id="30_mailbox"]
-[ext_resource type="Texture2D" path="res://assets/sprites/decor/flowers.png" id="31_flowers"]
-[ext_resource type="Texture2D" path="res://assets/sprites/decor/paper_note.png" id="32_note"]
+[ext_resource type="Texture2D" path="res://assets/sprites/lz/hedge.png" id="20_fence"]
+[ext_resource type="Texture2D" path="res://assets/sprites/lz/gate.png" id="60_gate"]
+[ext_resource type="Texture2D" path="res://assets/sprites/lz/garden_pot.png" id="21_bucket"]
+[ext_resource type="Texture2D" path="res://assets/sprites/lz/latch.png" id="22_latch"]
+[ext_resource type="Texture2D" path="res://assets/sprites/lz/shed_door.png" id="23_sheddoor"]
+[ext_resource type="Texture2D" path="res://assets/sprites/lz/key.png" id="24_key"]
+[ext_resource type="Texture2D" path="res://assets/sprites/lz/door_wood.png" id="25_door"]
+[ext_resource type="Texture2D" path="res://assets/sprites/lz/mailbox.png" id="30_mailbox"]
+[ext_resource type="Texture2D" path="res://assets/sprites/lz/flower_red.png" id="31_flowers"]
+[ext_resource type="Texture2D" path="res://assets/sprites/lz/note_paper.png" id="32_note"]
+[ext_resource type="Texture2D" path="res://assets/sprites/lz/house.png" id="40_cottage"]
+[ext_resource type="Texture2D" path="res://assets/sprites/lz/tree_a.png" id="41_tree_big"]
+[ext_resource type="Texture2D" path="res://assets/sprites/lz/tree_apple.png" id="42_tree_apple"]
+[ext_resource type="Texture2D" path="res://assets/sprites/lz/tree_b.png" id="43_tree_round"]
+[ext_resource type="Texture2D" path="res://assets/sprites/lz/bush_a.png" id="44_bush_a"]
+[ext_resource type="Texture2D" path="res://assets/sprites/lz/bush_tall.png" id="45_bush_pine"]
+[ext_resource type="Texture2D" path="res://assets/sprites/lz/planter.png" id="46_well"]
+[ext_resource type="Texture2D" path="res://assets/sprites/lz/stump.png" id="47_stump"]
+[ext_resource type="Texture2D" path="res://assets/sprites/lz/rock.png" id="48_rock"]
+[ext_resource type="Texture2D" path="res://assets/sprites/lz/flower_yellow.png" id="49_fy"]
+[ext_resource type="Texture2D" path="res://assets/sprites/lz/flower_pink.png" id="50_fp"]
+[ext_resource type="Texture2D" path="res://assets/sprites/lz/bush_b.png" id="51_bush_d"]
 
+[ext_resource type="Texture2D" path="res://assets/sprites/lz/wood_box.png" id="cn_cn_crate"]
+[ext_resource type="Texture2D" path="res://assets/sprites/lz/wood_box_full.png" id="cn_cn_crate_tall"]
+[ext_resource type="Texture2D" path="res://assets/sprites/lz/watering_can.png" id="cn_cn_barrel"]
+[ext_resource type="Texture2D" path="res://assets/sprites/lz/bush_b.png" id="cn_cn_pot"]
+[ext_resource type="Texture2D" path="res://assets/sprites/lz/sprout_0.png" id="cn_cn_tuft0"]
+[ext_resource type="Texture2D" path="res://assets/sprites/lz/sprout_1.png" id="cn_cn_tuft1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/lz/sprout_2.png" id="cn_cn_tuft2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/lz/sprout_3.png" id="cn_cn_tuft3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/lz/sprout_4.png" id="cn_cn_tuft4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/lz/sprout_5.png" id="cn_cn_tuft5"]
 [sub_resource type="RectangleShape2D" id="Wall_side"]
 size = Vector2(32, 640)
 
@@ -38,13 +61,19 @@ size = Vector2(140, 30)
 size = Vector2(380, 30)
 
 [sub_resource type="RectangleShape2D" id="Wall_house"]
-size = Vector2(448, 34)
+size = Vector2(370, 34)
 
 [sub_resource type="RectangleShape2D" id="Wall_shed"]
 size = Vector2(240, 36)
 
 [sub_resource type="RectangleShape2D" id="Wall_mailbox"]
 size = Vector2(40, 18)
+
+[sub_resource type="RectangleShape2D" id="Wall_small"]
+size = Vector2(60, 24)
+
+[sub_resource type="RectangleShape2D" id="Wall_well"]
+size = Vector2(100, 50)
 
 [sub_resource type="RectangleShape2D" id="Bound_h"]
 size = Vector2(1680, 40)
@@ -70,45 +99,133 @@ size = Vector2(640, 480)
 [sub_resource type="RectangleShape2D" id="PB_fence"]
 size = Vector2(740, 715)
 
+[sub_resource type="RectangleShape2D" id="CN_box"]
+size = Vector2(70, 30)
+
+[sub_resource type="RectangleShape2D" id="CN_pot"]
+size = Vector2(40, 22)
+
 [node name="Room1Yard" type="Node2D"]
 script = ExtResource("1_room")
 intro_dialogue_id = "room1_intro"
 intro_seen_flag = "room1_intro_seen"
 world_size = Vector2(1600, 1200)
 darkness_color = Color(0.82, 0.82, 0.9, 1)
-perch_dialogues = {"yard_latch_reach": NodePath("World/Props/Bucket")}
+perch_dialogues = {"yard_bucket_done": NodePath("World/Props/Bucket")}
 music_track = "lullaby"
+use_memory_zoom = false
+fixed_zoom = 1.8
 
 [node name="Ground" type="Sprite2D" parent="."]
 texture_repeat = 2
 position = Vector2(800, 600)
-scale = Vector2(4, 4)
+scale = Vector2(3, 3)
 texture = ExtResource("10_grass")
 region_enabled = true
-region_rect = Rect2(0, 0, 400, 300)
+region_rect = Rect2(0, 0, 534, 400)
 
 [node name="Path" type="Sprite2D" parent="."]
 texture_repeat = 2
-position = Vector2(420, 800)
-scale = Vector2(4, 4)
+position = Vector2(516, 800)
+scale = Vector2(3, 3)
 texture = ExtResource("11_path")
 region_enabled = true
-region_rect = Rect2(0, 0, 24, 200)
+region_rect = Rect2(0, 0, 27, 267)
+
+[node name="Tuft0" type="Sprite2D" parent="."]
+position = Vector2(853, 722)
+scale = Vector2(3, 3)
+texture = ExtResource("cn_cn_tuft0")
+
+[node name="Tuft1" type="Sprite2D" parent="."]
+position = Vector2(145, 820)
+scale = Vector2(3, 3)
+texture = ExtResource("cn_cn_tuft1")
+
+[node name="Tuft2" type="Sprite2D" parent="."]
+position = Vector2(115, 769)
+scale = Vector2(3, 3)
+texture = ExtResource("cn_cn_tuft2")
+
+[node name="Tuft3" type="Sprite2D" parent="."]
+position = Vector2(163, 532)
+scale = Vector2(3, 3)
+texture = ExtResource("cn_cn_tuft3")
+
+[node name="Tuft4" type="Sprite2D" parent="."]
+position = Vector2(688, 1040)
+scale = Vector2(3, 3)
+texture = ExtResource("cn_cn_tuft4")
+
+[node name="Tuft5" type="Sprite2D" parent="."]
+position = Vector2(243, 624)
+scale = Vector2(3, 3)
+texture = ExtResource("cn_cn_tuft5")
+
+[node name="Tuft6" type="Sprite2D" parent="."]
+position = Vector2(988, 1123)
+scale = Vector2(3, 3)
+texture = ExtResource("cn_cn_tuft0")
+
+[node name="Tuft7" type="Sprite2D" parent="."]
+position = Vector2(914, 743)
+scale = Vector2(3, 3)
+texture = ExtResource("cn_cn_tuft1")
+
+[node name="Tuft8" type="Sprite2D" parent="."]
+position = Vector2(1330, 669)
+scale = Vector2(3, 3)
+texture = ExtResource("cn_cn_tuft2")
+
+[node name="Tuft9" type="Sprite2D" parent="."]
+position = Vector2(273, 551)
+scale = Vector2(3, 3)
+texture = ExtResource("cn_cn_tuft3")
+
+[node name="Tuft10" type="Sprite2D" parent="."]
+position = Vector2(327, 871)
+scale = Vector2(3, 3)
+texture = ExtResource("cn_cn_tuft4")
+
+[node name="Tuft11" type="Sprite2D" parent="."]
+position = Vector2(1005, 726)
+scale = Vector2(3, 3)
+texture = ExtResource("cn_cn_tuft5")
+
+[node name="Tuft12" type="Sprite2D" parent="."]
+position = Vector2(870, 513)
+scale = Vector2(3, 3)
+texture = ExtResource("cn_cn_tuft0")
+
+[node name="Tuft13" type="Sprite2D" parent="."]
+position = Vector2(148, 612)
+scale = Vector2(3, 3)
+texture = ExtResource("cn_cn_tuft1")
+
+[node name="Tuft14" type="Sprite2D" parent="."]
+position = Vector2(1066, 765)
+scale = Vector2(3, 3)
+texture = ExtResource("cn_cn_tuft2")
+
+[node name="Tuft15" type="Sprite2D" parent="."]
+position = Vector2(730, 676)
+scale = Vector2(3, 3)
+texture = ExtResource("cn_cn_tuft3")
 
 [node name="World" type="Node2D" parent="."]
 y_sort_enabled = true
 
 [node name="HouseFront" type="Sprite2D" parent="World"]
-position = Vector2(420, 404)
-scale = Vector2(7, 7)
-texture = ExtResource("12_house")
-offset = Vector2(0, -28)
+position = Vector2(402, 404)
+scale = Vector2(3, 3)
+texture = ExtResource("40_cottage")
+offset = Vector2(0, -112)
 
 [node name="Shed" type="Sprite2D" parent="World"]
 position = Vector2(1300, 320)
-scale = Vector2(5, 5)
+scale = Vector2(3, 3)
 texture = ExtResource("13_shed")
-offset = Vector2(0, -20)
+offset = Vector2(0, -32)
 
 [node name="Fence" type="Node2D" parent="World"]
 y_sort_enabled = true
@@ -116,63 +233,146 @@ y_sort_enabled = true
 [node name="SideFence" type="Sprite2D" parent="World/Fence"]
 texture_repeat = 2
 position = Vector2(900, 0)
-scale = Vector2(4, 4)
+scale = Vector2(3, 3)
 texture = ExtResource("14_fenceside")
-offset = Vector2(0, 80)
+offset = Vector2(0, 107)
 region_enabled = true
-region_rect = Rect2(0, 0, 8, 160)
+region_rect = Rect2(0, 0, 16, 214)
 
 [node name="FenceLeft" type="Sprite2D" parent="World/Fence"]
 texture_repeat = 2
 position = Vector2(991, 640)
-scale = Vector2(5, 5)
+scale = Vector2(3, 3)
 texture = ExtResource("20_fence")
-offset = Vector2(0, -22)
+offset = Vector2(0, -16)
 region_enabled = true
-region_rect = Rect2(0, 0, 36, 44)
+region_rect = Rect2(0, 0, 60, 32)
 
 [node name="GateSprite" type="Sprite2D" parent="World/Fence"]
-modulate = Color(0.78, 0.7, 0.62, 1)
-texture_repeat = 2
+modulate = Color(1, 1, 1, 1)
 position = Vector2(1150, 640)
-scale = Vector2(5, 5)
-texture = ExtResource("20_fence")
-offset = Vector2(0, -22)
-region_enabled = true
-region_rect = Rect2(0, 0, 28, 44)
+scale = Vector2(3, 3)
+texture = ExtResource("60_gate")
+offset = Vector2(0, -16)
 
 [node name="FenceRight" type="Sprite2D" parent="World/Fence"]
 texture_repeat = 2
 position = Vector2(1409, 640)
-scale = Vector2(5, 5)
+scale = Vector2(3, 3)
 texture = ExtResource("20_fence")
-offset = Vector2(0, -22)
+offset = Vector2(0, -16)
 region_enabled = true
-region_rect = Rect2(0, 0, 76, 44)
+region_rect = Rect2(0, 0, 127, 32)
 
 [node name="Props" type="Node2D" parent="World"]
 y_sort_enabled = true
 
-[node name="Flowers0" type="Sprite2D" parent="World/Props"]
-position = Vector2(250, 432)
-scale = Vector2(4, 4)
-texture = ExtResource("31_flowers")
-offset = Vector2(0, -5)
 
-[node name="Flowers1" type="Sprite2D" parent="World/Props"]
-position = Vector2(600, 432)
-scale = Vector2(4, 4)
-texture = ExtResource("31_flowers")
-offset = Vector2(0, -5)
 
 [node name="Mailbox" type="Sprite2D" parent="World/Props"]
-position = Vector2(520, 720)
-scale = Vector2(4, 4)
+position = Vector2(660, 720)
+scale = Vector2(3, 3)
 texture = ExtResource("30_mailbox")
-offset = Vector2(0, -12)
+offset = Vector2(0, -11)
+
+[node name="Crate" type="Sprite2D" parent="World/Props"]
+position = Vector2(1440, 470)
+scale = Vector2(3, 3)
+texture = ExtResource("cn_cn_crate")
+offset = Vector2(0, -12.5)
+
+[node name="CrateTall" type="Sprite2D" parent="World/Props"]
+position = Vector2(1370, 455)
+scale = Vector2(3, 3)
+texture = ExtResource("cn_cn_crate_tall")
+offset = Vector2(0, -15)
+
+[node name="Barrel" type="Sprite2D" parent="World/Props"]
+position = Vector2(1500, 480)
+scale = Vector2(3, 3)
+texture = ExtResource("cn_cn_barrel")
+offset = Vector2(0, -6.5)
+
+[node name="Pot" type="Sprite2D" parent="World/Props"]
+position = Vector2(610, 420)
+scale = Vector2(3, 3)
+texture = ExtResource("cn_cn_pot")
+offset = Vector2(0, -8)
+
+[node name="TreeBig" type="Sprite2D" parent="World/Props"]
+position = Vector2(110, 560)
+scale = Vector2(3, 3)
+texture = ExtResource("41_tree_big")
+offset = Vector2(0, -26)
+
+[node name="TreeApple" type="Sprite2D" parent="World/Props"]
+position = Vector2(250, 1120)
+scale = Vector2(3, 3)
+texture = ExtResource("42_tree_apple")
+offset = Vector2(0, -25.5)
+
+[node name="TreeRound" type="Sprite2D" parent="World/Props"]
+position = Vector2(1500, 1060)
+scale = Vector2(3, 3)
+texture = ExtResource("43_tree_round")
+offset = Vector2(0, -25.5)
+
+[node name="BushA" type="Sprite2D" parent="World/Props"]
+position = Vector2(780, 560)
+scale = Vector2(3, 3)
+texture = ExtResource("44_bush_a")
+offset = Vector2(0, -7.5)
+
+[node name="BushPine" type="Sprite2D" parent="World/Props"]
+position = Vector2(70, 900)
+scale = Vector2(3, 3)
+texture = ExtResource("45_bush_pine")
+offset = Vector2(0, -16)
+
+[node name="BushD" type="Sprite2D" parent="World/Props"]
+position = Vector2(1180, 880)
+scale = Vector2(3, 3)
+texture = ExtResource("51_bush_d")
+offset = Vector2(0, -7)
+
+[node name="Well" type="Sprite2D" parent="World/Props"]
+position = Vector2(300, 780)
+scale = Vector2(3, 3)
+texture = ExtResource("46_well")
+offset = Vector2(0, -8.5)
+
+[node name="Stump" type="Sprite2D" parent="World/Props"]
+position = Vector2(860, 960)
+scale = Vector2(3, 3)
+texture = ExtResource("47_stump")
+offset = Vector2(0, -7)
+
+[node name="Rock" type="Sprite2D" parent="World/Props"]
+position = Vector2(1450, 780)
+scale = Vector2(3, 3)
+texture = ExtResource("48_rock")
+offset = Vector2(0, -5)
+
+[node name="FlowersY0" type="Sprite2D" parent="World/Props"]
+position = Vector2(300, 440)
+scale = Vector2(3, 3)
+texture = ExtResource("49_fy")
+offset = Vector2(0, -6.5)
+
+[node name="FlowersY1" type="Sprite2D" parent="World/Props"]
+position = Vector2(640, 440)
+scale = Vector2(3, 3)
+texture = ExtResource("49_fy")
+offset = Vector2(0, -6.5)
+
+[node name="FlowerP" type="Sprite2D" parent="World/Props"]
+position = Vector2(700, 450)
+scale = Vector2(3, 3)
+texture = ExtResource("50_fp")
+offset = Vector2(0, -2.5)
 
 [node name="Invitation" parent="World/Props" instance=ExtResource("3_item")]
-position = Vector2(520, 722)
+position = Vector2(660, 722)
 script = ExtResource("9_doc")
 item_id = "invitation"
 display_name = "Read"
@@ -203,12 +403,12 @@ collision_mask = 17
 motion_mode = 1
 script = ExtResource("6_pushblock")
 target_area = NodePath("../../../BucketTarget")
-snap_position = Vector2(1095, 690)
+snap_position = Vector2(1150, 690)
 passable_after_flag = "gate_unlocked"
 
 [node name="Sprite2D" type="Sprite2D" parent="World/Props/Bucket"]
-position = Vector2(0, -40)
-scale = Vector2(4, 4)
+position = Vector2(0, -24)
+scale = Vector2(3, 3)
 texture = ExtResource("21_bucket")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="World/Props/Bucket"]
@@ -222,18 +422,18 @@ item_texture = ExtResource("15_empty")
 dialogue_id = "yard_bucket_hint"
 completed_dialogue_id = "yard_bucket_done"
 completed_check_flag = "bucket_pushed"
-hide_after_complete = true
+completed_display_name = "Climb"
 zone_size = Vector2(120, 100)
 zone_offset = Vector2(0, -20)
 prompt_offset = Vector2(0, -100)
 
 [node name="GateLatch" parent="World/Props" instance=ExtResource("3_item")]
-position = Vector2(1095, 642)
+position = Vector2(1150, 642)
 item_id = "yard_latch"
 display_name = "Reach"
 item_texture = ExtResource("22_latch")
 sprite_scale = Vector2(3, 3)
-sprite_offset = Vector2(0, -150)
+sprite_offset = Vector2(0, -84)
 zone_size = Vector2(220, 90)
 zone_offset = Vector2(10, 45)
 dialogue_id = "yard_latch_reach"
@@ -242,6 +442,8 @@ locked_dialogue_id = "yard_latch_locked"
 required_flags = Array[String](["bucket_pushed"])
 completed_check_flag = "gate_unlocked"
 hide_after_complete = true
+requires_perch_on = NodePath("../Bucket")
+perch_locked_text = "Way above my head. I need something to stand on."
 prompt_offset = Vector2(0, -196)
 
 [node name="ShedDoor" parent="World/Props" instance=ExtResource("3_item")]
@@ -249,7 +451,7 @@ position = Vector2(1300, 320)
 item_id = "yard_shed_door"
 display_name = "Open"
 item_texture = ExtResource("23_sheddoor")
-sprite_offset = Vector2(0, -60)
+sprite_offset = Vector2(0, -36)
 zone_size = Vector2(160, 80)
 zone_offset = Vector2(0, 30)
 dialogue_id = "yard_shed_open"
@@ -258,13 +460,14 @@ locked_dialogue_id = "yard_shed_locked"
 required_flags = Array[String](["gate_unlocked"])
 completed_check_flag = "shed_opened"
 prompt_offset = Vector2(0, -140)
+sprite_scale = Vector2(3, 3)
 
 [node name="HouseKey" parent="World/Props" instance=ExtResource("3_item")]
 position = Vector2(1200, 464)
 item_id = "yard_house_key"
 display_name = "Take"
 item_texture = ExtResource("24_key")
-sprite_offset = Vector2(0, -24)
+sprite_offset = Vector2(0, -15)
 dialogue_id = "yard_house_key"
 sets_flag_on_interact = "has_house_key"
 reveal_on_flag = "shed_opened"
@@ -272,9 +475,10 @@ hide_after_complete = true
 one_shot = true
 prompt_offset = Vector2(0, -70)
 bob_when_visible = true
+sprite_scale = Vector2(3, 3)
 
 [node name="PhotoPiece1" parent="World/Props" instance=ExtResource("4_photo")]
-position = Vector2(1400, 464)
+position = Vector2(1300, 545)
 display_name = "Pick up"
 sprite_offset = Vector2(0, -24)
 dialogue_id = "photo_piece_1"
@@ -283,25 +487,25 @@ grants_photo_piece = 1
 prompt_offset = Vector2(0, -70)
 
 [node name="FrontDoor" parent="World/Props" instance=ExtResource("5_portal")]
-position = Vector2(420, 404)
+position = Vector2(516, 404)
 item_id = "yard_front_door"
 display_name = "Open"
-item_texture = ExtResource("25_door")
-sprite_scale = Vector2(6, 6)
-sprite_offset = Vector2(0, -120)
-zone_size = Vector2(200, 80)
+item_texture = ExtResource("15_empty")
+sprite_scale = Vector2(1, 1)
+sprite_offset = Vector2(0, -50)
+zone_size = Vector2(130, 80)
 zone_offset = Vector2(0, 21)
 dialogue_id = "yard_front_door_open"
 locked_dialogue_id = "yard_front_door_locked"
 required_flags = Array[String](["has_house_key"])
-prompt_offset = Vector2(0, -262)
+prompt_offset = Vector2(0, -120)
 
 [node name="Player" parent="World" instance=ExtResource("2_player")]
 position = Vector2(650, 950)
-scale = Vector2(0.55, 0.55)
+scale = Vector2(0.33, 0.33)
 
 [node name="BucketTarget" type="Area2D" parent="."]
-position = Vector2(1095, 700)
+position = Vector2(1150, 700)
 collision_layer = 0
 collision_mask = 8
 monitorable = false
@@ -336,8 +540,44 @@ position = Vector2(1300, 302)
 shape = SubResource("Wall_shed")
 
 [node name="Mailbox" type="CollisionShape2D" parent="Collision"]
-position = Vector2(520, 711)
+position = Vector2(660, 711)
 shape = SubResource("Wall_mailbox")
+
+[node name="Crate" type="CollisionShape2D" parent="Collision"]
+position = Vector2(1440, 458)
+shape = SubResource("CN_box")
+
+[node name="CrateTall" type="CollisionShape2D" parent="Collision"]
+position = Vector2(1370, 443)
+shape = SubResource("CN_box")
+
+[node name="Barrel" type="CollisionShape2D" parent="Collision"]
+position = Vector2(1500, 468)
+shape = SubResource("CN_box")
+
+[node name="Pot" type="CollisionShape2D" parent="Collision"]
+position = Vector2(610, 408)
+shape = SubResource("CN_pot")
+
+[node name="TreeBig" type="CollisionShape2D" parent="Collision"]
+position = Vector2(110, 548)
+shape = SubResource("Wall_small")
+
+[node name="TreeApple" type="CollisionShape2D" parent="Collision"]
+position = Vector2(250, 1108)
+shape = SubResource("Wall_small")
+
+[node name="TreeRound" type="CollisionShape2D" parent="Collision"]
+position = Vector2(1500, 1048)
+shape = SubResource("Wall_small")
+
+[node name="Well" type="CollisionShape2D" parent="Collision"]
+position = Vector2(300, 768)
+shape = SubResource("Wall_well")
+
+[node name="Rock" type="CollisionShape2D" parent="Collision"]
+position = Vector2(1450, 768)
+shape = SubResource("Wall_small")
 
 [node name="BoundTop" type="CollisionShape2D" parent="Collision"]
 position = Vector2(800, -20)

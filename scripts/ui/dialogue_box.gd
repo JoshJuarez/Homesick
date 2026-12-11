@@ -51,11 +51,14 @@ var _char_accumulator: float = 0.0
 var _pause_timer: float = 0.0
 var _total_visible_chars: int = 0
 var _has_choices: bool = false
+## Choice lines play out like normal lines first; the options only replace the text once
+## the player presses E after reading it.
+var _choices_shown: bool = false
+var _choices_shown_frame: int = -1
 var _choice_buttons: Array[Button] = []
 var _selected_choice_index: int = 0
 var _arrow_base_y: float = 0.0
 var _arrow_bob_time: float = 0.0
-var _pixel_font: SystemFont
 var _blip_streams: Dictionary = {}
 var _opened_frame: int = -1
 
@@ -77,21 +80,8 @@ func _exit_tree() -> void:
 
 
 func _setup_pixel_font() -> void:
-	_pixel_font = SystemFont.new()
-	_pixel_font.font_names = PackedStringArray(["Courier New", "Consolas", "Monaco", "Monospace"])
-	_pixel_font.antialiasing = TextServer.FONT_ANTIALIASING_NONE
-	_pixel_font.subpixel_positioning = TextServer.SUBPIXEL_POSITIONING_DISABLED
-	_pixel_font.hinting = TextServer.HINTING_NONE
-
-	speaker_label.add_theme_font_override("font", _pixel_font)
-	speaker_label.add_theme_font_size_override("font_size", 16)
-
-	text_label.add_theme_font_override("normal_font", _pixel_font)
-	text_label.add_theme_font_override("italics_font", _pixel_font)
-	text_label.add_theme_font_override("bold_font", _pixel_font)
-	text_label.add_theme_font_size_override("normal_font_size", 18)
-	text_label.add_theme_font_size_override("italics_font_size", 18)
-	text_label.add_theme_font_size_override("bold_font_size", 18)
+	UiKit.style_text(speaker_label, 16)
+	UiKit.style_rich_text(text_label, 18)
 
 
 func _setup_blip_audio() -> void:
@@ -152,6 +142,7 @@ func display_line(line: Dictionary) -> void:
 		portrait_rect.texture = null
 
 	var body_text: String = str(line.get("text", ""))
+	text_label.visible = true
 	text_label.text = body_text
 	text_label.visible_characters = 0
 	_total_visible_chars = text_label.get_parsed_text().length()
@@ -161,6 +152,7 @@ func display_line(line: Dictionary) -> void:
 
 	var choices: Array = line.get("choices", [])
 	_has_choices = not choices.is_empty()
+	_choices_shown = false
 	_rebuild_choices(choices)
 	choices_box.visible = false
 	next_indicator.visible = false
@@ -173,6 +165,8 @@ func display_line(line: Dictionary) -> void:
 
 func hide_box() -> void:
 	visible = false
+	_choices_shown = false
+	text_label.visible = true
 	_is_typing = false
 	_clear_choices()
 
@@ -197,7 +191,7 @@ func _process(delta: float) -> void:
 			if next_chars >= _total_visible_chars:
 				_is_typing = false
 				_on_typing_finished()
-	elif not _has_choices:
+	elif next_indicator.visible:
 		_arrow_bob_time += delta * 5.0
 		next_indicator.position.y = _arrow_base_y + roundf(sin(_arrow_bob_time) * 3.0)
 
@@ -226,13 +220,19 @@ func _apply_punctuation_pause(char_idx: int) -> void:
 
 
 func _on_typing_finished() -> void:
-	if _has_choices:
-		choices_box.visible = true
-		next_indicator.visible = false
-		_focus_choice(0)
-	else:
-		choices_box.visible = false
-		next_indicator.visible = true
+	# Every line (choice lines too) waits for E with the arrow showing.
+	choices_box.visible = false
+	next_indicator.visible = true
+
+
+## Swap the dialogue text for the options, inside the same box.
+func _show_choices() -> void:
+	_choices_shown = true
+	_choices_shown_frame = Engine.get_process_frames()
+	text_label.visible = false
+	next_indicator.visible = false
+	choices_box.visible = true
+	_focus_choice(0)
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -242,7 +242,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 
 	var key_ev := event as InputEventKey
-	if _has_choices and not _is_typing:
+	if _choices_shown:
 		if event.is_action_pressed("ui_down") or (key_ev != null and key_ev.pressed and not key_ev.echo and key_ev.keycode == KEY_S):
 			_focus_choice((_selected_choice_index + 1) % _choice_buttons.size())
 			get_viewport().set_input_as_handled()
@@ -267,8 +267,16 @@ func _unhandled_input(event: InputEvent) -> void:
 		_is_typing = false
 		text_label.visible_characters = _total_visible_chars
 		_on_typing_finished()
+	elif _has_choices and not _choices_shown:
+		if key_ev != null and key_ev.echo:
+			return
+		_show_choices()
 	elif _has_choices:
 		# Avoid accidental mouse click skipping a choice if user didn't click a button directly
+		if key_ev != null and key_ev.echo:
+			return
+		if Engine.get_process_frames() == _choices_shown_frame:
+			return
 		if not (event is InputEventMouseButton):
 			DialogueManager.select_choice(_selected_choice_index)
 	else:
@@ -288,8 +296,8 @@ func _rebuild_choices(choices: Array) -> void:
 	normal_style.texture_margin_bottom = 6
 	normal_style.content_margin_left = 12
 	normal_style.content_margin_right = 12
-	normal_style.content_margin_top = 6
-	normal_style.content_margin_bottom = 6
+	normal_style.content_margin_top = 4
+	normal_style.content_margin_bottom = 4
 
 	var hover_style := StyleBoxTexture.new()
 	hover_style.texture = TEX_CHOICE_HOVER
@@ -299,8 +307,8 @@ func _rebuild_choices(choices: Array) -> void:
 	hover_style.texture_margin_bottom = 6
 	hover_style.content_margin_left = 12
 	hover_style.content_margin_right = 12
-	hover_style.content_margin_top = 6
-	hover_style.content_margin_bottom = 6
+	hover_style.content_margin_top = 4
+	hover_style.content_margin_bottom = 4
 
 	for i in choices.size():
 		var choice_dict: Dictionary = choices[i]
@@ -308,7 +316,7 @@ func _rebuild_choices(choices: Array) -> void:
 		btn.text = "> " + str(choice_dict.get("label", "Continue"))
 		btn.alignment = HORIZONTAL_ALIGNMENT_LEFT
 		btn.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-		btn.add_theme_font_override("font", _pixel_font)
+		btn.add_theme_font_override("font", UiKit.pixel_font())
 		btn.add_theme_font_size_override("font_size", 16)
 		btn.add_theme_color_override("font_color", Color(0.92, 0.88, 0.80))
 		btn.add_theme_color_override("font_hover_color", Color(1.0, 0.90, 0.56))
@@ -339,27 +347,20 @@ func _focus_choice(index: int) -> void:
 
 
 func _on_choice_button_pressed(index: int) -> void:
-	if _is_typing:
+	if _is_typing or not _choices_shown:
 		return
 	DialogueManager.select_choice(index)
 
 
 ## Picks the boy's expression and applies the same sadness/burn shader as his sprite.
 func _apply_boy_mood_portrait() -> void:
-	var memories: int = GameState.get_photo_piece_count()
-	var ending: bool = GameState.has_flag("ending_reveal")
-	var idx := 0
-	if ending or memories >= 3:
-		idx = 2
-	elif memories >= 1:
-		idx = 1
-	portrait_rect.texture = MOOD_PORTRAITS[idx]
+	var mood := GameState.boy_mood()
+	portrait_rect.texture = MOOD_PORTRAITS[mood["level"]]
 	var mat := portrait_rect.material as ShaderMaterial
 	if mat == null:
 		mat = ShaderMaterial.new()
 		mat.shader = MOOD_SHADER
 		portrait_rect.material = mat
-	var t := float(memories) / 5.0
-	mat.set_shader_parameter("sadness", 1.0 if ending else t * 0.85)
-	mat.set_shader_parameter("burn", 1.0 if ending else t * 0.75)
+	mat.set_shader_parameter("sadness", mood["sadness"])
+	mat.set_shader_parameter("burn", mood["burn"])
 	mat.set_shader_parameter("pixel_size", 5.0)

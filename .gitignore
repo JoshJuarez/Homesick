@@ -23,3 +23,11 @@ mono_crash.*.json
 *.exe
 # Uncomment if your project does not version PCK files as runtime dependencies.
 # *.pck
+
+# macOS / scratch
+.DS_Store
+_to_delete/
+
+# LimeZu packs: licensed to us, not redistributable, and ~900 MB.
+# Keep them locally; the game only uses the cut sprites in assets/sprites/.
+assets/third_party/limezu/

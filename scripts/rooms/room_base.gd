@@ -62,8 +62,6 @@ var _fade_rect: ColorRect
 var _occluders: Array[Sprite2D] = []
 var _focused: bool = false
 var _zoom_tween: Tween
-var _perch_return: Vector2
-var _climbing: bool = false
 var _hint_panel: PanelContainer
 var _hint_label: Label
 var _player_start: Vector2
@@ -85,6 +83,9 @@ func _ready() -> void:
 	_build_fade_layer()
 	_build_hint_ui()
 
+	# Checkpoint: the state as you walk in, so Continue restarts this room.
+	GameState.save_checkpoint(scene_file_path)
+
 	_register_room_dialogue()
 	DialogueManager.dialogue_action.connect(_on_dialogue_action)
 	DialogueManager.dialogue_started.connect(_on_dialogue_started)
@@ -94,7 +95,7 @@ func _ready() -> void:
 	GameState.memory_scale_changed.connect(_on_memory_scale_changed)
 
 	camera.zoom = Vector2.ONE * _zoom_for(GameState.get_photo_piece_count())
-	camera.global_position = player.global_position
+	camera.global_position = _camera_focus()
 	camera.reset_smoothing()
 
 	for block in find_children("*", "PushBlock", true, false):
@@ -117,8 +118,13 @@ func _ready() -> void:
 		_start_intro.call_deferred()
 
 
+# The camera moves on the physics step, same as the player, so physics
+# interpolation smooths both together (no jitter between them).
+func _physics_process(_delta: float) -> void:
+	camera.global_position = _camera_focus()
+
+
 func _process(delta: float) -> void:
-	camera.global_position = player.global_position
 	_update_occlusion(delta)
 	_update_hints()
 
@@ -146,6 +152,16 @@ func _on_room_dialogue_ended(_dialogue_id: String) -> void:
 
 
 # --- Camera / mood ----------------------------------------------------------
+
+## Follow the doll itself (not his feet); when he's up on something, look a bit
+## higher so the shelf / latch / hook he can now reach is on screen.
+func _camera_focus() -> Vector2:
+	var doll := player.get_node("Kid") as Node2D
+	var focus := doll.global_position
+	if player.is_perched() and not player.is_under():
+		focus.y -= 90.0
+	return focus
+
 
 func _start_intro() -> void:
 	DialogueManager.start_dialogue(intro_dialogue_id)
@@ -205,8 +221,6 @@ func _set_focus(on: bool) -> void:
 
 func _on_dialogue_started(dialogue_id: String) -> void:
 	_on_focus_started()
-	if _climbing:
-		return
 	var target: Node2D = null
 	var under := false
 	if perch_dialogues.has(dialogue_id):
@@ -214,14 +228,12 @@ func _on_dialogue_started(dialogue_id: String) -> void:
 	elif under_dialogues.has(dialogue_id):
 		target = get_node_or_null(under_dialogues[dialogue_id])
 		under = true
-	if target == null:
+	if target == null or player.get_perch_target() == target:
 		return
-	_climbing = true
-	_perch_return = player.global_position
 	if under:
-		player.crawl_under(Vector2(target.global_position.x, target.global_position.y - 14.0))
+		player.crawl_under(target, Vector2(target.global_position.x, target.global_position.y - 14.0))
 	else:
-		player.perch_on(Vector2(target.global_position.x, target.global_position.y + 3.0), _surface_height(target))
+		player.perch_on(target, Vector2(target.global_position.x, target.global_position.y + 3.0), _surface_height(target))
 
 
 func _surface_height(target: Node2D) -> float:
@@ -235,16 +247,8 @@ func _surface_height(target: Node2D) -> float:
 
 func _on_dialogue_ended(dialogue_id: String) -> void:
 	await get_tree().process_frame
-	if DialogueManager.is_active:
-		# A follow-up line started right away; stay up if it also climbs.
-		var next := DialogueManager.current_dialogue_id
-		if perch_dialogues.has(next) or under_dialogues.has(next):
-			_on_room_dialogue_ended(dialogue_id)
-			return
-	if _climbing:
-		_climbing = false
-		player.climb_down(_perch_return)
-	if not DialogueManager.is_active and not NoteViewer.is_open:
+	# He stays up on (or under) whatever he climbed until the player walks off.
+	if not UiKit.reading():
 		_set_focus(false)
 	_on_room_dialogue_ended(dialogue_id)
 
@@ -270,15 +274,25 @@ func _go_to_room(room_id: String) -> void:
 	var path: String = ROOM_SCENES.get(room_id, "")
 	if not path.is_empty() and ResourceLoader.exists(path):
 		AudioManager.play_sfx("door")
-		await _fade_to(1.0, 0.5)
-		get_tree().change_scene_to_file(path)
+		_fade_out_to(path, 0.5)
 	else:
 		DialogueManager.start_inline_dialogue.call_deferred("demo_to_be_continued", [
 			{"speaker": "", "portrait": "", "text": "[center][color=#f4cc7c]To be continued...[/color][/center]"},
 		])
 
 
+## The ending plays out on its own: stop the player walking or using things
+## (also in the gaps between ending dialogues and during the final fade).
+func _lock_player_for_cutscene() -> void:
+	if player and "cutscene_locked" in player:
+		player.cutscene_locked = true
+		player.velocity = Vector2.ZERO
+		if player.is_perched() == false and player.sprite:
+			player.sprite.play("idle")
+
+
 func _start_ending() -> void:
+	_lock_player_for_cutscene()
 	await DialogueManager.dialogue_ended
 	DialogueManager.start_dialogue.call_deferred("ending_sequence")
 
@@ -286,6 +300,7 @@ func _start_ending() -> void:
 func _ending_reveal() -> void:
 	# The shadows were never shadows: the room lights up, the soot reads as burn
 	# marks, the house shrinks to its real size, and he stands at his real size.
+	_lock_player_for_cutscene()
 	GameState.set_flag("ending_reveal", true)
 	AudioManager.play_music(music_track, 1.0, 3.0)
 	if _zoom_tween and _zoom_tween.is_valid():
@@ -301,16 +316,18 @@ func _ending_reveal() -> void:
 
 
 func _end_game() -> void:
+	_lock_player_for_cutscene()
 	await DialogueManager.dialogue_ended
-	await _fade_to(1.0, 2.0)
-	get_tree().change_scene_to_file(ROOM_SCENES["end"])
+	_fade_out_to(ROOM_SCENES["end"], 2.0)
 
 
 # --- Tutorial / hint prompts ------------------------------------------------
 
 func _update_hints() -> void:
 	var text := ""
-	if not DialogueManager.is_active and not NoteViewer.is_open and not _climbing:
+	if not UiKit.reading() and player.is_perched():
+		text = "Hiding under here.  Move to crawl back out." if player.is_under() else "Up here you can reach high things (E).  Move to climb down."
+	elif not UiKit.reading():
 		if tutorial_basics and not GameState.has_flag("tut_moved"):
 			if player.global_position.distance_to(_player_start) > 60.0:
 				GameState.set_flag("tut_moved", true)
@@ -352,23 +369,14 @@ func _build_hint_ui() -> void:
 	layer.layer = 40
 	add_child(layer)
 	_hint_panel = PanelContainer.new()
-	_hint_panel.set_anchors_preset(Control.PRESET_CENTER_TOP)
+	# Bottom of the screen, so it never covers "press E" prompts above things.
+	_hint_panel.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
 	_hint_panel.grow_horizontal = Control.GROW_DIRECTION_BOTH
-	_hint_panel.offset_top = 24
-	var style := StyleBoxFlat.new()
-	style.bg_color = Color(0.09, 0.07, 0.11, 0.88)
-	style.border_color = Color(0.96, 0.8, 0.49)
-	style.set_border_width_all(2)
-	style.set_content_margin_all(12)
-	_hint_panel.add_theme_stylebox_override("panel", style)
+	_hint_panel.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	_hint_panel.offset_bottom = -28
+	_hint_panel.add_theme_stylebox_override("panel", UiKit.flat_box(Color(0.09, 0.07, 0.11, 0.88), UiKit.GOLD, 2, 12))
 	layer.add_child(_hint_panel)
-	_hint_label = Label.new()
-	var font := SystemFont.new()
-	font.font_names = PackedStringArray(["Courier New", "Consolas", "Monaco", "Monospace"])
-	font.antialiasing = TextServer.FONT_ANTIALIASING_NONE
-	_hint_label.add_theme_font_override("font", font)
-	_hint_label.add_theme_font_size_override("font_size", 18)
-	_hint_label.add_theme_color_override("font_color", Color(0.96, 0.9, 0.78))
+	_hint_label = UiKit.label("", 18, Color(0.96, 0.9, 0.78))
 	_hint_panel.add_child(_hint_label)
 	_hint_panel.visible = false
 
@@ -404,11 +412,13 @@ func _player_screen_rect() -> Rect2:
 func _update_occlusion(delta: float) -> void:
 	var player_rect := _player_screen_rect()
 	var feet_y := player.global_position.y
+	# Standing on top of something: whatever is below him is under his feet, not in front.
+	var perched: bool = player.has_method("is_perched") and player.is_perched()
 	for sprite in _occluders:
 		if not is_instance_valid(sprite):
 			continue
 		var target := 1.0
-		if sprite.is_visible_in_tree() and sprite.texture != null and feet_y < _sort_y(sprite):
+		if not perched and sprite.is_visible_in_tree() and sprite.texture != null and feet_y < _sort_y(sprite):
 			var rect: Rect2 = sprite.get_global_transform() * sprite.get_rect()
 			if rect.intersects(player_rect):
 				target = occluded_alpha
@@ -428,7 +438,9 @@ func _build_fade_layer() -> void:
 	_fade_layer.add_child(_fade_rect)
 
 
-func _fade_to(alpha: float, seconds: float) -> void:
+## Fade the screen to black, then load another scene (doors, the ending).
+func _fade_out_to(scene_path: String, seconds: float) -> void:
 	var tween := create_tween()
-	tween.tween_property(_fade_rect, "color:a", alpha, seconds)
+	tween.tween_property(_fade_rect, "color:a", 1.0, seconds)
 	await tween.finished
+	get_tree().change_scene_to_file(scene_path)

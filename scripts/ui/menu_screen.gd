@@ -3,19 +3,15 @@ class_name MenuScreen
 ## Shared look for the title and end screens: dark background, the house,
 ## a big title, and a keyboard/mouse-friendly button list.
 
-const GOLD := Color(0.96, 0.8, 0.49)
-const CREAM := Color(0.96, 0.92, 0.82)
+const GOLD := UiKit.GOLD
+const CREAM := UiKit.CREAM
 
-var _font: SystemFont
 var _buttons: VBoxContainer
 var _fade: ColorRect
 
 
 func _build_base(title_text: String, subtitle_text: String) -> VBoxContainer:
 	set_anchors_preset(Control.PRESET_FULL_RECT)
-	_font = SystemFont.new()
-	_font.font_names = PackedStringArray(["Courier New", "Consolas", "Monaco", "Monospace"])
-	_font.antialiasing = TextServer.FONT_ANTIALIASING_NONE
 
 	var bg := ColorRect.new()
 	bg.color = Color(0.06, 0.05, 0.07)
@@ -23,12 +19,12 @@ func _build_base(title_text: String, subtitle_text: String) -> VBoxContainer:
 	add_child(bg)
 
 	var house := TextureRect.new()
-	house.texture = load("res://assets/sprites/environment/house_front.png")
+	house.texture = load("res://assets/sprites/lz/house.png")
 	house.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	house.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	house.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	house.set_anchors_preset(Control.PRESET_FULL_RECT)
-	house.modulate = Color(0.35, 0.33, 0.42, 0.55)
+	house.modulate = Color(0.45, 0.42, 0.5, 0.5)
 	add_child(house)
 
 	var center := CenterContainer.new()
@@ -58,28 +54,17 @@ func _build_base(title_text: String, subtitle_text: String) -> VBoxContainer:
 
 
 func _label(text: String, font_size: int, color: Color) -> Label:
-	var l := Label.new()
-	l.text = text
-	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	l.add_theme_font_override("font", _font)
-	l.add_theme_font_size_override("font_size", font_size)
-	l.add_theme_color_override("font_color", color)
-	return l
+	return UiKit.label(text, font_size, color, true)
 
 
 func _add_button(text: String, callback: Callable) -> Button:
 	var b := Button.new()
 	b.text = text
 	b.custom_minimum_size = Vector2(280, 44)
-	b.add_theme_font_override("font", _font)
-	b.add_theme_font_size_override("font_size", 20)
-	b.add_theme_color_override("font_color", CREAM)
+	UiKit.style_text(b, 20, CREAM)
 	b.add_theme_color_override("font_focus_color", GOLD)
 	b.add_theme_color_override("font_hover_color", GOLD)
-	var normal := StyleBoxFlat.new()
-	normal.bg_color = Color(0.12, 0.1, 0.13, 0.9)
-	normal.border_color = Color(0.45, 0.36, 0.28)
-	normal.set_border_width_all(2)
+	var normal := UiKit.flat_box(Color(0.12, 0.1, 0.13, 0.9), Color(0.45, 0.36, 0.28))
 	var focus := normal.duplicate() as StyleBoxFlat
 	focus.border_color = GOLD
 	b.add_theme_stylebox_override("normal", normal)

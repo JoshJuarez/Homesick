@@ -6,6 +6,11 @@ extends RefCounted
 ##   until:   flags that complete this step (empty = never; e.g. "leave the room")
 ##   targets: where the mini map marker points. First entry that isn't already
 ##            done ("unless" flag) and whose "if" flag (optional) is set wins.
+##   hint_after: (optional) the green glow / map dot for this step stays hidden until
+##            this flag is set (the player has looked at the obstacle), or until
+##            HINT_FALLBACK_SECONDS pass without progress, so the puzzle is found, not handed over.
+
+const HINT_FALLBACK_SECONDS := 45.0
 
 const ROOMS := {
 	"Room0Hospital": {
@@ -28,7 +33,7 @@ const ROOMS := {
 	"Room2Living": {
 		"name": "Living Room",
 		"steps": [
-			{"text": "Push the big armchair under the high shelf", "until": ["recliner_placed"], "targets": [{"node": "Recliner"}]},
+			{"text": "Something glints on the high shelf, far above your head.", "until": ["recliner_placed"], "hint_after": "seen_high_shelf", "targets": [{"node": "Recliner"}]},
 			{"text": "Climb onto the armchair", "until": ["recliner_climbed"], "targets": [{"node": "Recliner"}]},
 			{"text": "Find what's left of someone in this room ({n}/{total})", "until": ["found_dad_shoes", "found_dad_coat", "found_dad_briefcase"], "targets": [{"node": "WorkShoes", "unless": "found_dad_shoes"}, {"node": "HangingCoat", "unless": "found_dad_coat"}, {"node": "TallCouch", "unless": "couch_crawled"}, {"node": "Briefcase", "unless": "found_dad_briefcase"}]},
 			{"text": "Reach the high shelf", "until": ["photo_2_collected"], "targets": [{"node": "HighShelf"}]},
@@ -38,9 +43,9 @@ const ROOMS := {
 	"Room3Kitchen": {
 		"name": "Kitchen",
 		"steps": [
-			{"text": "Pull the drawers out to make steps (lowest first)", "until": ["drawers_stairs_built"], "targets": [{"node": "DrawerBottom", "unless": "drawer_bottom_open"}, {"node": "DrawerMiddle", "unless": "drawer_middle_open"}, {"node": "DrawerTop"}]},
+			{"text": "Her things hang high on the wall, out of reach. Find a way up.", "until": ["drawers_stairs_built"], "hint_after": "seen_high_counter", "targets": [{"node": "DrawerBottom", "unless": "drawer_bottom_open"}, {"node": "DrawerMiddle", "unless": "drawer_middle_open"}, {"node": "DrawerTop"}]},
 			{"text": "Find what's left of someone in this room ({n}/{total})", "until": ["found_mom_apron", "found_mom_lunchbox", "found_mom_recipes"], "targets": [{"node": "ApronHook", "unless": "found_mom_apron"}, {"node": "Lunchbox", "unless": "found_mom_lunchbox"}, {"node": "RecipeCards", "unless": "found_mom_recipes"}]},
-			{"text": "Take the photo piece from the high counter", "until": ["photo_3_collected"], "targets": [{"node": "PhotoPiece3"}]},
+			{"text": "Take the photo piece from high on the wall", "until": ["photo_3_collected"], "targets": [{"node": "PhotoPiece3"}]},
 			{"text": "Head upstairs", "until": [], "targets": [{"node": "StairsDoor"}]},
 		],
 	},

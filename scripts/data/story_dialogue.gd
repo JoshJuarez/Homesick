@@ -72,7 +72,7 @@ const DIALOGUES: Dictionary = {
 		{
 			"speaker": "",
 			"portrait": "",
-			"text": "A clipboard hangs at the foot of the bed. Most of the ink looks smudged to your eyes...",
+			"text": "A chart rests at the foot of the bed. Most of the ink looks smudged to your eyes...",
 		},
 		{
 			"speaker": "Boy",
@@ -133,7 +133,7 @@ const DIALOGUES: Dictionary = {
 		{
 			"speaker": "Boy",
 			"portrait": "boy",
-			"text": "Why is the fence towering over me? Even the grass reaches up to my knees...",
+			"text": "Why is the hedge towering over me? Even the grass reaches up to my knees...",
 			"set_flag": "room1_intro_seen",
 		},
 	],
@@ -142,7 +142,7 @@ const DIALOGUES: Dictionary = {
 		{
 			"speaker": "Boy",
 			"portrait": "boy",
-			"text": "The wooden planks stretch up like walls. How did this yard get so huge?",
+			"text": "The hedge stretches up like a wall of leaves. How did this yard get so huge?",
 		},
 	],
 
@@ -150,7 +150,7 @@ const DIALOGUES: Dictionary = {
 		{
 			"speaker": "Boy",
 			"portrait": "boy",
-			"text": "An overturned wooden bucket sitting in the tall grass. It's heavy, but I might be able to shove it.",
+			"text": "A wooden bucket sitting on the dirt path. It's heavy, but I might be able to shove it.",
 			"choices": [
 				{
 					"label": "Push the bucket over to the gate latch",
@@ -222,7 +222,7 @@ const DIALOGUES: Dictionary = {
 		{
 			"speaker": "Boy",
 			"portrait": "boy",
-			"text": "The tool shed sits behind the tall fence. I need to unlatch the gate first.",
+			"text": "The tool shed sits behind the tall hedge. I need to unlatch the gate first.",
 		},
 	],
 
@@ -235,7 +235,7 @@ const DIALOGUES: Dictionary = {
 		{
 			"speaker": "Boy",
 			"portrait": "boy",
-			"text": "Look! Something glints on a nail inside—and there's a torn scrap of paper on the bench!",
+			"text": "Look! Something glints by the old crates—and there's a torn scrap of paper in the grass!",
 			"set_flag": "shed_opened",
 			"action": "reveal_yard_key_and_photo",
 		},
@@ -253,7 +253,7 @@ const DIALOGUES: Dictionary = {
 		{
 			"speaker": "Boy",
 			"portrait": "boy",
-			"text": "A heavy brass house key. Why does it feel twice as big as it should in my hand?",
+			"text": "A heavy silver house key. Why does it feel twice as big as it should in my hand?",
 			"set_flag": "has_house_key",
 		},
 	],
@@ -268,7 +268,7 @@ const DIALOGUES: Dictionary = {
 		{
 			"speaker": "Boy",
 			"portrait": "boy",
-			"text": "Wait... for a second, the fence didn't look quite as tall.",
+			"text": "Wait... for a second, the hedge didn't look quite as tall.",
 		},
 	],
 
@@ -289,7 +289,7 @@ const DIALOGUES: Dictionary = {
 		{
 			"speaker": "Boy",
 			"portrait": "boy",
-			"text": "The brass key turns in the lock. The front door creaks inward into darkness.",
+			"text": "The silver key turns in the lock. The front door creaks inward into darkness.",
 			"action": "enter_room",
 			"payload": "room_2_living",
 		},
@@ -316,7 +316,7 @@ const DIALOGUES: Dictionary = {
 		{
 			"speaker": "Boy",
 			"portrait": "boy",
-			"text": "The television screen is shattered in a jagged web. Dark soot—no, dark shadows—cling around the frame.",
+			"text": "The big TV is dead and dark, its screen thick with grime. Dark soot—no, dark shadows—cling around the frame.",
 		},
 	],
 
@@ -324,7 +324,7 @@ const DIALOGUES: Dictionary = {
 		{
 			"speaker": "Boy",
 			"portrait": "boy",
-			"text": "Enormous scuffed work boots lined up by the doorway. Both my feet could fit inside just one.",
+			"text": "Enormous scuffed work shoes, kicked off in the middle of the floor. Both my feet could fit inside just one.",
 		},
 		{
 			"speaker": "Boy",
@@ -370,7 +370,7 @@ const DIALOGUES: Dictionary = {
 		{
 			"speaker": "Boy",
 			"portrait": "boy",
-			"text": "I squeeze under the couch frame through the dust... My fingers brush a hard leather handle!",
+			"text": "I squeeze under the couch frame through the dust... My fingers brush a hard handle!",
 			"set_flag": "couch_crawled",
 			"action": "reveal_briefcase",
 		},
@@ -388,7 +388,7 @@ const DIALOGUES: Dictionary = {
 		{
 			"speaker": "Boy",
 			"portrait": "boy",
-			"text": "A battered leather briefcase. Brass clasps, a thermos dent in the side, and folded pay stubs inside.",
+			"text": "A battered grey briefcase with a dent in one side. Folded pay stubs inside.",
 		},
 		{
 			"speaker": "Boy",
@@ -438,11 +438,12 @@ const DIALOGUES: Dictionary = {
 			"speaker": "Boy",
 			"portrait": "boy",
 			"text": "Something glimmers on the high shelf, way above my head.",
+			"set_flag": "seen_high_shelf",
 		},
 		{
 			"speaker": "Boy",
 			"portrait": "boy",
-			"text": "I'll need to climb the recliner—and maybe check the rest of his things first.",
+			"text": "Papa's big chair is heavy... but it's taller than me. And maybe I should look at the rest of his things first.",
 		},
 	],
 
@@ -485,7 +486,7 @@ const DIALOGUES: Dictionary = {
 		{
 			"speaker": "Boy",
 			"portrait": "boy",
-			"text": "The swinging door to the kitchen won't budge yet. There's a memory still waiting on the high shelf.",
+			"text": "The kitchen door won't budge yet. There's a memory still waiting on the high shelf.",
 		},
 	],
 
@@ -506,7 +507,7 @@ const DIALOGUES: Dictionary = {
 		{
 			"speaker": "Boy",
 			"portrait": "boy",
-			"text": "The fridge door hangs sideways off a single hinge. The oven is wrecked, and the sink is bone-dry.",
+			"text": "The fridge stands dark and silent. The stove is cold, and the sink is bone-dry.",
 		},
 		{
 			"speaker": "Boy",
@@ -520,7 +521,7 @@ const DIALOGUES: Dictionary = {
 		{
 			"speaker": "Boy",
 			"portrait": "boy",
-			"text": "No hum. No cool air. Just rusted shelves and a crooked door.",
+			"text": "No hum. No cool air. It's dark inside and smells like dust.",
 		},
 	],
 
@@ -528,7 +529,7 @@ const DIALOGUES: Dictionary = {
 		{
 			"speaker": "Boy",
 			"portrait": "boy",
-			"text": "The stove grates are warped and blackened. [color=#e07a6e]A sudden flash of heat makes me flinch...[/color]",
+			"text": "The stove looks ordinary, just old and cold. [color=#e07a6e]A sudden flash of heat makes me flinch...[/color]",
 		},
 		{
 			"speaker": "Boy",
@@ -549,7 +550,7 @@ const DIALOGUES: Dictionary = {
 		{
 			"speaker": "Boy",
 			"portrait": "boy",
-			"text": "A dented red lunchbox tucked beside the pantry. Inside is a folded napkin with a little smiley face in pen.",
+			"text": "A dented green lunchbox lying on the kitchen floor. Inside is a folded napkin with a little smiley face in pen.",
 		},
 		{
 			"speaker": "Boy",
@@ -585,7 +586,7 @@ const DIALOGUES: Dictionary = {
 		{
 			"speaker": "Boy",
 			"portrait": "boy",
-			"text": "Bottom, middle, top—like a wooden staircase! Now I can climb right up onto the high counter.",
+			"text": "Bottom, middle, top—like a wooden staircase! Now I can climb right up and reach the wall.",
 		},
 	],
 
@@ -614,12 +615,13 @@ const DIALOGUES: Dictionary = {
 		{
 			"speaker": "Boy",
 			"portrait": "boy",
-			"text": "An apron hangs on a high hook above the counter—far too high to jump for.",
+			"text": "Momma's utensil rack hangs high on the wall—far too high to jump for.",
+			"set_flag": "seen_high_counter",
 		},
 		{
 			"speaker": "Boy",
 			"portrait": "boy",
-			"text": "Maybe I can open those [color=#f4cc7c]kitchen drawers[/color] in order from bottom to top to make steps.",
+			"text": "If only there were steps up there... that tall chest of drawers looks sturdy.",
 		},
 	],
 
@@ -627,7 +629,7 @@ const DIALOGUES: Dictionary = {
 		{
 			"speaker": "Boy",
 			"portrait": "boy",
-			"text": "Climbing the drawer steps, I reach the cotton apron. It still smells faintly of vanilla and warm sugar...",
+			"text": "Climbing the drawer steps, I reach her utensil rack. Her old whisk and ladle still hang there, and they smell faintly of vanilla and warm sugar...",
 		},
 		{
 			"speaker": "Boy",
@@ -641,7 +643,8 @@ const DIALOGUES: Dictionary = {
 		{
 			"speaker": "Boy",
 			"portrait": "boy",
-			"text": "There's a torn photo piece resting on the high counter, but I need to climb the drawers and gather her keepsakes first.",
+			"text": "There's a torn photo piece pinned high on the wall, but I need a way up there and to gather her keepsakes first.",
+			"set_flag": "seen_high_counter",
 		},
 	],
 
@@ -698,7 +701,7 @@ const DIALOGUES: Dictionary = {
 		{
 			"speaker": "Boy",
 			"portrait": "boy",
-			"text": "A smooth oak walking cane propped beside the dresser. The grip is worn shiny from years of steady hands.",
+			"text": "A thin walking cane propped against the wall. The grip is worn smooth from years of steady hands.",
 			"set_flag": "found_gp_cane",
 		},
 	],
@@ -707,7 +710,7 @@ const DIALOGUES: Dictionary = {
 		{
 			"speaker": "Boy",
 			"portrait": "boy",
-			"text": "Thin gold reading glasses sitting crooked on the nightstand. One lens has a spiderweb crack.",
+			"text": "Little blue reading glasses sitting crooked on the nightstand. One lens has a spiderweb crack.",
 			"set_flag": "found_gp_glasses",
 		},
 	],
@@ -769,7 +772,7 @@ const DIALOGUES: Dictionary = {
 		{
 			"speaker": "Boy",
 			"portrait": "boy",
-			"text": "Just a heavy wardrobe jammed partway shut. Maybe if I look from a lower angle—like under the bed—I'll see a way through.",
+			"text": "Just a heavy wardrobe, jammed shut. Maybe if I look from a lower angle—like under the bed—I'll see a way through.",
 		},
 	],
 
@@ -827,7 +830,7 @@ const DIALOGUES: Dictionary = {
 		{
 			"speaker": "Boy",
 			"portrait": "boy",
-			"text": "Wait... nothing here is towering over me. The doorknob, the desk, the shelves—everything is [color=#f4cc7c]my size[/color].",
+			"text": "Wait... nothing here is towering over me. The doorknob, the dresser, the shelves—everything is [color=#f4cc7c]my size[/color].",
 			"set_flag": "room5_intro_seen",
 		},
 	],
@@ -863,7 +866,7 @@ const DIALOGUES: Dictionary = {
 		{
 			"speaker": "Boy",
 			"portrait": "boy",
-			"text": "The last piece of the photo sits on my little desk... Let me touch my old toys first.",
+			"text": "The last piece of the photo sits on top of my dresser... Let me touch my old toys first.",
 		},
 	],
 

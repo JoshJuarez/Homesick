@@ -11,8 +11,6 @@ class_name StagedLockInteractable
 
 func interact() -> void:
 	if not first_lock_flags.is_empty() and not GameState.has_all_flags(first_lock_flags):
-		locked_attempted.emit(self)
-		if not first_lock_dialogue_id.is_empty():
-			DialogueManager.start_dialogue(first_lock_dialogue_id)
+		_refuse(first_lock_dialogue_id)
 		return
 	super.interact()

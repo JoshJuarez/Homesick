@@ -29,7 +29,7 @@ func _ready() -> void:
 func interact() -> void:
 	interacted.emit(self)
 	if GameState.has_flag(placed_flag):
-		DialogueManager.start_inline_dialogue("place_spot_done", [_line(placed_text)])
+		DialogueManager.say("place_spot_done", placed_text)
 		return
 	if GameState.has_flag(carry_flag):
 		GameState.set_flag(carry_flag, false)
@@ -38,14 +38,10 @@ func interact() -> void:
 		_placed_sprite.scale = placed_scale * 1.3
 		create_tween().tween_property(_placed_sprite, "scale", placed_scale, 0.2).set_trans(Tween.TRANS_BACK)
 		AudioManager.play_sfx("place")
-		DialogueManager.start_inline_dialogue("place_spot_placed", [_line(placed_text)])
+		DialogueManager.say("place_spot_placed", placed_text)
 		completed.emit(self)
 	else:
-		DialogueManager.start_inline_dialogue("place_spot_empty", [_line(empty_text)])
-
-
-func _line(text: String) -> Dictionary:
-	return {"speaker": "Boy", "portrait": "boy", "text": text}
+		DialogueManager.say("place_spot_empty", empty_text)
 
 
 func _on_state_reset() -> void:

@@ -6,8 +6,6 @@ extends CanvasLayer
 signal opened(title: String)
 signal closed()
 
-const PAPER := Color(0.91, 0.87, 0.77)
-const INK := Color(0.2, 0.15, 0.12)
 
 var is_open: bool = false
 
@@ -40,6 +38,7 @@ func open(title: String, body: String, image: Texture2D = null, thought: String 
 	_root.modulate.a = 0.0
 	create_tween().tween_property(_root, "modulate:a", 1.0, 0.15)
 	AudioManager.play_sfx("paper")
+	GameState.log_note(title, body, thought, image.resource_path if image else "")
 	opened.emit(title)
 
 
@@ -69,30 +68,14 @@ func _input(event: InputEvent) -> void:
 
 
 func _build() -> void:
-	var font := SystemFont.new()
-	font.font_names = PackedStringArray(["Courier New", "Consolas", "Monaco", "Monospace"])
-	font.antialiasing = TextServer.FONT_ANTIALIASING_NONE
 
-	_root = Control.new()
-	_root.set_anchors_preset(Control.PRESET_FULL_RECT)
-	add_child(_root)
-
-	var dim := ColorRect.new()
-	dim.color = Color(0, 0, 0, 0.65)
-	dim.set_anchors_preset(Control.PRESET_FULL_RECT)
-	_root.add_child(dim)
-
-	var center := CenterContainer.new()
-	center.set_anchors_preset(Control.PRESET_FULL_RECT)
-	_root.add_child(center)
+	var parts := UiKit.overlay_root(self)
+	_root = parts[0]
+	var center: CenterContainer = parts[1]
 
 	var panel := PanelContainer.new()
 	panel.custom_minimum_size = Vector2(560, 0)
-	var style := StyleBoxFlat.new()
-	style.bg_color = PAPER
-	style.border_color = Color(0.55, 0.42, 0.3)
-	style.set_border_width_all(4)
-	style.set_content_margin_all(24)
+	var style := UiKit.paper_box(4, 24)
 	style.shadow_color = Color(0, 0, 0, 0.4)
 	style.shadow_size = 8
 	style.shadow_offset = Vector2(4, 6)
@@ -104,9 +87,7 @@ func _build() -> void:
 	panel.add_child(box)
 
 	_title = Label.new()
-	_title.add_theme_font_override("font", font)
-	_title.add_theme_font_size_override("font_size", 24)
-	_title.add_theme_color_override("font_color", INK)
+	UiKit.style_text(_title, 24, UiKit.INK)
 	_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	box.add_child(_title)
@@ -123,25 +104,17 @@ func _build() -> void:
 	_body.fit_content = true
 	_body.scroll_active = false
 	_body.custom_minimum_size = Vector2(500, 0)
-	for slot in ["normal_font", "italics_font", "bold_font"]:
-		_body.add_theme_font_override(slot, font)
-	for slot in ["normal_font_size", "italics_font_size", "bold_font_size"]:
-		_body.add_theme_font_size_override(slot, 18)
-	_body.add_theme_color_override("default_color", INK)
+	UiKit.style_rich_text(_body, 18, UiKit.INK)
 	box.add_child(_body)
 
 	_thought = Label.new()
-	_thought.add_theme_font_override("font", font)
-	_thought.add_theme_font_size_override("font_size", 17)
-	_thought.add_theme_color_override("font_color", Color(0.3, 0.36, 0.5))
+	UiKit.style_text(_thought, 17, Color(0.3, 0.36, 0.5))
 	_thought.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_thought.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	box.add_child(_thought)
 
 	var hint := Label.new()
 	hint.text = "[E] Put it down"
-	hint.add_theme_font_override("font", font)
-	hint.add_theme_font_size_override("font_size", 14)
-	hint.add_theme_color_override("font_color", Color(0.45, 0.38, 0.3))
+	UiKit.style_text(hint, 14, UiKit.INK_SOFT)
 	hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	box.add_child(hint)

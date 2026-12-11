@@ -13,7 +13,7 @@ func _register_room_dialogue() -> void:
 		{
 			"speaker": "Boy",
 			"portrait": "boy",
-			"text": "An overturned wooden bucket sitting in the tall grass. It's heavy...",
+			"text": "A wooden bucket sitting on the dirt path. It's heavy...",
 		},
 		{
 			"speaker": "Boy",
