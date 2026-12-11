@@ -1,25 +1,24 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://c0b6h603uvcb4"]
 
-[ext_resource type="Script" path="res://scripts/rooms/room_base.gd" id="1_r"]
-[ext_resource type="Texture2D" path="res://assets/sprites/lz/floor_hospital.png" id="2_r"]
-[ext_resource type="Texture2D" path="res://assets/sprites/lz/wall_hospital.png" id="3_r"]
-[ext_resource type="Texture2D" path="res://assets/sprites/lz/window.png" id="4_r"]
-[ext_resource type="Texture2D" path="res://assets/sprites/lz/hos_clock.png" id="5_r"]
-[ext_resource type="Texture2D" path="res://assets/sprites/lz/hos_board.png" id="6_r"]
-[ext_resource type="Texture2D" path="res://assets/sprites/lz/hos_iv.png" id="7_r"]
-[ext_resource type="Texture2D" path="res://assets/sprites/lz/hos_wheelchair.png" id="8_r"]
-[ext_resource type="Texture2D" path="res://assets/sprites/lz/hos_chair.png" id="9_r"]
-[ext_resource type="Texture2D" path="res://assets/sprites/lz/hos_cabinet.png" id="10_r"]
-[ext_resource type="Texture2D" path="res://assets/sprites/lz/hos_flowers.png" id="11_r"]
-[ext_resource type="Texture2D" path="res://assets/sprites/lz/hos_plant.png" id="12_r"]
-[ext_resource type="Texture2D" path="res://assets/sprites/lz/hos_bed.png" id="13_r"]
+[ext_resource type="Script" uid="uid://ekhhvxi80q3r" path="res://scripts/rooms/room_base.gd" id="1_r"]
+[ext_resource type="Texture2D" uid="uid://dorrq75a5325m" path="res://assets/sprites/lz/floor_hospital.png" id="2_r"]
+[ext_resource type="Texture2D" uid="uid://dti10bumxvvb4" path="res://assets/sprites/lz/wall_hospital.png" id="3_r"]
+[ext_resource type="Texture2D" uid="uid://cxjrpk1issfkc" path="res://assets/sprites/lz/window.png" id="4_r"]
+[ext_resource type="Texture2D" uid="uid://cphpmhcmsyrex" path="res://assets/sprites/lz/hos_clock.png" id="5_r"]
+[ext_resource type="Texture2D" uid="uid://ni38yenv4jjo" path="res://assets/sprites/lz/hos_board.png" id="6_r"]
+[ext_resource type="Texture2D" uid="uid://bhly6pp3wywrv" path="res://assets/sprites/lz/hos_iv.png" id="7_r"]
+[ext_resource type="Texture2D" uid="uid://7ace7n8eud7n" path="res://assets/sprites/lz/hos_wheelchair.png" id="8_r"]
+[ext_resource type="Texture2D" uid="uid://cotcabvuit507" path="res://assets/sprites/lz/hos_chair.png" id="9_r"]
+[ext_resource type="Texture2D" uid="uid://cqk68dldj5k7t" path="res://assets/sprites/lz/hos_cabinet.png" id="10_r"]
+[ext_resource type="Texture2D" uid="uid://bsq0hlbmt8tdv" path="res://assets/sprites/lz/hos_flowers.png" id="11_r"]
+[ext_resource type="Texture2D" uid="uid://d4k7y0y3s1g2a" path="res://assets/sprites/lz/hos_plant.png" id="12_r"]
+[ext_resource type="Texture2D" uid="uid://xn3r01rn3chn" path="res://assets/sprites/lz/hos_bed.png" id="13_r"]
 [ext_resource type="PackedScene" path="res://scenes/interactables/interactable_item.tscn" id="14_r"]
-[ext_resource type="Script" path="res://scripts/interactables/document_interactable.gd" id="15_r"]
-[ext_resource type="Texture2D" path="res://assets/sprites/lz/hos_chart.png" id="16_r"]
-[ext_resource type="Texture2D" path="res://assets/sprites/lz/note_paper.png" id="17_r"]
-[ext_resource type="Texture2D" path="res://assets/sprites/lz/hos_door.png" id="18_r"]
+[ext_resource type="Script" uid="uid://xkeitvulj5c7" path="res://scripts/interactables/document_interactable.gd" id="15_r"]
+[ext_resource type="Texture2D" uid="uid://ciefn2imgpiwd" path="res://assets/sprites/lz/hos_door.png" id="18_r"]
 [ext_resource type="PackedScene" path="res://scenes/interactables/room_portal.tscn" id="19_r"]
-[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="20_r"]
+[ext_resource type="PackedScene" uid="uid://44yuhd2r7l6q" path="res://scenes/player/player.tscn" id="20_r"]
+[ext_resource type="AudioStream" uid="uid://dk51jehu3qt4x" path="res://assets/audio/homesick_theme.wav" id="21_7sd4i"]
 [ext_resource type="PackedScene" path="res://scenes/ui/dialogue_box.tscn" id="21_r"]
 [ext_resource type="PackedScene" path="res://scenes/ui/photo_hud.tscn" id="22_r"]
 
@@ -65,7 +64,7 @@ size = Vector2(80, 760)
 [sub_resource type="RectangleShape2D" id="Rect_14"]
 size = Vector2(1100, 80)
 
-[node name="Room0Hospital" type="Node2D"]
+[node name="Room0Hospital" type="Node2D" unique_id=736507768]
 script = ExtResource("1_r")
 intro_dialogue_id = "prologue_intro"
 intro_seen_flag = "prologue_awake"
@@ -76,7 +75,7 @@ darkness_color = Color(0.92, 0.95, 1, 1)
 music_track = "hospital"
 tutorial_basics = true
 
-[node name="Floor" type="Sprite2D" parent="."]
+[node name="Floor" type="Sprite2D" parent="." unique_id=1572378685]
 texture_repeat = 2
 position = Vector2(550, 520)
 scale = Vector2(5, 5)
@@ -84,7 +83,7 @@ texture = ExtResource("2_r")
 region_enabled = true
 region_rect = Rect2(0, 0, 220, 96)
 
-[node name="Wall" type="Sprite2D" parent="."]
+[node name="Wall" type="Sprite2D" parent="." unique_id=1647984804]
 texture_repeat = 2
 position = Vector2(550, 140)
 scale = Vector2(5, 5)
@@ -92,68 +91,68 @@ texture = ExtResource("3_r")
 region_enabled = true
 region_rect = Rect2(0, 0, 220, 56)
 
-[node name="Window0" type="Sprite2D" parent="."]
+[node name="Window0" type="Sprite2D" parent="." unique_id=2053879974]
 position = Vector2(260, 130)
 scale = Vector2(5, 5)
 texture = ExtResource("4_r")
 
-[node name="Flat0" type="Sprite2D" parent="."]
+[node name="Flat0" type="Sprite2D" parent="." unique_id=1279963372]
 position = Vector2(620, 120)
 scale = Vector2(5, 5)
 texture = ExtResource("5_r")
 
-[node name="Flat1" type="Sprite2D" parent="."]
+[node name="Flat1" type="Sprite2D" parent="." unique_id=630522015]
 position = Vector2(470, 150)
 scale = Vector2(5, 5)
 texture = ExtResource("6_r")
 
-[node name="World" type="Node2D" parent="."]
+[node name="World" type="Node2D" parent="." unique_id=2036980362]
 y_sort_enabled = true
 
-[node name="Props" type="Node2D" parent="World"]
+[node name="Props" type="Node2D" parent="World" unique_id=771706689]
 y_sort_enabled = true
 
-[node name="Decor0" type="Sprite2D" parent="World/Props"]
+[node name="Decor0" type="Sprite2D" parent="World/Props" unique_id=133330878]
 position = Vector2(560, 470)
 scale = Vector2(5, 5)
 texture = ExtResource("7_r")
 offset = Vector2(0, -21.5)
 
-[node name="Decor1" type="Sprite2D" parent="World/Props"]
+[node name="Decor1" type="Sprite2D" parent="World/Props" unique_id=1933892421]
 position = Vector2(170, 470)
 scale = Vector2(5, 5)
 texture = ExtResource("8_r")
 offset = Vector2(0, -20.5)
 
-[node name="Decor2" type="Sprite2D" parent="World/Props"]
+[node name="Decor2" type="Sprite2D" parent="World/Props" unique_id=1501925968]
 position = Vector2(690, 450)
 scale = Vector2(5, 5)
 texture = ExtResource("9_r")
 offset = Vector2(0, -20.5)
 
-[node name="Decor3" type="Sprite2D" parent="World/Props"]
+[node name="Decor3" type="Sprite2D" parent="World/Props" unique_id=472400572]
 position = Vector2(780, 300)
 scale = Vector2(5, 5)
 texture = ExtResource("10_r")
 offset = Vector2(0, -12)
 
-[node name="Decor4" type="Sprite2D" parent="World/Props"]
+[node name="Decor4" type="Sprite2D" parent="World/Props" unique_id=510846979]
 position = Vector2(764, 300)
 scale = Vector2(5, 5)
 texture = ExtResource("11_r")
 offset = Vector2(0, -25.2)
 
-[node name="Decor5" type="Sprite2D" parent="World/Props"]
+[node name="Decor5" type="Sprite2D" parent="World/Props" unique_id=1793016911]
 position = Vector2(1040, 320)
 scale = Vector2(5, 5)
 texture = ExtResource("12_r")
 offset = Vector2(0, -16)
 
-[node name="HospitalBed" parent="World/Props" instance=ExtResource("14_r")]
+[node name="HospitalBed" parent="World/Props" unique_id=1651922678 instance=ExtResource("14_r")]
 position = Vector2(380, 520)
+item_texture = ExtResource("13_r")
 item_id = "hospitalbed"
 display_name = "Look"
-item_texture = ExtResource("13_r")
 sprite_scale = Vector2(5, 5)
 dialogue_id = "prologue_bed"
 prompt_offset = Vector2(0, -152)
@@ -161,123 +160,122 @@ sprite_offset = Vector2(0, -65)
 zone_size = Vector2(162, 90)
 zone_offset = Vector2(0, 30)
 
-[node name="MedicalChart" parent="World/Props" instance=ExtResource("14_r")]
+[node name="MedicalChart" parent="World/Props" unique_id=1257671490 instance=ExtResource("14_r")]
 position = Vector2(330, 560)
 script = ExtResource("15_r")
-item_id = "medicalchart"
-display_name = "Read"
-item_texture = ExtResource("16_r")
-sprite_scale = Vector2(3, 3)
-sets_flag_on_interact = "prologue_chart_checked"
 note_title = "PATIENT CHART  -  Room 214"
-note_body = "Age at admission: 7\nInjury: severe cranial trauma (falling debris)\nStatus: prolonged coma\nDays admitted: [s]####[/s]\n\nNext of kin: [color=#7a2a24]page torn, stained dark[/color]"
-note_thought = "Seven...? That can't be right."
-prompt_offset = Vector2(0, -70)
-sprite_offset = Vector2(0, -24)
-zone_size = Vector2(110, 90)
-zone_offset = Vector2(0, -10)
+note_body = "Age at admission: 7
+Injury: severe cranial trauma (falling debris)
+Status: prolonged coma
+Days admitted: [s]####[/s]
 
-[node name="VisitorLog" parent="World/Props" instance=ExtResource("14_r")]
+Next of kin: [color=#7a2a24]page torn, stained dark[/color]"
+note_image = null
+note_thought = "Seven...? That can't be right."
+keepsake = false
+
+[node name="VisitorLog" parent="World/Props" unique_id=1273463877 instance=ExtResource("14_r")]
 position = Vector2(796, 302)
 script = ExtResource("15_r")
-item_id = "visitorlog"
-display_name = "Read"
-item_texture = ExtResource("17_r")
-sprite_scale = Vector2(3, 3)
-keepsake = true
 note_title = "VISITOR LOG  -  Room 214"
-note_body = "Visitor: ________   Date: ________\nVisitor: ________   Date: ________\nVisitor: ________   Date: ________\n\n(Every page is blank.)"
-note_thought = "No one came. Not once."
-prompt_offset = Vector2(0, -141)
-sprite_offset = Vector2(0, -102.5)
-zone_size = Vector2(110, 90)
-zone_offset = Vector2(0, 30)
+note_body = "Visitor: ________   Date: ________
+Visitor: ________   Date: ________
+Visitor: ________   Date: ________
 
-[node name="HospitalDoor" parent="World/Props" instance=ExtResource("19_r")]
+(Every page is blank.)"
+note_image = null
+note_thought = "No one came. Not once."
+keepsake = true
+
+[node name="HospitalDoor" parent="World/Props" unique_id=531201674 instance=ExtResource("19_r")]
 position = Vector2(930, 281)
-item_id = "hospitaldoor"
-display_name = "Leave"
 item_texture = ExtResource("18_r")
+display_name = "Leave"
 sprite_scale = Vector2(5, 5)
-dialogue_id = "prologue_door"
 prompt_offset = Vector2(0, -172)
+item_id = "hospitaldoor"
+dialogue_id = "prologue_door"
 sprite_offset = Vector2(0, -75)
 zone_size = Vector2(110, 90)
 zone_offset = Vector2(0, 30)
 
-[node name="Player" parent="World" instance=ExtResource("20_r")]
+[node name="Player" parent="World" unique_id=1170804656 instance=ExtResource("20_r")]
 position = Vector2(600, 620)
 scale = Vector2(0.55, 0.55)
 
-[node name="Collision" type="StaticBody2D" parent="."]
+[node name="Collision" type="StaticBody2D" parent="." unique_id=1589184764]
 
-[node name="BackWall" type="CollisionShape2D" parent="Collision"]
+[node name="BackWall" type="CollisionShape2D" parent="Collision" unique_id=931646176]
 position = Vector2(550, 270)
 shape = SubResource("Rect_1")
 
-[node name="BoundLeft" type="CollisionShape2D" parent="Collision"]
+[node name="BoundLeft" type="CollisionShape2D" parent="Collision" unique_id=1190325755]
 position = Vector2(-20, 380)
 shape = SubResource("Rect_2")
 
-[node name="BoundRight" type="CollisionShape2D" parent="Collision"]
+[node name="BoundRight" type="CollisionShape2D" parent="Collision" unique_id=224479615]
 position = Vector2(1120, 380)
 shape = SubResource("Rect_3")
 
-[node name="BoundBottom" type="CollisionShape2D" parent="Collision"]
+[node name="BoundBottom" type="CollisionShape2D" parent="Collision" unique_id=938304040]
 position = Vector2(550, 780)
 shape = SubResource("Rect_4")
 
-[node name="Decor0Base" type="CollisionShape2D" parent="Collision"]
+[node name="Decor0Base" type="CollisionShape2D" parent="Collision" unique_id=1897371059]
 position = Vector2(560, 432.375)
 shape = SubResource("Rect_5")
 
-[node name="Decor1Base" type="CollisionShape2D" parent="Collision"]
+[node name="Decor1Base" type="CollisionShape2D" parent="Collision" unique_id=651148592]
 position = Vector2(170, 413.625)
 shape = SubResource("Rect_6")
 
-[node name="Decor2Base" type="CollisionShape2D" parent="Collision"]
+[node name="Decor2Base" type="CollisionShape2D" parent="Collision" unique_id=1885290740]
 position = Vector2(690, 393.625)
 shape = SubResource("Rect_7")
 
-[node name="Decor3Base" type="CollisionShape2D" parent="Collision"]
+[node name="Decor3Base" type="CollisionShape2D" parent="Collision" unique_id=526826803]
 position = Vector2(780, 286)
 shape = SubResource("Rect_8")
 
-[node name="Decor5Base" type="CollisionShape2D" parent="Collision"]
+[node name="Decor5Base" type="CollisionShape2D" parent="Collision" unique_id=712936051]
 position = Vector2(1040, 292)
 shape = SubResource("Rect_9")
 
-[node name="HospitalBedBase" type="CollisionShape2D" parent="Collision"]
+[node name="HospitalBedBase" type="CollisionShape2D" parent="Collision" unique_id=1347729702]
 position = Vector2(380, 484.25)
 shape = SubResource("Rect_10")
 
-[node name="PushBounds" type="StaticBody2D" parent="."]
+[node name="PushBounds" type="StaticBody2D" parent="." unique_id=333925723]
 collision_layer = 16
 collision_mask = 0
 
-[node name="Top" type="CollisionShape2D" parent="PushBounds"]
+[node name="Top" type="CollisionShape2D" parent="PushBounds" unique_id=620681277]
 position = Vector2(550, 180)
 shape = SubResource("Rect_11")
 
-[node name="Left" type="CollisionShape2D" parent="PushBounds"]
+[node name="Left" type="CollisionShape2D" parent="PushBounds" unique_id=1953689771]
 position = Vector2(40, 380)
 shape = SubResource("Rect_12")
 
-[node name="Right" type="CollisionShape2D" parent="PushBounds"]
+[node name="Right" type="CollisionShape2D" parent="PushBounds" unique_id=442837867]
 position = Vector2(1060, 380)
 shape = SubResource("Rect_13")
 
-[node name="Bottom" type="CollisionShape2D" parent="PushBounds"]
+[node name="Bottom" type="CollisionShape2D" parent="PushBounds" unique_id=1452139684]
 position = Vector2(550, 720)
 shape = SubResource("Rect_14")
 
-[node name="Camera2D" type="Camera2D" parent="."]
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1630302941]
 position = Vector2(600, 620)
 position_smoothing_enabled = true
 position_smoothing_speed = 6.0
 
-[node name="UI" type="CanvasLayer" parent="."]
+[node name="UI" type="CanvasLayer" parent="." unique_id=1000172662]
 
-[node name="DialogueBox" parent="UI" instance=ExtResource("21_r")]
+[node name="DialogueBox" parent="UI" unique_id=961184976 instance=ExtResource("21_r")]
 
-[node name="PhotoHud" parent="UI" instance=ExtResource("22_r")]
+[node name="PhotoHud" parent="UI" unique_id=1910729224 instance=ExtResource("22_r")]
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=1609607709]
+stream = ExtResource("21_7sd4i")
+autoplay = true

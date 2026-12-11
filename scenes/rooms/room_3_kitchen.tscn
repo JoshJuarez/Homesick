@@ -1,43 +1,41 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://cpq0vlb8qpxal"]
 
-[ext_resource type="Script" path="res://scripts/rooms/kitchen_room.gd" id="1_r"]
-[ext_resource type="Texture2D" path="res://assets/sprites/lz/floor_kitchen.png" id="2_r"]
-[ext_resource type="Texture2D" path="res://assets/sprites/lz/wall_kitchen.png" id="3_r"]
-[ext_resource type="Texture2D" path="res://assets/sprites/lz/window_curtain.png" id="4_r"]
-[ext_resource type="Texture2D" path="res://assets/sprites/lz/painting_a.png" id="5_r"]
-[ext_resource type="Texture2D" path="res://assets/sprites/lz/cobweb_2.png" id="6_r"]
-[ext_resource type="Texture2D" path="res://assets/sprites/lz/ash_4.png" id="7_r"]
-[ext_resource type="Texture2D" path="res://assets/sprites/lz/ash_3.png" id="8_r"]
-[ext_resource type="Texture2D" path="res://assets/sprites/lz/cobweb_3.png" id="9_r"]
-[ext_resource type="Texture2D" path="res://assets/sprites/lz/ash_1.png" id="10_r"]
-[ext_resource type="Texture2D" path="res://assets/sprites/lz/cobweb_0.png" id="11_r"]
-[ext_resource type="Texture2D" path="res://assets/sprites/lz/ash_2.png" id="12_r"]
-[ext_resource type="Texture2D" path="res://assets/sprites/lz/kitchen_table.png" id="13_r"]
-[ext_resource type="Texture2D" path="res://assets/sprites/lz/kchair_a.png" id="14_r"]
-[ext_resource type="Texture2D" path="res://assets/sprites/lz/kchair_a_r.png" id="15_r"]
-[ext_resource type="Texture2D" path="res://assets/sprites/lz/boxes.png" id="16_r"]
-[ext_resource type="Texture2D" path="res://assets/sprites/lz/plant.png" id="17_r"]
-[ext_resource type="Texture2D" path="res://assets/sprites/lz/fridge.png" id="18_r"]
+[ext_resource type="Script" uid="uid://besgvcfp5cee6" path="res://scripts/rooms/kitchen_room.gd" id="1_r"]
+[ext_resource type="Texture2D" uid="uid://cyys2c1vxjfx8" path="res://assets/sprites/lz/floor_kitchen.png" id="2_r"]
+[ext_resource type="Texture2D" uid="uid://btm2adhwttyeb" path="res://assets/sprites/lz/wall_kitchen.png" id="3_r"]
+[ext_resource type="Texture2D" uid="uid://lk8vq0tg26eg" path="res://assets/sprites/lz/window_curtain.png" id="4_r"]
+[ext_resource type="Texture2D" uid="uid://uyoby11o74w5" path="res://assets/sprites/lz/painting_a.png" id="5_r"]
+[ext_resource type="Texture2D" uid="uid://btpbt1t6gbhog" path="res://assets/sprites/lz/cobweb_2.png" id="6_r"]
+[ext_resource type="Texture2D" uid="uid://dfhdabfkeb7vi" path="res://assets/sprites/lz/ash_4.png" id="7_r"]
+[ext_resource type="Texture2D" uid="uid://bi3l1i4osp77j" path="res://assets/sprites/lz/ash_3.png" id="8_r"]
+[ext_resource type="Texture2D" uid="uid://c4sm2dskkpqhx" path="res://assets/sprites/lz/cobweb_3.png" id="9_r"]
+[ext_resource type="Texture2D" uid="uid://d0vcbeyrcwo2o" path="res://assets/sprites/lz/ash_1.png" id="10_r"]
+[ext_resource type="Texture2D" uid="uid://bpyl5b2rpsqp8" path="res://assets/sprites/lz/cobweb_0.png" id="11_r"]
+[ext_resource type="Texture2D" uid="uid://xm2v8phkq048" path="res://assets/sprites/lz/ash_2.png" id="12_r"]
+[ext_resource type="Texture2D" uid="uid://b1do6hi7kvtfp" path="res://assets/sprites/lz/kitchen_table.png" id="13_r"]
+[ext_resource type="Texture2D" uid="uid://b0do0l1bpco80" path="res://assets/sprites/lz/kchair_a.png" id="14_r"]
+[ext_resource type="Texture2D" uid="uid://jf0oae61il2f" path="res://assets/sprites/lz/kchair_a_r.png" id="15_r"]
+[ext_resource type="Texture2D" uid="uid://b7hfc0282oiol" path="res://assets/sprites/lz/boxes.png" id="16_r"]
+[ext_resource type="Texture2D" uid="uid://dgguihanhp3vt" path="res://assets/sprites/lz/plant.png" id="17_r"]
+[ext_resource type="Texture2D" uid="uid://dnnqodkux7t5w" path="res://assets/sprites/lz/fridge.png" id="18_r"]
 [ext_resource type="PackedScene" path="res://scenes/interactables/interactable_item.tscn" id="19_r"]
-[ext_resource type="Texture2D" path="res://assets/sprites/lz/stove.png" id="20_r"]
-[ext_resource type="Texture2D" path="res://assets/sprites/lz/counter_sink.png" id="21_r"]
-[ext_resource type="Texture2D" path="res://assets/sprites/lz/chest_3drawers.png" id="22_r"]
-[ext_resource type="Script" path="res://scripts/interactables/drawer_interactable.gd" id="23_r"]
-[ext_resource type="Texture2D" path="res://assets/sprites/lz/drawer_top_closed.png" id="24_r"]
-[ext_resource type="Texture2D" path="res://assets/sprites/lz/drawer_top_open.png" id="25_r"]
-[ext_resource type="Texture2D" path="res://assets/sprites/lz/drawer_middle_closed.png" id="26_r"]
-[ext_resource type="Texture2D" path="res://assets/sprites/lz/drawer_middle_open.png" id="27_r"]
-[ext_resource type="Texture2D" path="res://assets/sprites/lz/drawer_bottom_closed.png" id="28_r"]
-[ext_resource type="Texture2D" path="res://assets/sprites/lz/drawer_bottom_open.png" id="29_r"]
-[ext_resource type="Texture2D" path="res://assets/sprites/lz/apron_hook.png" id="30_r"]
-[ext_resource type="Texture2D" path="res://assets/sprites/lz/photo_piece.png" id="31_r"]
+[ext_resource type="Texture2D" uid="uid://c82852037ri7g" path="res://assets/sprites/lz/stove.png" id="20_r"]
+[ext_resource type="Texture2D" uid="uid://csrt0d7mja2yb" path="res://assets/sprites/lz/counter_sink.png" id="21_r"]
+[ext_resource type="Texture2D" uid="uid://bvqexfkobqekm" path="res://assets/sprites/lz/chest_3drawers.png" id="22_r"]
+[ext_resource type="Script" uid="uid://dbl6mks1cv6xo" path="res://scripts/interactables/drawer_interactable.gd" id="23_r"]
+[ext_resource type="Texture2D" uid="uid://c8e50nh4wq5d" path="res://assets/sprites/lz/drawer_top_closed.png" id="24_r"]
+[ext_resource type="Texture2D" uid="uid://baqkmui6dua1x" path="res://assets/sprites/lz/drawer_top_open.png" id="25_r"]
+[ext_resource type="Texture2D" uid="uid://l8h1w47afpju" path="res://assets/sprites/lz/drawer_middle_closed.png" id="26_r"]
+[ext_resource type="Texture2D" uid="uid://cn4ik0esm4bbt" path="res://assets/sprites/lz/drawer_middle_open.png" id="27_r"]
+[ext_resource type="Texture2D" uid="uid://gnbjtqg33g12" path="res://assets/sprites/lz/drawer_bottom_closed.png" id="28_r"]
+[ext_resource type="Texture2D" uid="uid://c508i8fqqgxft" path="res://assets/sprites/lz/drawer_bottom_open.png" id="29_r"]
+[ext_resource type="Texture2D" uid="uid://c2v56b20n7fcs" path="res://assets/sprites/lz/apron_hook.png" id="30_r"]
 [ext_resource type="PackedScene" path="res://scenes/interactables/photo_piece_pickup.tscn" id="32_r"]
-[ext_resource type="Texture2D" path="res://assets/sprites/lz/lunchbox.png" id="33_r"]
-[ext_resource type="Script" path="res://scripts/interactables/document_interactable.gd" id="34_r"]
-[ext_resource type="Texture2D" path="res://assets/sprites/lz/note_paper.png" id="35_r"]
-[ext_resource type="Texture2D" path="res://assets/sprites/lz/door_wood.png" id="36_r"]
+[ext_resource type="Texture2D" uid="uid://bbcw6ngi74748" path="res://assets/sprites/lz/lunchbox.png" id="33_r"]
+[ext_resource type="Script" uid="uid://xkeitvulj5c7" path="res://scripts/interactables/document_interactable.gd" id="34_r"]
 [ext_resource type="PackedScene" path="res://scenes/interactables/room_portal.tscn" id="37_r"]
-[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="38_r"]
+[ext_resource type="AudioStream" uid="uid://dk51jehu3qt4x" path="res://assets/audio/homesick_theme.wav" id="38_m42nk"]
+[ext_resource type="PackedScene" uid="uid://44yuhd2r7l6q" path="res://scenes/player/player.tscn" id="38_r"]
 [ext_resource type="PackedScene" path="res://scenes/ui/dialogue_box.tscn" id="39_r"]
 [ext_resource type="PackedScene" path="res://scenes/ui/photo_hud.tscn" id="40_r"]
 
@@ -98,16 +96,19 @@ size = Vector2(80, 950)
 [sub_resource type="RectangleShape2D" id="Rect_19"]
 size = Vector2(1500, 80)
 
-[node name="Room3Kitchen" type="Node2D"]
+[node name="Room3Kitchen" type="Node2D" unique_id=967312370]
 script = ExtResource("1_r")
 intro_dialogue_id = "room3_intro"
 intro_seen_flag = "room3_intro_seen"
 world_size = Vector2(1500, 950)
 darkness_color = Color(0.56, 0.54, 0.62, 1)
 music_pitch = 0.96
-perch_dialogues = {"kitchen_drawer_complete": NodePath("World/Props/DrawerTop"), "kitchen_drawer_already_done": NodePath("World/Props/DrawerTop")}
+perch_dialogues = {
+"kitchen_drawer_already_done": NodePath("World/Props/DrawerTop"),
+"kitchen_drawer_complete": NodePath("World/Props/DrawerTop")
+}
 
-[node name="Floor" type="Sprite2D" parent="."]
+[node name="Floor" type="Sprite2D" parent="." unique_id=1478919541]
 texture_repeat = 2
 position = Vector2(750, 615)
 scale = Vector2(5, 5)
@@ -115,7 +116,7 @@ texture = ExtResource("2_r")
 region_enabled = true
 region_rect = Rect2(0, 0, 300, 134)
 
-[node name="Wall" type="Sprite2D" parent="."]
+[node name="Wall" type="Sprite2D" parent="." unique_id=2017959115]
 texture_repeat = 2
 position = Vector2(750, 140)
 scale = Vector2(5, 5)
@@ -123,125 +124,125 @@ texture = ExtResource("3_r")
 region_enabled = true
 region_rect = Rect2(0, 0, 300, 56)
 
-[node name="Window0" type="Sprite2D" parent="."]
+[node name="Window0" type="Sprite2D" parent="." unique_id=1028082787]
 position = Vector2(680, 120)
 scale = Vector2(5, 5)
 texture = ExtResource("4_r")
 
-[node name="Flat0" type="Sprite2D" parent="."]
+[node name="Flat0" type="Sprite2D" parent="." unique_id=622724557]
 position = Vector2(500, 125)
 scale = Vector2(5, 5)
 texture = ExtResource("5_r")
 
-[node name="Soot0" type="Sprite2D" parent="." groups=["soot"]]
+[node name="Soot0" type="Sprite2D" parent="." unique_id=1767384192 groups=["soot"]]
 position = Vector2(388, 51)
 scale = Vector2(5, 5)
 texture = ExtResource("6_r")
 
-[node name="Soot1" type="Sprite2D" parent="." groups=["soot"]]
+[node name="Soot1" type="Sprite2D" parent="." unique_id=1282262023 groups=["soot"]]
 modulate = Color(0.3, 0.27, 0.27, 0.85)
 position = Vector2(1307, 595)
 scale = Vector2(5, 5)
 texture = ExtResource("7_r")
 
-[node name="Soot2" type="Sprite2D" parent="." groups=["soot"]]
+[node name="Soot2" type="Sprite2D" parent="." unique_id=1332537271 groups=["soot"]]
 modulate = Color(0.3, 0.27, 0.27, 0.85)
 position = Vector2(167, 337)
 scale = Vector2(5, 5)
 texture = ExtResource("8_r")
 
-[node name="Soot3" type="Sprite2D" parent="." groups=["soot"]]
+[node name="Soot3" type="Sprite2D" parent="." unique_id=524858237 groups=["soot"]]
 position = Vector2(417, 39)
 scale = Vector2(5, 5)
 texture = ExtResource("9_r")
 
-[node name="Soot4" type="Sprite2D" parent="." groups=["soot"]]
+[node name="Soot4" type="Sprite2D" parent="." unique_id=1488326007 groups=["soot"]]
 modulate = Color(0.3, 0.27, 0.27, 0.85)
 position = Vector2(804, 637)
 scale = Vector2(5, 5)
 texture = ExtResource("8_r")
 
-[node name="Soot5" type="Sprite2D" parent="." groups=["soot"]]
+[node name="Soot5" type="Sprite2D" parent="." unique_id=378985675 groups=["soot"]]
 modulate = Color(0.3, 0.27, 0.27, 0.85)
 position = Vector2(936, 414)
 scale = Vector2(5, 5)
 texture = ExtResource("10_r")
 
-[node name="Soot6" type="Sprite2D" parent="." groups=["soot"]]
+[node name="Soot6" type="Sprite2D" parent="." unique_id=953478163 groups=["soot"]]
 position = Vector2(1257, 50)
 scale = Vector2(5, 5)
 texture = ExtResource("11_r")
 
-[node name="Soot7" type="Sprite2D" parent="." groups=["soot"]]
+[node name="Soot7" type="Sprite2D" parent="." unique_id=1849377638 groups=["soot"]]
 modulate = Color(0.3, 0.27, 0.27, 0.85)
 position = Vector2(979, 365)
 scale = Vector2(5, 5)
 texture = ExtResource("7_r")
 
-[node name="Soot8" type="Sprite2D" parent="." groups=["soot"]]
+[node name="Soot8" type="Sprite2D" parent="." unique_id=1035070168 groups=["soot"]]
 modulate = Color(0.3, 0.27, 0.27, 0.85)
 position = Vector2(137, 766)
 scale = Vector2(5, 5)
 texture = ExtResource("12_r")
 
-[node name="Soot9" type="Sprite2D" parent="." groups=["soot"]]
+[node name="Soot9" type="Sprite2D" parent="." unique_id=2097553385 groups=["soot"]]
 position = Vector2(712, 58)
 scale = Vector2(5, 5)
 texture = ExtResource("9_r")
 
-[node name="World" type="Node2D" parent="."]
+[node name="World" type="Node2D" parent="." unique_id=711833672]
 y_sort_enabled = true
 
-[node name="Props" type="Node2D" parent="World"]
+[node name="Props" type="Node2D" parent="World" unique_id=1527185743]
 y_sort_enabled = true
 
-[node name="Decor0" type="Sprite2D" parent="World/Props"]
+[node name="Decor0" type="Sprite2D" parent="World/Props" unique_id=1212700384]
 position = Vector2(820, 650)
 scale = Vector2(5, 5)
 texture = ExtResource("13_r")
 offset = Vector2(0, -21.5)
 
-[node name="Decor1" type="Sprite2D" parent="World/Props"]
+[node name="Decor1" type="Sprite2D" parent="World/Props" unique_id=1370176920]
 position = Vector2(715, 560)
 scale = Vector2(5, 5)
 texture = ExtResource("14_r")
 offset = Vector2(0, -11.5)
 
-[node name="Decor2" type="Sprite2D" parent="World/Props"]
+[node name="Decor2" type="Sprite2D" parent="World/Props" unique_id=1790814530]
 position = Vector2(715, 655)
 scale = Vector2(5, 5)
 texture = ExtResource("14_r")
 offset = Vector2(0, -11.5)
 
-[node name="Decor3" type="Sprite2D" parent="World/Props"]
+[node name="Decor3" type="Sprite2D" parent="World/Props" unique_id=122572262]
 position = Vector2(925, 560)
 scale = Vector2(5, 5)
 texture = ExtResource("15_r")
 offset = Vector2(0, -11.5)
 
-[node name="Decor4" type="Sprite2D" parent="World/Props"]
+[node name="Decor4" type="Sprite2D" parent="World/Props" unique_id=459595791]
 position = Vector2(925, 655)
 scale = Vector2(5, 5)
 texture = ExtResource("15_r")
 offset = Vector2(0, -11.5)
 
-[node name="Decor5" type="Sprite2D" parent="World/Props"]
+[node name="Decor5" type="Sprite2D" parent="World/Props" unique_id=1368720343]
 position = Vector2(1250, 850)
 scale = Vector2(5, 5)
 texture = ExtResource("16_r")
 offset = Vector2(0, -15)
 
-[node name="Decor6" type="Sprite2D" parent="World/Props"]
+[node name="Decor6" type="Sprite2D" parent="World/Props" unique_id=1569756705]
 position = Vector2(1300, 330)
 scale = Vector2(5, 5)
 texture = ExtResource("17_r")
 offset = Vector2(0, -16)
 
-[node name="BrokenFridge" parent="World/Props" instance=ExtResource("19_r")]
+[node name="BrokenFridge" parent="World/Props" unique_id=1697092061 instance=ExtResource("19_r")]
 position = Vector2(150, 300)
+item_texture = ExtResource("18_r")
 item_id = "brokenfridge"
 display_name = "Look"
-item_texture = ExtResource("18_r")
 sprite_scale = Vector2(5, 5)
 dialogue_id = "kitchen_fridge"
 prompt_offset = Vector2(0, -207)
@@ -249,11 +250,11 @@ sprite_offset = Vector2(0, -92.5)
 zone_size = Vector2(110, 90)
 zone_offset = Vector2(0, 30)
 
-[node name="WreckedOven" parent="World/Props" instance=ExtResource("19_r")]
+[node name="WreckedOven" parent="World/Props" unique_id=540623631 instance=ExtResource("19_r")]
 position = Vector2(360, 300)
+item_texture = ExtResource("20_r")
 item_id = "wreckedoven"
 display_name = "Look"
-item_texture = ExtResource("20_r")
 sprite_scale = Vector2(5, 5)
 dialogue_id = "kitchen_oven"
 prompt_offset = Vector2(0, -152)
@@ -261,11 +262,11 @@ sprite_offset = Vector2(0, -65)
 zone_size = Vector2(110, 90)
 zone_offset = Vector2(0, 30)
 
-[node name="DrySink" parent="World/Props" instance=ExtResource("19_r")]
+[node name="DrySink" parent="World/Props" unique_id=1081692644 instance=ExtResource("19_r")]
 position = Vector2(560, 300)
+item_texture = ExtResource("21_r")
 item_id = "drysink"
 display_name = "Turn tap"
-item_texture = ExtResource("21_r")
 sprite_scale = Vector2(5, 5)
 dialogue_id = "kitchen_sink"
 prompt_offset = Vector2(0, -167)
@@ -273,11 +274,11 @@ sprite_offset = Vector2(0, -72.5)
 zone_size = Vector2(171, 90)
 zone_offset = Vector2(0, 30)
 
-[node name="DrawerChest" parent="World/Props" instance=ExtResource("19_r")]
+[node name="DrawerChest" parent="World/Props" unique_id=945101541 instance=ExtResource("19_r")]
 position = Vector2(960, 300)
+item_texture = ExtResource("22_r")
 item_id = "drawerchest"
 display_name = "Open drawer"
-item_texture = ExtResource("22_r")
 sprite_scale = Vector2(4, 4)
 dialogue_id = "kitchen_drawers_pick"
 completed_check_flag = "drawers_stairs_built"
@@ -288,12 +289,12 @@ sprite_offset = Vector2(0, -58)
 zone_size = Vector2(110, 90)
 zone_offset = Vector2(0, 30)
 
-[node name="DrawerTop" parent="World/Props" instance=ExtResource("19_r")]
+[node name="DrawerTop" parent="World/Props" unique_id=1256946423 instance=ExtResource("19_r")]
 position = Vector2(960, 301)
 script = ExtResource("23_r")
+item_texture = ExtResource("24_r")
 item_id = "drawertop"
 display_name = "Top drawer"
-item_texture = ExtResource("24_r")
 sprite_scale = Vector2(4, 4)
 drawer_slot = "top"
 pull_offset_x = 0.0
@@ -304,12 +305,12 @@ sprite_offset = Vector2(0, -69)
 zone_size = Vector2(2, 2)
 zone_offset = Vector2(0, 3000)
 
-[node name="DrawerMiddle" parent="World/Props" instance=ExtResource("19_r")]
+[node name="DrawerMiddle" parent="World/Props" unique_id=1495999875 instance=ExtResource("19_r")]
 position = Vector2(960, 302)
 script = ExtResource("23_r")
+item_texture = ExtResource("26_r")
 item_id = "drawermiddle"
 display_name = "Middle drawer"
-item_texture = ExtResource("26_r")
 sprite_scale = Vector2(4, 4)
 drawer_slot = "middle"
 pull_offset_x = 0.0
@@ -320,12 +321,12 @@ sprite_offset = Vector2(0, -56)
 zone_size = Vector2(2, 2)
 zone_offset = Vector2(0, 3000)
 
-[node name="DrawerBottom" parent="World/Props" instance=ExtResource("19_r")]
+[node name="DrawerBottom" parent="World/Props" unique_id=886321057 instance=ExtResource("19_r")]
 position = Vector2(960, 303)
 script = ExtResource("23_r")
+item_texture = ExtResource("28_r")
 item_id = "drawerbottom"
 display_name = "Bottom drawer"
-item_texture = ExtResource("28_r")
 sprite_scale = Vector2(4, 4)
 drawer_slot = "bottom"
 pull_offset_x = 0.0
@@ -336,11 +337,11 @@ sprite_offset = Vector2(0, -43)
 zone_size = Vector2(2, 2)
 zone_offset = Vector2(0, 3000)
 
-[node name="ApronHook" parent="World/Props" instance=ExtResource("19_r")]
+[node name="ApronHook" parent="World/Props" unique_id=484291467 instance=ExtResource("19_r")]
 position = Vector2(1040, 281)
+item_texture = ExtResource("30_r")
 item_id = "apronhook"
 display_name = "Reach"
-item_texture = ExtResource("30_r")
 sprite_scale = Vector2(4, 4)
 requires_perch_on = NodePath("../DrawerTop")
 perch_locked_text = "Way up on the wall. If I could climb something..."
@@ -354,29 +355,27 @@ sprite_offset = Vector2(0, -182)
 zone_size = Vector2(200, 100)
 zone_offset = Vector2(-60, 30)
 
-[node name="PhotoPiece3" parent="World/Props" instance=ExtResource("32_r")]
+[node name="PhotoPiece3" parent="World/Props" unique_id=1494352497 instance=ExtResource("32_r")]
 position = Vector2(1120, 300)
-item_id = "photopiece3"
 display_name = "Pick up"
-item_texture = ExtResource("31_r")
-sprite_scale = Vector2(3, 3)
+grants_photo_piece = 3
+item_id = "photopiece3"
 requires_perch_on = NodePath("../DrawerTop")
 perch_locked_text = "It's too high up. I have to go on top of the drawers to grab it."
 locked_sets_flag = "seen_high_counter"
 dialogue_id = "photo_piece_3"
 locked_dialogue_id = "photo_piece_3_locked"
 required_flags = Array[String](["drawers_stairs_built", "found_mom_lunchbox", "found_mom_recipes", "found_mom_apron"])
-grants_photo_piece = 3
 prompt_offset = Vector2(0, -196)
 sprite_offset = Vector2(0, -147)
 zone_size = Vector2(220, 100)
 zone_offset = Vector2(-120, 30)
 
-[node name="Lunchbox" parent="World/Props" instance=ExtResource("19_r")]
+[node name="Lunchbox" parent="World/Props" unique_id=165667471 instance=ExtResource("19_r")]
 position = Vector2(420, 640)
+item_texture = ExtResource("33_r")
 item_id = "lunchbox"
 display_name = "Open"
-item_texture = ExtResource("33_r")
 sprite_scale = Vector2(4, 4)
 dialogue_id = "kitchen_lunchbox"
 prompt_offset = Vector2(0, -90)
@@ -384,145 +383,142 @@ sprite_offset = Vector2(0, -34)
 zone_size = Vector2(110, 90)
 zone_offset = Vector2(0, -10)
 
-[node name="RecipeCards" parent="World/Props" instance=ExtResource("19_r")]
+[node name="RecipeCards" parent="World/Props" unique_id=1174068185 instance=ExtResource("19_r")]
 position = Vector2(820, 652)
 script = ExtResource("34_r")
-item_id = "recipecards"
-display_name = "Read"
-item_texture = ExtResource("35_r")
-sprite_scale = Vector2(3, 3)
-sets_flag_on_interact = "found_mom_recipes"
 note_title = "Vanilla Sponge  -  For His 7th Birthday"
-note_body = "2 cups flour   1 cup sugar   3 eggs\n1 spoon vanilla   a little love\n\nBake 30 min. Frost blue (his favorite!)\nLight 7 candles. Ask Grandpa for his lighter."
-note_thought = "Her handwriting. My hands are shaking."
-prompt_offset = Vector2(0, -113)
-sprite_offset = Vector2(0, -74.5)
-zone_size = Vector2(110, 90)
-zone_offset = Vector2(0, -10)
+note_body = "2 cups flour   1 cup sugar   3 eggs
+1 spoon vanilla   a little love
 
-[node name="GroceryList" parent="World/Props" instance=ExtResource("19_r")]
+Bake 30 min. Frost blue (his favorite!)
+Light 7 candles. Ask Grandpa for his lighter."
+note_image = null
+note_thought = "Her handwriting. My hands are shaking."
+keepsake = false
+
+[node name="GroceryList" parent="World/Props" unique_id=981636392 instance=ExtResource("19_r")]
 position = Vector2(1290, 281)
 script = ExtResource("34_r")
-item_id = "grocerylist"
-display_name = "Read"
-item_texture = ExtResource("35_r")
-sprite_scale = Vector2(3, 3)
-keepsake = true
 note_title = "Party list (pinned by the door)"
-note_body = "- balloons (BLUE!)\n- 7 candles\n- ice cream\n- matches\n- call about the gas smell by the stove!!"
+note_body = "- balloons (BLUE!)
+- 7 candles
+- ice cream
+- matches
+- call about the gas smell by the stove!!"
+note_image = null
 note_thought = "The stove... she knew something was wrong."
-prompt_offset = Vector2(0, -165)
-sprite_offset = Vector2(0, -126.5)
-zone_size = Vector2(100, 90)
-zone_offset = Vector2(0, 40)
+keepsake = true
 
-[node name="StairsDoor" parent="World/Props" instance=ExtResource("37_r")]
+[node name="StairsDoor" parent="World/Props" unique_id=1750431860 instance=ExtResource("37_r")]
 position = Vector2(1420, 281)
-item_id = "stairsdoor"
 display_name = "Go up"
-item_texture = ExtResource("36_r")
 sprite_scale = Vector2(5, 5)
+prompt_offset = Vector2(0, -172)
+item_id = "stairsdoor"
 dialogue_id = "kitchen_to_upstairs_open"
 locked_dialogue_id = "kitchen_to_upstairs_locked"
 required_room_unlocked = "room_4_grandparents"
-prompt_offset = Vector2(0, -172)
 sprite_offset = Vector2(0, -75)
 zone_size = Vector2(110, 90)
 zone_offset = Vector2(0, 30)
 
-[node name="Player" parent="World" instance=ExtResource("38_r")]
+[node name="Player" parent="World" unique_id=1552697038 instance=ExtResource("38_r")]
 position = Vector2(250, 850)
 scale = Vector2(0.55, 0.55)
 
-[node name="Collision" type="StaticBody2D" parent="."]
+[node name="Collision" type="StaticBody2D" parent="." unique_id=915040671]
 
-[node name="BackWall" type="CollisionShape2D" parent="Collision"]
+[node name="BackWall" type="CollisionShape2D" parent="Collision" unique_id=1326878320]
 position = Vector2(750, 270)
 shape = SubResource("Rect_1")
 
-[node name="BoundLeft" type="CollisionShape2D" parent="Collision"]
+[node name="BoundLeft" type="CollisionShape2D" parent="Collision" unique_id=1093019948]
 position = Vector2(-20, 475)
 shape = SubResource("Rect_2")
 
-[node name="BoundRight" type="CollisionShape2D" parent="Collision"]
+[node name="BoundRight" type="CollisionShape2D" parent="Collision" unique_id=1646880204]
 position = Vector2(1520, 475)
 shape = SubResource("Rect_3")
 
-[node name="BoundBottom" type="CollisionShape2D" parent="Collision"]
+[node name="BoundBottom" type="CollisionShape2D" parent="Collision" unique_id=906023753]
 position = Vector2(750, 970)
 shape = SubResource("Rect_4")
 
-[node name="Decor0Base" type="CollisionShape2D" parent="Collision"]
+[node name="Decor0Base" type="CollisionShape2D" parent="Collision" unique_id=2033660665]
 position = Vector2(820, 590.875)
 shape = SubResource("Rect_5")
 
-[node name="Decor1Base" type="CollisionShape2D" parent="Collision"]
+[node name="Decor1Base" type="CollisionShape2D" parent="Collision" unique_id=633024711]
 position = Vector2(715, 539.875)
 shape = SubResource("Rect_6")
 
-[node name="Decor2Base" type="CollisionShape2D" parent="Collision"]
+[node name="Decor2Base" type="CollisionShape2D" parent="Collision" unique_id=325551640]
 position = Vector2(715, 634.875)
 shape = SubResource("Rect_7")
 
-[node name="Decor3Base" type="CollisionShape2D" parent="Collision"]
+[node name="Decor3Base" type="CollisionShape2D" parent="Collision" unique_id=466767590]
 position = Vector2(925, 539.875)
 shape = SubResource("Rect_8")
 
-[node name="Decor4Base" type="CollisionShape2D" parent="Collision"]
+[node name="Decor4Base" type="CollisionShape2D" parent="Collision" unique_id=636274526]
 position = Vector2(925, 634.875)
 shape = SubResource("Rect_9")
 
-[node name="Decor5Base" type="CollisionShape2D" parent="Collision"]
+[node name="Decor5Base" type="CollisionShape2D" parent="Collision" unique_id=1205401094]
 position = Vector2(1250, 808.75)
 shape = SubResource("Rect_10")
 
-[node name="Decor6Base" type="CollisionShape2D" parent="Collision"]
+[node name="Decor6Base" type="CollisionShape2D" parent="Collision" unique_id=120629979]
 position = Vector2(1300, 302)
 shape = SubResource("Rect_11")
 
-[node name="BrokenFridgeBase" type="CollisionShape2D" parent="Collision"]
+[node name="BrokenFridgeBase" type="CollisionShape2D" parent="Collision" unique_id=437513267]
 position = Vector2(150, 286)
 shape = SubResource("Rect_12")
 
-[node name="WreckedOvenBase" type="CollisionShape2D" parent="Collision"]
+[node name="WreckedOvenBase" type="CollisionShape2D" parent="Collision" unique_id=1370237323]
 position = Vector2(360, 286)
 shape = SubResource("Rect_13")
 
-[node name="DrySinkBase" type="CollisionShape2D" parent="Collision"]
+[node name="DrySinkBase" type="CollisionShape2D" parent="Collision" unique_id=969469421]
 position = Vector2(560, 286)
 shape = SubResource("Rect_14")
 
-[node name="DrawerChestBase" type="CollisionShape2D" parent="Collision"]
+[node name="DrawerChestBase" type="CollisionShape2D" parent="Collision" unique_id=1595350395]
 position = Vector2(960, 286)
 shape = SubResource("Rect_15")
 
-[node name="PushBounds" type="StaticBody2D" parent="."]
+[node name="PushBounds" type="StaticBody2D" parent="." unique_id=333908796]
 collision_layer = 16
 collision_mask = 0
 
-[node name="Top" type="CollisionShape2D" parent="PushBounds"]
+[node name="Top" type="CollisionShape2D" parent="PushBounds" unique_id=790214261]
 position = Vector2(750, 180)
 shape = SubResource("Rect_16")
 
-[node name="Left" type="CollisionShape2D" parent="PushBounds"]
+[node name="Left" type="CollisionShape2D" parent="PushBounds" unique_id=372570585]
 position = Vector2(40, 475)
 shape = SubResource("Rect_17")
 
-[node name="Right" type="CollisionShape2D" parent="PushBounds"]
+[node name="Right" type="CollisionShape2D" parent="PushBounds" unique_id=1731482036]
 position = Vector2(1460, 475)
 shape = SubResource("Rect_18")
 
-[node name="Bottom" type="CollisionShape2D" parent="PushBounds"]
+[node name="Bottom" type="CollisionShape2D" parent="PushBounds" unique_id=306928305]
 position = Vector2(750, 910)
 shape = SubResource("Rect_19")
 
-[node name="Camera2D" type="Camera2D" parent="."]
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1194482835]
 position = Vector2(250, 850)
 position_smoothing_enabled = true
 position_smoothing_speed = 6.0
 
-[node name="UI" type="CanvasLayer" parent="."]
+[node name="UI" type="CanvasLayer" parent="." unique_id=82987683]
 
-[node name="DialogueBox" parent="UI" instance=ExtResource("39_r")]
+[node name="DialogueBox" parent="UI" unique_id=541398926 instance=ExtResource("39_r")]
 
-[node name="PhotoHud" parent="UI" instance=ExtResource("40_r")]
+[node name="PhotoHud" parent="UI" unique_id=1260088400 instance=ExtResource("40_r")]
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=1481087701]
+stream = ExtResource("38_m42nk")
+autoplay = true
